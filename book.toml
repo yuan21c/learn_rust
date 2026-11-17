@@ -1,0 +1,8 @@
+[book]
+title = "Rust 从零开始教程"
+description = "面向有其他编程语言经验的零基础 Rust 学习者，以官方文档为主，代码经过实际测试。"
+language = "zh-CN"
+authors = ["学习者"]
+src = "src"
+
+[output.html]
