@@ -1,6 +1,6 @@
-# 第 133 章：String、&str 和 str
+# 第 133 章：String、&amp;str 和 str
 
-> **本章目标**：理解 `String`、`&str` 和 `str` 三种类型的区别与关系，掌握它们之间的转换方法，掌握函数参数的选择建议，能正确处理字符串所有权和借用，避免不必要的克隆和分配。
+&gt; **本章目标**：理解 `String`、`&str` 和 `str` 三种类型的区别与关系，掌握它们之间的转换方法，掌握函数参数的选择建议，能正确处理字符串所有权和借用，避免不必要的克隆和分配。
 
 Rust 的字符串系统是初学者最容易混淆的部分之一。`String`、`&str` 和 `str` 三种类型看似相似，但有本质区别。本章详细讲解它们的关系、转换和使用场景。
 
@@ -37,7 +37,7 @@ let s2 = "hello".to_string();        // 从 &str
 let s3 = String::from("你好");       // 支持 Unicode
 ```
 
-## 133.3 &str：借用的字符串切片
+## 133.3 &amp;str：借用的字符串切片
 
 `&str` 是对字符串数据的借用引用，不拥有所有权，不可修改。
 
@@ -57,7 +57,7 @@ let s: &str = "hello";  // &'static str，指向二进制文件中的静态数�
 
 ## 133.4 转换关系
 
-### String → &str
+### String → &amp;str
 
 ```rust,playable
 fn main() {
@@ -69,7 +69,7 @@ fn main() {
 }
 ```
 
-### &str → String
+### &amp;str → String
 
 ```rust,playable
 fn main() {
@@ -178,11 +178,11 @@ fn main() {
 
 ## 133.8 练习
 
-### 练习 1：String 与 &str 转换
+### 练习 1：String 与 &amp;str 转换
 
 编写一个程序，定义一个 `String` 变量，将其转换为 `&str` 传递给一个函数；再定义一个 `&str` 变量，将其转换为 `String` 并修改后打印。
 
-### 练习 2：函数参数接受 &str
+### 练习 2：函数参数接受 &amp;str
 
 编写一个函数 `count_vowels(s: &str) -> usize`，统计字符串中的元音字母数量。在 `main` 中分别传入字符串字面量和 `String` 变量，验证都能正常工作。
 

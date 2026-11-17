@@ -1,6 +1,6 @@
 # 第 2 章：Hello World 与 Cargo 基础
 
-> **本章目标**：编写并运行第一个 Rust 程序，理解 `main` 函数作为程序入口，掌握 Cargo 项目的目录结构和常用命令，能够使用 `cargo new`、`cargo run`、`cargo build`、`cargo check`、`cargo test` 完成编译、运行、检查和测试。
+&gt; **本章目标**：编写并运行第一个 Rust 程序，理解 `main` 函数作为程序入口，掌握 Cargo 项目的目录结构和常用命令，能够使用 `cargo new`、`cargo run`、`cargo build`、`cargo check`、`cargo test` 完成编译、运行、检查和测试。
 
 Rust 程序的入口函数是 `main`。我们先编写一个最简单的 "Hello, world!" 程序，再介绍 Cargo —— Rust 的包管理器和构建系统。
 
@@ -126,7 +126,7 @@ fn main() {
 - `println!`：Rust 宏（注意感叹号 `!`），用于向控制台打印文本并换行
 - `;`：语句结束符
 
-> `println!` 后面的 `!` 表示这是一个**宏**而不是普通函数。Rust 宏可以生成代码，扩展语法。后续章节会详细介绍宏编程。
+&gt; `println!` 后面的 `!` 表示这是一个**宏**而不是普通函数。Rust 宏可以生成代码，扩展语法。后续章节会详细介绍宏编程。
 
 ## 2.4 练习
 

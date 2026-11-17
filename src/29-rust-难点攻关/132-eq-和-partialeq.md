@@ -1,6 +1,6 @@
 # 第 132 章：Eq 和 PartialEq
 
-> **本章目标**：理解 `Eq` 和 `PartialEq` trait 的区别与关系，掌握 `#[derive(PartialEq, Eq)]` 的使用，理解浮点数类型为什么不实现 `Eq`，能正确为自定义类型实现或推导相等性比较。
+&gt; **本章目标**：理解 `Eq` 和 `PartialEq` trait 的区别与关系，掌握 `#[derive(PartialEq, Eq)]` 的使用，理解浮点数类型为什么不实现 `Eq`，能正确为自定义类型实现或推导相等性比较。
 
 `Eq` 和 `PartialEq` 是 Rust 中用于相等性比较的两个核心 trait。理解它们的区别对于正确地在自定义类型上实现相等比较非常重要。
 

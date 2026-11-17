@@ -23,7 +23,7 @@
 - [第 14 章：枚举定义](05-枚举与模式匹配/14-枚举定义.md)
 - [第 15 章：match 控制流](05-枚举与模式匹配/15-match-控制流.md)
 - [第 16 章：if let 与 while let](05-枚举与模式匹配/16-if-let-与-while-let.md)
-- [第 17 章：Option<T> 与 Result<T, E>](05-枚举与模式匹配/17-option-t-与-result-t-e.md)
+- [第 17 章：Option&lt;T&gt; 与 Result&lt;T, E&gt;](05-枚举与模式匹配/17-option-t-与-result-t-e.md)
 
 - [第 18 章：包和 Crate](06-包-crate-与模块/18-包和-crate.md)
 - [第 19 章：定义模块控制作用域与私有性](06-包-crate-与模块/19-定义模块控制作用域与私有性.md)
@@ -58,12 +58,12 @@
 - [第 41 章：构建脚本 build.rs](13-cargo-与-crates-io-更多/41-构建脚本-build-rs.md)
 - [第 42 章：条件编译 Features](13-cargo-与-crates-io-更多/42-条件编译-features.md)
 
-- [第 43 章：Box<T> 指向堆上数据](14-智能指针/43-boxt-指向堆上数据.md)
+- [第 43 章：Box&lt;T&gt; 指向堆上数据](14-智能指针/43-boxt-指向堆上数据.md)
 - [第 44 章：通过 Deref trait 将智能指针当作常规引用处理](14-智能指针/44-通过-deref-trait-将智能指针当作常规引用处理.md)
 - [第 45 章：Drop trait 运行清理代码](14-智能指针/45-drop-trait-运行清理代码.md)
-- [第 46 章：Rc<T> 与 Arc<T> 实现 1vN 所有权机制](14-智能指针/46-rct-与-arct-实现-1vn-所有权机制.md)
-- [第 47 章：Cell<T> 与 RefCell<T> 内部可变性](14-智能指针/47-cellt-与-refcellt-内部可变性.md)
-- [第 48 章：Weak<T> 与循环引用](14-智能指针/48-weakt-与循环引用.md)
+- [第 46 章：Rc&lt;T&gt; 与 Arc&lt;T&gt; 实现 1vN 所有权机制](14-智能指针/46-rct-与-arct-实现-1vn-所有权机制.md)
+- [第 47 章：Cell&lt;T&gt; 与 RefCell&lt;T&gt; 内部可变性](14-智能指针/47-cellt-与-refcellt-内部可变性.md)
+- [第 48 章：Weak&lt;T&gt; 与循环引用](14-智能指针/48-weakt-与循环引用.md)
 
 - [第 49 章：Weak 打破循环引用](15-循环引用与自引用/49-weak-打破循环引用.md)
 - [第 50 章：结构体中的自引用](15-循环引用与自引用/50-结构体中的自引用.md)
@@ -163,7 +163,7 @@
 
 - [第 131 章：切片与切片引用](29-rust-难点攻关/131-切片与切片引用.md)
 - [第 132 章：Eq 和 PartialEq](29-rust-难点攻关/132-eq-和-partialeq.md)
-- [第 133 章：String、&str 和 str](29-rust-难点攻关/133-string-str-和-str.md)
+- [第 133 章：String、&amp;str 和 str](29-rust-难点攻关/133-string-str-和-str.md)
 - [第 134 章：作用域、生命周期和 NLL](29-rust-难点攻关/134-作用域-生命周期和-nll.md)
 - [第 135 章：move、Copy 和 Clone](29-rust-难点攻关/135-move-copy-和-clone.md)
 - [第 136 章：裸指针、引用和智能指针](29-rust-难点攻关/136-裸指针-引用和智能指针.md)

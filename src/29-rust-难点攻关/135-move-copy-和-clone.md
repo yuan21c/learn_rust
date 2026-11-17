@@ -1,6 +1,6 @@
 # 第 135 章：move、Copy 和 Clone
 
-> **本章目标**：理解 Rust 的 move 语义、Copy trait 和 Clone trait 的区别与关系，掌握何时发生所有权移动、何时发生位拷贝，掌握 `#[derive(Copy, Clone)]` 的使用条件，能正确选择和实现类型的复制语义。
+&gt; **本章目标**：理解 Rust 的 move 语义、Copy trait 和 Clone trait 的区别与关系，掌握何时发生所有权移动、何时发生位拷贝，掌握 `#[derive(Copy, Clone)]` 的使用条件，能正确选择和实现类型的复制语义。
 
 Rust 的所有权系统决定了值在变量间如何转移。`move`、`Copy` 和 `Clone` 是三个核心概念，理解它们的区别对于编写正确的 Rust 代码至关重要。
 

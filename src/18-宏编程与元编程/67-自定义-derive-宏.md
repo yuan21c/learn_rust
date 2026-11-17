@@ -1,6 +1,6 @@
 # 第 67 章：自定义 derive 宏
 
-> **本章目标**：掌握自定义派生宏（derive macro）的完整编写流程，理解 `syn` 解析 `DeriveInput`、`quote` 生成代码、宏 crate 的组织，能为自定义 trait 编写 `#[derive(MyTrait)]` 宏并实现自动代码生成。
+&gt; **本章目标**：掌握自定义派生宏（derive macro）的完整编写流程，理解 `syn` 解析 `DeriveInput`、`quote` 生成代码、宏 crate 的组织，能为自定义 trait 编写 `#[derive(MyTrait)]` 宏并实现自动代码生成。
 
 派生宏是最常用的过程宏类型，使用 `#[derive(TraitName)]` 语法自动为结构体或枚举实现 trait。本章通过完整示例讲解如何编写自定义 derive 宏。
 

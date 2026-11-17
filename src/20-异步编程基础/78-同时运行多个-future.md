@@ -1,6 +1,6 @@
 # 第 78 章：同时运行多个 Future
 
-> **本章目标**：掌握 `join!`、`try_join!`、`select!` 宏的使用，理解并发执行多个 Future 的方式，掌握 `tokio::spawn` 创建独立异步任务，理解 `JoinHandle` 的用法，能编写并发执行多个异步任务的程序。
+&gt; **本章目标**：掌握 `join!`、`try_join!`、`select!` 宏的使用，理解并发执行多个 Future 的方式，掌握 `tokio::spawn` 创建独立异步任务，理解 `JoinHandle` 的用法，能编写并发执行多个异步任务的程序。
 
 在异步编程中，经常需要同时运行多个异步任务。Rust 提供了多种宏和原语来并发执行多个 Future。
 

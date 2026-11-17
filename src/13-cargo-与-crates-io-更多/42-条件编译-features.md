@@ -1,6 +1,6 @@
 # 第 36 章：条件编译 Features
 
-> **本章目标**：理解 Cargo Features（特性）的概念与作用，掌握在 `Cargo.toml` 中定义和使用 feature 的语法，掌握代码中的 `#[cfg(feature = "...")]` 属性，理解默认特性与可选依赖，能为 crate 设计灵活的特性系统。
+&gt; **本章目标**：理解 Cargo Features（特性）的概念与作用，掌握在 `Cargo.toml` 中定义和使用 feature 的语法，掌握代码中的 `#[cfg(feature = "...")]` 属性，理解默认特性与可选依赖，能为 crate 设计灵活的特性系统。
 
 Features（特性）是 Cargo 提供的条件编译机制，允许你根据用户的需求选择性地编译代码。通过特性，可以将 crate 的功能拆分为多个可选模块，减少不必要的依赖和编译产物。
 

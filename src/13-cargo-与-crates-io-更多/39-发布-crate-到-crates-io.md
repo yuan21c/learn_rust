@@ -1,6 +1,6 @@
 # 第 33 章：发布 Crate 到 Crates.io
 
-> **本章目标**：理解 Crates.io 的作用，掌握准备发布 crate 的步骤（Cargo.toml 元数据、README、许可证），掌握 `cargo login`、`cargo publish`、`cargo yank` 的使用，了解语义化版本与发布后的版本管理。
+&gt; **本章目标**：理解 Crates.io 的作用，掌握准备发布 crate 的步骤（Cargo.toml 元数据、README、许可证），掌握 `cargo login`、`cargo publish`、`cargo yank` 的使用，了解语义化版本与发布后的版本管理。
 
 Crates.io 是 Rust 社区的包注册中心，开发者可以将自己的 crate 发布到上面，供其他 Rust 程序员使用。本章介绍如何将自己的 crate 发布到 Crates.io。
 
@@ -106,7 +106,7 @@ cargo unyank --vers 1.0.1  # 恢复已撤回的版本
 
 撤回后，该版本不会从 Crates.io 删除，但新项目不能将其作为依赖。已依赖该版本的现有项目不受影响。
 
-> 撤回不等于删除，它只是标记该版本不应被新项目使用。如果是敏感信息泄露等严重问题，应联系 Crates.io 管理员进行完整删除。
+&gt; 撤回不等于删除，它只是标记该版本不应被新项目使用。如果是敏感信息泄露等严重问题，应联系 Crates.io 管理员进行完整删除。
 
 ## 33.7 发布后的版本管理
 

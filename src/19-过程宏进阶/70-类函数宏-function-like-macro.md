@@ -1,6 +1,6 @@
 # 第 70 章：类函数宏（Function-like macro）
 
-> **本章目标**：理解类函数过程宏的概念与用法，掌握 `#[proc_macro]` 的定义方式，理解类函数宏接收单个 `TokenStream` 参数并返回 `TokenStream` 的机制，能编写类函数过程宏生成任意代码。
+&gt; **本章目标**：理解类函数过程宏的概念与用法，掌握 `#[proc_macro]` 的定义方式，理解类函数宏接收单个 `TokenStream` 参数并返回 `TokenStream` 的机制，能编写类函数过程宏生成任意代码。
 
 类函数过程宏（Function-like procedural macro）使用 `#[proc_macro]` 标记，语法形式为 `macro_name!(...)`，可以在表达式、语句、项等位置调用。它接收一个 `TokenStream` 参数（宏调用括号内的内容），返回转换后的 `TokenStream`。
 

@@ -1,6 +1,6 @@
 # 第 65 章：过程宏简介与 proc-macro crate
 
-> **本章目标**：理解过程宏的概念与分类，掌握三种过程宏（函数式宏、属性宏、派生宏）的定义方式，了解 `proc-macro` crate 与 `quote`、`syn` 生态，能编写简单的过程宏并理解宏在编译期的代码转换机制。
+&gt; **本章目标**：理解过程宏的概念与分类，掌握三种过程宏（函数式宏、属性宏、派生宏）的定义方式，了解 `proc-macro` crate 与 `quote`、`syn` 生态，能编写简单的过程宏并理解宏在编译期的代码转换机制。
 
 过程宏（procedural macro）比声明式宏更强大，它是一个在编译期执行的 Rust 函数，接收 `TokenStream` 作为输入，输出转换后的 `TokenStream`。过程宏必须定义在专门的 `proc-macro` crate 中。
 

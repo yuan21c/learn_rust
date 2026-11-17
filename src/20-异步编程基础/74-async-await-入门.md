@@ -1,6 +1,6 @@
 # 第 74 章：async / await 入门
 
-> **本章目标**：掌握 `async fn` 和 `async` 块的定义与调用，理解 `.await` 的行为，掌握异步函数的惰性特性，理解 `JoinHandle` 与多个异步任务的并发执行，能编写简单的异步程序。
+&gt; **本章目标**：掌握 `async fn` 和 `async` 块的定义与调用，理解 `.await` 的行为，掌握异步函数的惰性特性，理解 `JoinHandle` 与多个异步任务的并发执行，能编写简单的异步程序。
 
 `async/await` 是 Rust 异步编程的核心语法。本章详细讲解如何定义异步函数、使用 `.await` 等待异步操作，以及如何并发执行多个异步任务。
 
@@ -36,7 +36,7 @@ async fn main_async() {
 
 `.await` 会暂停当前异步任务，让出线程，等待被 await 的 `Future` 完成后再恢复执行。在此期间，线程可以处理其他异步任务。
 
-> `.await` 只能在 `async` 上下文中使用。普通的 `fn main()` 不能直接使用 `.await`，需要异步运行时（如 Tokio）来驱动。
+&gt; `.await` 只能在 `async` 上下文中使用。普通的 `fn main()` 不能直接使用 `.await`，需要异步运行时（如 Tokio）来驱动。
 
 ## 74.3 async 块
 

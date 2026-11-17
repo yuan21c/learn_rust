@@ -1,6 +1,6 @@
 # 第 26 章：Trait：定义共享行为
 
-> **本章目标**：理解 Trait 的概念与作用，掌握 trait 的定义、为类型实现 trait、将 trait 作为参数、trait bound 与 where 子句、返回实现了 trait 的类型、默认方法、孤儿规则，能设计和使用 trait 来定义共享行为。
+&gt; **本章目标**：理解 Trait 的概念与作用，掌握 trait 的定义、为类型实现 trait、将 trait 作为参数、trait bound 与 where 子句、返回实现了 trait 的类型、默认方法、孤儿规则，能设计和使用 trait 来定义共享行为。
 
 Trait 告诉 Rust 某个类型拥有哪些功能，可以与其他语言的“接口”类比。你可以为自定义类型实现标准库的 trait，也可以定义自己的 trait。
 

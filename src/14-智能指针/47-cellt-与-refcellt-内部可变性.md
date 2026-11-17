@@ -1,6 +1,6 @@
-# 第 41 章：Cell<T> 与 RefCell<T> 内部可变性
+# 第 41 章：Cell&lt;T&gt; 与 RefCell&lt;T&gt; 内部可变性
 
-> **本章目标**：理解内部可变性（Interior Mutability）的概念，掌握 `Cell<T>` 和 `RefCell<T>` 的用法与区别，理解 `Cell` 适用于 `Copy` 类型、`RefCell` 适用于非 `Copy` 类型，掌握 `RefCell` 的运行时借用检查与 `borrow()`/`borrow_mut()` 方法，能在需要通过不可变引用修改数据时使用内部可变性。
+&gt; **本章目标**：理解内部可变性（Interior Mutability）的概念，掌握 `Cell<T>` 和 `RefCell<T>` 的用法与区别，理解 `Cell` 适用于 `Copy` 类型、`RefCell` 适用于非 `Copy` 类型，掌握 `RefCell` 的运行时借用检查与 `borrow()`/`borrow_mut()` 方法，能在需要通过不可变引用修改数据时使用内部可变性。
 
 Rust 的借用规则规定：在任意给定时间，要么有多个不可变引用，要么有且只有一个可变引用。但在某些场景下，需要通过不可变引用修改数据（例如修改一个缓存、修改一个计数器），这就需要**内部可变性**。
 
@@ -15,7 +15,7 @@ Rust 的借用规则规定：在任意给定时间，要么有多个不可变引
 | `Cell<T>` | 简单值的替换 | 编译期（无运行时开销） | `Copy` 类型（如整数、布尔值） |
 | `RefCell<T>` | 复杂数据的可变借用 | 运行时 | 任意类型 |
 
-## 41.2 Cell<T>
+## 41.2 Cell&lt;T&gt;
 
 `Cell<T>` 允许在不可变引用下替换内部值。它适用于实现了 `Copy` trait 的类型（如整数、浮点数、布尔值、字符）。
 
@@ -62,7 +62,7 @@ fn main() {
 
 `counter` 是不可变的（没有 `mut`），但通过 `Cell` 的 `set` 和 `get` 方法，仍然可以修改其值。
 
-## 41.3 RefCell<T>
+## 41.3 RefCell&lt;T&gt;
 
 `RefCell<T>` 适用于非 `Copy` 类型，通过运行时借用检查来保证安全。它提供 `borrow()` 和 `borrow_mut()` 方法，分别返回不可变引用和可变引用的智能指针（`Ref<T>` 和 `RefMut<T>`）。
 
@@ -119,7 +119,7 @@ fn main() {
 
 ## 41.4 Cell vs RefCell：如何选择
 
-| 特性 | Cell<T> | RefCell<T> |
+| 特性 | Cell&lt;T&gt; | RefCell&lt;T&gt; |
 |------|---------|-----------|
 | 适用类型 | Copy 类型 | 任意类型 |
 | 运行时开销 | 无 | 有（维护借用状态） |
@@ -150,7 +150,7 @@ fn main() {
 }
 ```
 
-### 场景 2：Rc<RefCell<T>> 共享可变数据
+### 场景 2：Rc&lt;RefCell&lt;T&gt;&gt; 共享可变数据
 
 结合 `Rc` 和 `RefCell`，实现多所有者共享可变数据：
 
@@ -184,7 +184,7 @@ fn main() {
 
 定义一个结构体，包含一个 `Cell<i32>` 字段，通过不可变引用修改该字段，验证 `Cell` 允许在不可变结构体中修改数据。
 
-### 练习 4：Rc<RefCell<T>> 共享可变数据
+### 练习 4：Rc&lt;RefCell&lt;T&gt;&gt; 共享可变数据
 
 使用 `Rc<RefCell<Vec<i32>>>`，在多个变量间共享一个可变的向量，通过不同的 `Rc` 克隆修改向量内容，确认所有克隆都能看到修改。
 
@@ -199,7 +199,7 @@ fn main() {
 
 ## 参考
 
-- [The Rust Programming Language - Cell<T> 与 RefCell<T> 内部可变性](https://doc.rust-lang.org/book/ch15-05-interior-mutability.html)
+- [The Rust Programming Language - Cell&lt;T&gt; 与 RefCell&lt;T&gt; 内部可变性](https://doc.rust-lang.org/book/ch15-05-interior-mutability.html)
 - [Rust By Example - Cell](https://doc.rust-lang.org/rust-by-example/std/cell.html)
 - [Rust 标准库文档 - Cell](https://doc.rust-lang.org/std/cell/struct.Cell.html)
 - [Rust 标准库文档 - RefCell](https://doc.rust-lang.org/std/cell/struct.RefCell.html)

@@ -1,6 +1,6 @@
 # 第 38 章：通过 Deref trait 将智能指针当作常规引用处理
 
-> **本章目标**：理解 Deref trait 的概念与作用，掌握智能指针如何通过 Deref 实现自动解引用，理解 Deref 强制转换（deref coercion），能将 Box<T>、Rc<T>、String 等智能指针像普通引用一样使用。
+&gt; **本章目标**：理解 Deref trait 的概念与作用，掌握智能指针如何通过 Deref 实现自动解引用，理解 Deref 强制转换（deref coercion），能将 Box&lt;T&gt;、Rc&lt;T&gt;、String 等智能指针像普通引用一样使用。
 
 `Deref` trait 允许智能指针被当作引用来处理，通过自动解引用访问内部数据的方法和属性。这是 Rust 智能指针的核心设计之一，让使用智能指针的体验与使用普通引用几乎一致。
 
@@ -17,7 +17,7 @@ pub trait Deref {
 
 实现 `Deref` 的类型可以通过 `*` 解引用运算符访问 `Target` 类型的值。`Target` 是解引用后的目标类型。
 
-### Box<T> 的 Deref 实现
+### Box&lt;T&gt; 的 Deref 实现
 
 `Box<T>` 实现了 `Deref<Target = T>`，因此可以解引用为 `T`：
 
