@@ -1,4 +1,4 @@
-# 第 39 章：Drop trait 运行清理代码
+# 第 45 章 章：Drop trait 运行清理代码
 
 &gt; **本章目标**：理解 Drop trait 的概念与作用，掌握实现 Drop trait 的方法，理解 Drop 的调用时机（变量离开作用域），掌握 `std::mem::drop` 主动释放资源，理解 Drop 顺序（字段逆序、结构体字段顺序），能在需要清理资源时正确实现 Drop。
 

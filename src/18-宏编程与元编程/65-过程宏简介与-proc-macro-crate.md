@@ -139,7 +139,7 @@ pub fn log_calls(_attr: TokenStream, item: TokenStream) -> TokenStream {
 | `syn` | 解析 Rust 代码为语法树（`TokenStream` → AST） |
 | `quote` | 将语法树或 Rust 代码片段转回 `TokenStream` |
 
-`syn` 提供 `parse_macro_input!` 宏将 `TokenStream` 解析为具体的 AST 类型（如 `DeriveInput`、`ItemFn`）；`quote!` 宏则用于生成输出代码，支持 `#var` 插值语法。
+`syn` 提供 `parse_macro_input!` 宏将 `TokenStream` 解析为具体的 AST 类型（如 `DeriveInput`、`ItemFn`）；`quote!` 宏用于生成输出代码，支持 `#var` 插值语法。
 
 ## 65.6 过程宏的局限
 

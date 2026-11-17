@@ -9,7 +9,7 @@
 编写 derive 需要三个 crate：
 
 1. **宏定义 crate**（`proc-macro = true`）：编写宏逻辑
-2. ** trait 定义 crate**：定义要自动实现的 trait
+2. **trait 定义 crate**：定义要自动实现的 trait
 3. **使用 crate**：使用 `#[derive(Trait)]`
 
 ### 示例：自定义 `HelloMacro` trait

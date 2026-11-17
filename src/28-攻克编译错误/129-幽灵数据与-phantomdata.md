@@ -1,4 +1,4 @@
-# 第 129 章：幽灵数据与 PhantomData
+# 第 129 章 章：幽灵数据与 PhantomData
 
 &gt; **本章目标**：理解“幽灵数据”（phantom data）的概念，掌握 `std::marker::PhantomData<T>` 的用法，理解 PhantomData 在类型系统中的作用（标记类型所有权、Send/Sync、Drop 等自动 trait），能正确在自定义类型中使用 PhantomData。
 

@@ -1,10 +1,10 @@
-# 第 23 章：Result 与可恢复错误
+# 第 27 章：Result 与可恢复错误
 
 &gt; **本章目标**：掌握 `Result<T, E>` 枚举的定义与用法，理解 `Ok` 与 `Err` 的含义，掌握 `match` 处理、`unwrap()`/`expect()`、`?` 算子等多种错误处理方式，能在实际程序中正确选择错误处理策略。
 
 可恢复错误使用 `Result<T, E>` 枚举表示。`Result` 是标准库定义的枚举，有两个变体：`Ok(T)` 表示成功并包含返回值，`Err(E)` 表示失败并包含错误信息。
 
-## 23.1 Result 定义
+## 27.1 Result 定义
 
 ```rust
 enum Result<T, E> {
@@ -16,7 +16,7 @@ enum Result<T, E> {
 - `Ok(T)`：操作成功，包含返回值 `T`
 - `Err(E)`：操作失败，包含错误信息 `E`
 
-## 23.2 匹配 Result
+## 27.2 匹配 Result
 
 最基本的处理方式是使用 `match`：
 
@@ -57,7 +57,7 @@ fn main() {
 
 这种嵌套的 `match` 代码较为冗长，Rust 提供了更简洁的方法。
 
-## 23.3 unwrap() 与 expect()
+## 27.3 unwrap() 与 expect()
 
 `unwrap()` 是 `Result<T, E>` 的一个方法，如果结果是 `Ok` 就返回内部值，如果是 `Err` 则调用 `panic!`：
 
@@ -82,7 +82,7 @@ fn main() {
 
 **建议**：在生产代码中谨慎使用 `unwrap()`，因为它会在错误时 panic。`expect()` 至少能提供更有意义的错误信息。
 
-## 23.4 ? 算子与错误传播
+## 27.4 ? 算子与错误传播
 
 当你编写的函数可能返回错误，但不想在这里立即处理，而是将错误传递给调用者时，可以使用 `?` 算子。
 
@@ -152,7 +152,7 @@ fn first_char(s: &str) -> Option<char> {
 }
 ```
 
-## 23.5 可恢复错误的处理策略总结
+## 27.5 可恢复错误的处理策略总结
 
 | 方法 | 行为 | 适用场景 |
 |------|------|---------|
@@ -163,7 +163,7 @@ fn first_char(s: &str) -> Option<char> {
 | `unwrap_or(default)` | `Ok` 返回值，`Err` 返回默认值 | 需要提供默认值的情况 |
 | `unwrap_or_else(closure)` | `Ok` 返回值，`Err` 调用闭包生成默认值 | 默认值需要计算的情况 |
 
-## 23.6 练习
+## 27.6 练习
 
 ### 练习 1：读取文件内容
 
@@ -182,10 +182,6 @@ fn first_char(s: &str) -> Option<char> {
 编写一个函数，同时读取两个文件并将它们的内容拼接。使用 `?` 算子处理每个文件读取可能发生的错误。
 
 **提示**：函数签名可以是 `fn read_two_files(path1: &str, path2: &str) -> Result<String, io::Error>`。
-
-### 练习 4：自定义错误类型
-
-定义一个枚举 `MyError`，包含 `IoError(io::Error)` 和 `ParseError(String)` 两个变体。为 `MyError` 实现 `From<io::Error>`，使 `?` 算子可以自动将 `io::Error` 转换为 `MyError`。
 
 ## 小结
 

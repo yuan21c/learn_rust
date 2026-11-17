@@ -1,4 +1,4 @@
-# 第 2 章：Hello World 与 Cargo 基础
+# 第 2 章 章：Hello World 与 Cargo 基础
 
 &gt; **本章目标**：编写并运行第一个 Rust 程序，理解 `main` 函数作为程序入口，掌握 Cargo 项目的目录结构和常用命令，能够使用 `cargo new`、`cargo run`、`cargo build`、`cargo check`、`cargo test` 完成编译、运行、检查和测试。
 

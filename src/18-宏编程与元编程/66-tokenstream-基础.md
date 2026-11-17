@@ -110,7 +110,7 @@ let span = Span::def_site();  // 定义位置
 | `proc_macro::TokenStream` | 过程宏 crate 的输入输出，只能在过程宏函数中使用 |
 | `proc_macro2::TokenStream` | 可用于测试、非过程宏上下文，功能更完整，可与 `proc_macro::TokenStream` 互转 |
 
-在过程宏中，通常使用 `proc_macro2` 进行 token 流的操作（因为 `proc_macro` 功能较受限），最后再转回 `proc_macro::TokenStream` 输出。
+在过程宏中，通常使用 `proc_macro2` 进行 token 流的操作（因为 `proc_macro` 功能较受限），最后再转回 `proc_macro::TokenStream` 输出：
 
 ```rust
 use proc_macro::TokenStream;

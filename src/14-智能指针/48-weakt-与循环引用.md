@@ -1,4 +1,4 @@
-# 第 48 章：Weak&lt;T&gt; 与循环引用
+# 第 48 章 章：Weak&lt;T&gt; 与循环引用
 
 &gt; **本章目标**：理解引用计数的循环引用问题，掌握 `Weak<T>` 弱引用的概念与用法，掌握 `Rc::downgrade()` 创建弱引用、`Weak::upgrade()` 尝试升级为强引用，理解 `Weak` 不增加强引用计数、如何打破循环引用，能使用 `Rc<RefCell<T>>` 与 `Weak<RefCell<T>>` 组合构建树形和图形结构。
 

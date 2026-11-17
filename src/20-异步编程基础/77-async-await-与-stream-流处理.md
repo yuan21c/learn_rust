@@ -1,4 +1,4 @@
-# 第 77 章：async / await 与 Stream 流处理
+# 第 77 章 章：async / await 与 Stream 流处理
 
 &gt; **本章目标**：理解 Stream trait 的概念与作用，掌握 `Stream` 的 `next()` 方法、`StreamExt` 扩展 trait，理解流的创建、消费与转换，能使用 `tokio_stream` 或 `futures` 处理异步流数据。
 

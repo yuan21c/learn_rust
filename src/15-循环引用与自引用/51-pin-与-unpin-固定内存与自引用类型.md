@@ -30,7 +30,7 @@ struct MyType {
 
 ## 51.3 Pin&lt;P&gt; 类型
 
-`Pin<P>` 封装一个指针 `P`（如 `Box<T>`、`&mut T`），提供对内部数据的受限访问，保证数据不会被移动。
+`Pin<P>` 封装一个指针 `P`（如 `Box<T>`、`&mut T`），提供对内部数据的受限访问，保证指向的数据不会被移动。
 
 ### 创建 Pin
 
@@ -133,7 +133,7 @@ fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output>;
 
 | 误区 | 正确做法 |
 |------|---------|
-| 认为 `Pin` 胻止所有修改 | `Pin` 只防止移动，不防止修改（若 `T: Unpin`，仍可通过 `get_mut()` 修改） |
+| 认为 `Pin` 能防止所有修改 | `Pin` 只防止移动，不防止修改（若 `T: Unpin`，仍可通过 `get_mut()` 修改） |
 | 任何类型都可以 `Pin` | 只有指针类型（`Box<T>`、`&mut T` 等）可以封装为 `Pin` |
 | `Pin::new_unchecked` 是安全的 | 它是 `unsafe` 的，调用者需保证数据不会被移动 |
 | `Unpin` 与 `Pin` 无关 | `Unpin` 决定了类型能否在被 `Pin` 后仍被移动 |
@@ -142,7 +142,7 @@ fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output>;
 
 ### 练习 1：Box::pin 基础
 
-编写一个程序，使用 `Box::pin(42)` 创建一个固定的堆上整数，通过 `as_mut()` 修改其值并打印。
+编写一个程序，使用 `Box::pin(42)` 创建一个固定的堆上整数，通过 `as_mut()` 获取可变引用并修改其值并打印。
 
 ### 练习 2：PhantomPinned
 

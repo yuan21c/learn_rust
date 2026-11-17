@@ -1,4 +1,4 @@
-# 第 33 章：发布 Crate 到 Crates.io
+# 第 39 章 章：发布 Crate 到 Crates.io
 
 &gt; **本章目标**：理解 Crates.io 的作用，掌握准备发布 crate 的步骤（Cargo.toml 元数据、README、许可证），掌握 `cargo login`、`cargo publish`、`cargo yank` 的使用，了解语义化版本与发布后的版本管理。
 

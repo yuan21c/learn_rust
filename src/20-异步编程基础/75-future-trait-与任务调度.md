@@ -1,4 +1,4 @@
-# 第 75 章：Future trait 与任务调度
+# 第 75 章 章：Future trait 与任务调度
 
 &gt; **本章目标**：理解 Future trait 的定义与核心方法，理解 Poll 枚举与 Waker 机制，掌握手动实现 Future 的步骤，理解异步任务的调度模型，能编写简单的自定义 Future 和执行器。
 

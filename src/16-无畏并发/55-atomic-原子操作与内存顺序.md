@@ -9,7 +9,7 @@
 常见原子类型：
 
 | 类型 | 存储值 | 常用方法 |
-|------|--------|---------|
+|------|--------|----------|
 | `AtomicBool` | `bool` | `load`, `store`, `swap`, `compare_exchange` |
 | `AtomicIsize` | `isize` | `fetch_add`, `fetch_sub`, `load`, `store` |
 | `AtomicUsize` | `usize` | `fetch_add`, `fetch_sub`, `load`, `store` |

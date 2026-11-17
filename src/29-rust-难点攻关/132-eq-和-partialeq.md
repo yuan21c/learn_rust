@@ -1,4 +1,4 @@
-# 第 132 章：Eq 和 PartialEq
+# 第 132 章 章：Eq 和 PartialEq
 
 &gt; **本章目标**：理解 `Eq` 和 `PartialEq` trait 的区别与关系，掌握 `#[derive(PartialEq, Eq)]` 的使用，理解浮点数类型为什么不实现 `Eq`，能正确为自定义类型实现或推导相等性比较。
 
