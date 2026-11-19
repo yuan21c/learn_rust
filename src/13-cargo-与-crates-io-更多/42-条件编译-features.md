@@ -4,7 +4,7 @@
 
 Features（特性）是 Cargo 提供的条件编译机制，允许你根据用户的需求选择性地编译代码。通过特性，可以将 crate 的功能拆分为多个可选模块，减少不必要的依赖和编译产物。
 
-## 36.1 定义特性
+## 42.1 定义特性
 
 在 `Cargo.toml` 的 `[features]` 部分定义特性：
 
@@ -34,7 +34,7 @@ feature_b = ["feature_a"]
 feature_c = ["dep:some_crate"]
 ```
 
-## 36.2 可选依赖
+## 42.2 可选依赖
 
 可选依赖是在 `Cargo.toml` 的 `[dependencies]` 部分标记 `optional = true` 的依赖，只有当对应的特性启用时才会编译和链接：
 
@@ -49,7 +49,7 @@ serde = ["dep:serde"]
 
 当用户启用 `serde` 特性时，`serde` crate 才会被编译；否则不会下载和编译 `serde`。
 
-## 36.3 代码中的条件编译
+## 42.3 代码中的条件编译
 
 使用 `#[cfg(feature = "...")]` 属性在代码中根据特性条件编译：
 
@@ -86,7 +86,7 @@ fn main() {
 }
 ```
 
-## 36.4 默认特性
+## 42.4 默认特性
 
 `default` 特性决定了 crate 默认启用哪些特性。如果不希望任何特性默认启用，可以设置 `default = []`：
 
@@ -110,7 +110,7 @@ my_crate = { version = "0.1", default-features = false, features = ["serde"] }
 
 这可以减少不必要的依赖，缩短编译时间。
 
-## 36.5 特性的传递性
+## 42.5 特性的传递性
 
 特性是传递的：如果 crate A 依赖 crate B，且 B 启用了某个特性，那么 A 的构建会包含 B 的该特性。不同 crate 对同一个依赖启用不同特性时，Cargo 会合并特性（特性是累加的，不会互斥）。
 
@@ -119,7 +119,7 @@ my_crate = { version = "0.1", default-features = false, features = ["serde"] }
 - crate Y 依赖 `serde`，启用 `serde/rc` 特性
 - 最终 `serde` 会同时启用 `derive` 和 `rc` 特性
 
-## 36.6 常见使用场景
+## 42.6 常见使用场景
 
 | 场景 | 实现方式 |
 |------|---------|
@@ -147,7 +147,7 @@ use std::println;
 use core::println;
 ```
 
-## 36.7 练习
+## 42.7 练习
 
 ### 练习 1：定义特性
 

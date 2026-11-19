@@ -4,11 +4,11 @@
 
 Crates.io 是 Rust 社区的包注册中心，开发者可以将自己的 crate 发布到上面，供其他 Rust 程序员使用。本章介绍如何将自己的 crate 发布到 Crates.io。
 
-## 33.1 Crates.io 简介
+## 39.1 Crates.io 简介
 
 Crates.io 是 Rust 的官方包注册中心，类似于 Python 的 PyPI、Node.js 的 npm 或 Ruby 的 RubyGems。当你在 `Cargo.toml` 中添加依赖时，Cargo 会默认从 Crates.io 下载对应的 crate。
 
-## 33.2 准备发布 crate
+## 39.2 准备发布 crate
 
 在发布 crate 之前，需要确保 `Cargo.toml` 中的元数据完整，并且包含必要的文件。
 
@@ -46,7 +46,7 @@ documentation = "https://docs.rs/my_crate"
 - `LICENSE`：许可证文件
 - `src/`：源代码目录
 
-## 33.3 登录 Crates.io
+## 39.3 登录 Crates.io
 
 发布前需要登录 Crates.io 账号：
 
@@ -56,7 +56,7 @@ cargo login
 
 运行后会提示输入从 [Crates.io](https://crates.io) 获取的 API token。你可以在 Crates.io 的账号设置页面生成 token。
 
-## 33.4 发布 crate
+## 39.4 发布 crate
 
 在包的根目录下运行：
 
@@ -80,7 +80,7 @@ cargo publish
 - [ ] `LICENSE` 文件已添加
 - [ ] 已运行 `cargo login`
 
-## 33.5 语义化版本
+## 39.5 语义化版本
 
 Crates.io 遵循语义化版本（SemVer）：`主版本.次版本.修订版本`（`MAJOR.MINOR.PATCH`）。
 
@@ -95,7 +95,7 @@ Crates.io 遵循语义化版本（SemVer）：`主版本.次版本.修订版本`
 - `"=1.0.0"`：精确版本
 - `">=1.0.0, <2.0.0"`：版本范围
 
-## 33.6 撤回发布（yank）
+## 39.6 撤回发布（yank）
 
 如果发布了有问题的版本，可以使用 `cargo yank` 撤回：
 
@@ -108,11 +108,11 @@ cargo unyank --vers 1.0.1  # 恢复已撤回的版本
 
 > 撤回不等于删除，它只是标记该版本不应被新项目使用。如果是敏感信息泄露等严重问题，应联系 Crates.io 管理员进行完整删除。
 
-## 33.7 发布后的版本管理
+## 39.7 发布后的版本管理
 
 发布新版本时，只需修改 `Cargo.toml` 中的 `version` 字段，再运行 `cargo publish` 即可。旧版本会保留在 Crates.io 上，既有项目可以继续使用旧版本，新项目可以选择升级到新版本。
 
-## 33.8 练习
+## 39.8 练习
 
 ### 练习 1：准备发布
 

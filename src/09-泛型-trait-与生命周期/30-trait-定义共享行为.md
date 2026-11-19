@@ -4,7 +4,7 @@
 
 Trait 告诉 Rust 某个类型拥有哪些功能，可以与其他语言的“接口”类比。你可以为自定义类型实现标准库的 trait，也可以定义自己的 trait。
 
-## 26.1 定义 trait
+## 30.1 定义 trait
 
 ```rust,playable
 pub trait Summary {
@@ -14,7 +14,7 @@ pub trait Summary {
 
 trait 定义了一组方法签名，具体的类型可以选择实现这些方法。
 
-## 26.2 为类型实现 trait
+## 30.2 为类型实现 trait
 
 ```rust,playable
 pub trait Summary {
@@ -73,7 +73,7 @@ fn main() {
 horse_ebooks: of course, as you probably already know, people
 ```
 
-## 26.3 将 trait 作为参数
+## 30.3 将 trait 作为参数
 
 可以使用 `impl Trait` 语法接受任何实现了该 trait 的类型：
 
@@ -103,7 +103,7 @@ use std::fmt::Display;
 fn notify3(item: &(impl Summary + Display)) {}
 ```
 
-## 26.4 多个 trait bound 和 where 子句
+## 30.4 多个 trait bound 和 where 子句
 
 当约束过多时，可以使用 `where` 子句让签名更清晰：
 
@@ -119,7 +119,7 @@ where
 }
 ```
 
-## 26.5 返回实现了 trait 的类型
+## 30.5 返回实现了 trait 的类型
 
 可以使用 `impl Trait` 作为返回类型，表示“返回某种实现了该 trait 的具体类型，但不指定是哪一种”：
 
@@ -143,7 +143,7 @@ fn returns_summarizable() -> impl Summary {
 
 这在你不想暴露具体返回类型时很有用，例如在闭包、迭代器适配器等场景中。
 
-## 26.6 默认方法
+## 30.6 默认方法
 
 Trait 可以为方法提供默认实现，具体类型可以选择覆盖：
 
@@ -169,7 +169,7 @@ pub trait Summary {
 }
 ```
 
-## 26.7 遍历 trait 实现的限制（孤儿规则）
+## 30.7 遍历 trait 实现的限制（孤儿规则）
 
 你只能为**本 crate 定义的类型**实现**本 crate 定义的 trait**，或者为**本 crate 定义的类型**实现**外部 crate 的 trait**。不能为外部类型实现外部 trait（这称为“孤儿规则”）。
 
@@ -179,7 +179,7 @@ pub trait Summary {
 
 孤儿规则确保了程序的安全性：如果允许为外部类型实现外部 trait，两个不同的 crate 可能为同一类型实现同一 trait，导致编译器无法确定应该使用哪个实现，破坏连贯性（coherence）。
 
-## 26.8 练习
+## 30.8 练习
 
 ### 练习 1：自定义 trait
 
