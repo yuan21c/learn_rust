@@ -1,4 +1,4 @@
-# 第 76 章 章：Pin 与 Unpin：定海神针
+# 第 76 章：Pin 与 Unpin：定海神针
 
 &gt; **本章目标**：理解 Pin 在异步编程中的关键作用，掌握 `Pin<P>` 在 Future 状态机中的应用，理解 `Unpin` 与 `!Unpin`，能使用 `Box::pin()` 固定 Future，理解为什么异步代码中的自引用需要 Pin。
 

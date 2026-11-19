@@ -1,4 +1,4 @@
-# 第 135 章 章：move、Copy 和 Clone
+# 第 135 章：move、Copy 和 Clone
 
 &gt; **本章目标**：理解 Rust 的 move 语义、Copy trait 和 Clone trait 的区别与关系，掌握何时发生所有权移动、何时发生位拷贝，掌握 `#[derive(Copy, Clone)]` 的使用条件，能正确选择和实现类型的复制语义。
 

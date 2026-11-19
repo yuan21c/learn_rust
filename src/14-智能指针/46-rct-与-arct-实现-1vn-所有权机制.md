@@ -1,4 +1,4 @@
-# 第 46 章 章：Rc&lt;T&gt; 与 Arc&lt;T&gt; 实现 1vN 所有权机制
+# 第 46 章：Rc&lt;T&gt; 与 Arc&lt;T&gt; 实现 1vN 所有权机制
 
 &gt; **本章目标**：理解 Rc&lt;T&gt; 与 Arc&lt;T&gt; 的概念与区别，掌握多所有者场景下的共享所有权，理解 Rc 仅适用于单线程、Arc 适用于多线程，掌握 `Rc::clone` 增加引用计数、`Rc::strong_count` 查看引用数，能在需要多个所有者时正确选择 Rc 或 Arc。
 

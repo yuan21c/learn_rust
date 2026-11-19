@@ -1,4 +1,4 @@
-# 第 70 章 章：类函数宏（Function-like macro）
+# 第 70 章：类函数宏（Function-like macro）
 
 &gt; **本章目标**：理解类函数过程宏的概念与用法，掌握 `#[proc_macro]` 的定义方式，理解类函数宏接收单个 `TokenStream` 参数并返回 `TokenStream` 的机制，能编写类函数过程宏生成任意代码。
 

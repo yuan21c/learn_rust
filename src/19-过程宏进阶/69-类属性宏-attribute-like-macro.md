@@ -1,4 +1,4 @@
-# 第 69 章 章：类属性宏（Attribute-like macro）
+# 第 69 章：类属性宏（Attribute-like macro）
 
 &gt; **本章目标**：理解类属性宏的概念与用法，掌握 `#[proc_macro_attribute]` 的定义方式，理解属性宏接收两个参数（属性参数和被标记项）的机制，能编写类属性宏来修改函数、结构体等项的行为。
 

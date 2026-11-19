@@ -1,4 +1,4 @@
-# 第 47 章 章：Cell&lt;T&gt; 与 RefCell&lt;T&gt; 内部可变性
+# 第 47 章：Cell&lt;T&gt; 与 RefCell&lt;T&gt; 内部可变性
 
 &gt; **本章目标**：理解内部可变性（Interior Mutability）的概念，掌握 `Cell<T>` 和 `RefCell<T>` 的用法与区别，理解 `Cell` 适用于 `Copy` 类型、`RefCell` 适用于非 `Copy` 类型，掌握 `RefCell` 的运行时借用检查与 `borrow()`/`borrow_mut()` 方法，能在需要通过不可变引用修改数据时使用内部可变性。
 

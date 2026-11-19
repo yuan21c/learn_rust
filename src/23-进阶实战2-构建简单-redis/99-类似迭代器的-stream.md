@@ -1,4 +1,4 @@
-# 第 99 章 章：类似迭代器的 Stream
+# 第 99 章：类似迭代器的 Stream
 
 &gt; **本章目标**：理解 `Stream` trait 的概念与作用，掌握 `StreamExt` 扩展 trait 的常用方法（`next`、`map`、`filter`、`take`、`for_each`、`collect`），理解流的创建与消费，能使用 `tokio_stream` 或 `futures` 处理异步流数据。
 

@@ -1,4 +1,4 @@
-# 第 44 章 章：通过 Deref trait 将智能指针当作常规引用处理
+# 第 44 章：通过 Deref trait 将智能指针当作常规引用处理
 
 &gt; **本章目标**：理解 Deref trait 的概念与作用，掌握智能指针如何通过 Deref 实现自动解引用，理解 Deref 强制转换（deref coercion），能将 Box&lt;T&gt;、Rc&lt;T&gt;、String 等智能指针像普通引用一样使用。
 

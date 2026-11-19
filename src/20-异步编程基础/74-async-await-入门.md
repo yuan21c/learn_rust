@@ -1,4 +1,4 @@
-# 第 74 章 章：async / await 入门
+# 第 74 章：async / await 入门
 
 &gt; **本章目标**：掌握 `async fn` 和 `async` 块的定义与调用，理解 `.await` 的行为，掌握异步函数的惰性特性，理解 `JoinHandle` 与多个异步任务的并发执行，能编写简单的异步程序。
 
