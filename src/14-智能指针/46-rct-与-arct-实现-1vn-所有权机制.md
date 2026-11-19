@@ -1,10 +1,10 @@
-# 第 46 章：Rc&lt;T&gt; 与 Arc&lt;T&gt; 实现 1vN 所有权机制
+# 第 46 章：Rc&lt;T> 与 Arc&lt;T> 实现 1vN 所有权机制
 
-&gt; **本章目标**：理解 Rc&lt;T&gt; 与 Arc&lt;T&gt; 的概念与区别，掌握多所有者场景下的共享所有权，理解 Rc 仅适用于单线程、Arc 适用于多线程，掌握 `Rc::clone` 增加引用计数、`Rc::strong_count` 查看引用数，能在需要多个所有者时正确选择 Rc 或 Arc。
+> **本章目标**：理解 Rc&lt;T> 与 Arc&lt;T> 的概念与区别，掌握多所有者场景下的共享所有权，理解 Rc 仅适用于单线程、Arc 适用于多线程，掌握 `Rc::clone` 增加引用计数、`Rc::strong_count` 查看引用数，能在需要多个所有者时正确选择 Rc 或 Arc。
 
 Rust 的所有权系统默认是每个值只有一个所有者。但在某些场景下，需要多个所有者共享同一个数据。此时可以使用引用计数智能指针 `Rc<T>`（单线程）和 `Arc<T>`（多线程）。
 
-## 40.1 Rc&lt;T&gt;：引用计数智能指针
+## 40.1 Rc&lt;T>：引用计数智能指针
 
 `Rc<T>`（Reference Counted）通过引用计数实现多所有权。每当克隆一个 `Rc<T>`，引用计数加 1；每当一个 `Rc<T>` 离开作用域，引用计数减 1。当引用计数归零时，数据被释放。
 
@@ -33,7 +33,7 @@ fn main() {
 - **不可变引用**：`Rc<T>` 只允许不可变访问内部数据，如果需要修改，需配合 `RefCell<T>`（内部可变性，第 47 章）
 - **clone 增加引用计数**：`Rc::clone(&a)` 不会深拷贝数据，只是增加引用计数
 
-## 40.2 Arc&lt;T&gt;：原子引用计数智能指针
+## 40.2 Arc&lt;T>：原子引用计数智能指针
 
 `Arc<T>`（Atomic Reference Counted）是 `Rc<T>` 的多线程版本，使用原子操作管理引用计数，可以安全地在多线程之间共享。
 
@@ -61,7 +61,7 @@ fn main() {
 
 ### Rc 与 Arc 的区别
 
-| 特性 | Rc&lt;T&gt; | Arc&lt;T&gt; |
+| 特性 | Rc&lt;T> | Arc&lt;T> |
 |------|-------|--------|
 | 线程安全 | 否（单线程） | 是（多线程） |
 | 引用计数操作 | 普通整数操作 | 原子操作 |
@@ -70,7 +70,7 @@ fn main() {
 
 **选择建议**：如果在单线程中使用，优先选择 `Rc<T>`；如果需要在多线程之间共享，必须使用 `Arc<T>`。
 
-## 40.3 Rc&lt;T&gt; 的局限：只能不可变借用
+## 40.3 Rc&lt;T> 的局限：只能不可变借用
 
 `Rc<T>` 只允许不可变访问内部数据，不能直接修改：
 
@@ -85,7 +85,7 @@ fn main() {
 
 如果需要通过 `Rc` 修改内部数据，可以配合 `RefCell<T>`（内部可变性），即 `Rc<RefCell<T>>`，这在第 47 章详细介绍。
 
-## 40.4 弱引用：Weak&lt;T&gt;
+## 40.4 弱引用：Weak&lt;T>
 
 `Rc<T>` 和 `Arc<T>` 还提供了弱引用 `Weak<T>`，用于打破引用计数的循环引用。弱引用不增加强引用计数，当强引用计数归零时，数据会被释放，即使还有弱引用存在。
 
@@ -129,7 +129,7 @@ fn main() {
 
 ## 参考
 
-- [The Rust Programming Language - Rc&lt;T&gt; 与 Arc&lt;T&gt; 实现 1vN 所有权机制](https://doc.rust-lang.org/book/ch15-04-rc.html)
+- [The Rust Programming Language - Rc&lt;T> 与 Arc&lt;T> 实现 1vN 所有权机制](https://doc.rust-lang.org/book/ch15-04-rc.html)
 - [Rust By Example - Rc](https://doc.rust-lang.org/rust-by-example/std/rc.html)
 - [Rust 标准库文档 - Rc](https://doc.rust-lang.org/std/rc/struct.Rc.html)
 - [Rust 标准库文档 - Arc](https://doc.rust-lang.org/std/sync/struct.Arc.html)

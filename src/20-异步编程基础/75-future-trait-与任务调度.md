@@ -1,6 +1,6 @@
 # 第 75 章：Future trait 与任务调度
 
-&gt; **本章目标**：理解 Future trait 的定义与核心方法，理解 Poll 枚举与 Waker 机制，掌握手动实现 Future 的步骤，理解异步任务的调度模型，能编写简单的自定义 Future 和执行器。
+> **本章目标**：理解 Future trait 的定义与核心方法，理解 Poll 枚举与 Waker 机制，掌握手动实现 Future 的步骤，理解异步任务的调度模型，能编写简单的自定义 Future 和执行器。
 
 Future 是 Rust 异步编程的核心抽象。本章深入讲解 Future trait 的工作原理、Waker 唤醒机制，以及如何手动实现 Future 和简单的任务调度。
 
@@ -98,7 +98,7 @@ impl Future for TimerFuture {
 }
 ```
 
-&gt; 这个示例简化了实际实现，真实的计时器 Future 需要记录 `start_time` 并正确处理 waker 的注册与取消。
+> 这个示例简化了实际实现，真实的计时器 Future 需要记录 `start_time` 并正确处理 waker 的注册与取消。
 
 ## 75.5 异步任务调度模型
 

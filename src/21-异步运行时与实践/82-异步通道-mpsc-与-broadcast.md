@@ -1,6 +1,6 @@
 # 第 82 章：异步通道 mpsc 与 broadcast
 
-&gt; **本章目标**：掌握 Tokio 异步通道的使用，理解 `tokio::sync::mpsc` 和 `tokio::sync::broadcast` 的区别，能编写使用异步通道进行任务间通信的程序。
+> **本章目标**：掌握 Tokio 异步通道的使用，理解 `tokio::sync::mpsc` 和 `tokio::sync::broadcast` 的区别，能编写使用异步通道进行任务间通信的程序。
 
 Tokio 提供了异步通道，用于异步任务间的消息传递。
 

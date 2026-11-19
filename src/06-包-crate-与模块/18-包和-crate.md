@@ -1,6 +1,6 @@
 # 第 18 章：包和 Crate
 
-&gt; **本章目标**：理解 Rust 中“包（Package）”与“Crate”的区别，掌握 Cargo.toml 中 package 与 crate 的定义方式，了解二进制 crate 与库 crate 的用途，能正确创建和组织包。
+> **本章目标**：理解 Rust 中“包（Package）”与“Crate”的区别，掌握 Cargo.toml 中 package 与 crate 的定义方式，了解二进制 crate 与库 crate 的用途，能正确创建和组织包。
 
 在 Rust 的生态系统中，**包（Package）**和**Crate** 是两个容易混淆但含义不同的概念。本章详细讲解它们的区别、关系，以及如何通过 Cargo 定义和管理包。
 
@@ -74,7 +74,7 @@ fn main() {
 }
 ```
 
-&gt; 注意：`my_package` 是包名，在 `Cargo.toml` 的 `[package]` 部分定义的 `name` 字段。使用时通过包名导入库中的公有项。
+> 注意：`my_package` 是包名，在 `Cargo.toml` 的 `[package]` 部分定义的 `name` 字段。使用时通过包名导入库中的公有项。
 
 ## 18.3 Cargo.toml 中的 Package 定义
 

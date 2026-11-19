@@ -1,6 +1,6 @@
 # 第 105 章：不安全代码与 FFI：unsafe 块与 extern 函数
 
-&gt; **本章目标**：理解 unsafe 块在 FFI 中的作用，掌握 extern 函数的声明和调用，理解 FFI 中的安全边界，能编写正确的 FFI 调用代码。
+> **本章目标**：理解 unsafe 块在 FFI 中的作用，掌握 extern 函数的声明和调用，理解 FFI 中的安全边界，能编写正确的 FFI 调用代码。
 
 ## 105.1 unsafe 块
 

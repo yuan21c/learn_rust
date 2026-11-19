@@ -1,6 +1,6 @@
 # 第 55 章：Atomic 原子操作与内存顺序
 
-&gt; **本章目标**：理解原子操作的概念与作用，掌握 `std::sync::atomic` 中常见原子类型（`AtomicBool`、`AtomicIsize`、`AtomicUsize` 等）的用法，理解内存顺序（`Relaxed`、`Release`、`Acquire`、`AcqRel`、`SeqCst`），能编写无锁的线程安全计数器和标志位。
+> **本章目标**：理解原子操作的概念与作用，掌握 `std::sync::atomic` 中常见原子类型（`AtomicBool`、`AtomicIsize`、`AtomicUsize` 等）的用法，理解内存顺序（`Relaxed`、`Release`、`Acquire`、`AcqRel`、`SeqCst`），能编写无锁的线程安全计数器和标志位。
 
 原子操作（Atomic）是一种无锁的同步机制，操作在硬件层面保证不可分割，适用于简单的共享状态（如计数器、布尔标志）。Rust 标准库在 `std::sync::atomic` 模块中提供了原子类型。
 

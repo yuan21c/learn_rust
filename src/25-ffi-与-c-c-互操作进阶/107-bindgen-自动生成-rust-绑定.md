@@ -1,6 +1,6 @@
 # 第 107 章：bindgen：自动生成 Rust 绑定
 
-&gt; **本章目标**：理解 bindgen 的概念和用法，掌握使用 bindgen 自动生成 Rust 绑定代码，能将 C/C++ 头文件转换为 Rust 绑定。
+> **本章目标**：理解 bindgen 的概念和用法，掌握使用 bindgen 自动生成 Rust 绑定代码，能将 C/C++ 头文件转换为 Rust 绑定。
 
 bindgen 是 Rust 社区常用的工具，用于自动从 C/C++ 头文件生成 Rust FFI 绑定代码。
 

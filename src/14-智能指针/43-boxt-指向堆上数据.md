@@ -1,10 +1,10 @@
-# 第 43 章：Box&lt;T&gt; 指向堆上数据
+# 第 43 章：Box&lt;T> 指向堆上数据
 
-&gt; **本章目标**：理解 Box&lt;T&gt; 智能指针的概念与作用，掌握 Box 的创建、解引用、在堆上存储数据的场景，理解 Box 与递归类型（如 Cons 列表）的配合，能在需要堆分配或所有权转移时使用 Box。
+> **本章目标**：理解 Box&lt;T> 智能指针的概念与作用，掌握 Box 的创建、解引用、在堆上存储数据的场景，理解 Box 与递归类型（如 Cons 列表）的配合，能在需要堆分配或所有权转移时使用 Box。
 
 `Box<T>` 是 Rust 最简单的智能指针之一，它将数据存储在堆上，栈上只保存一个指向堆数据的指针。`Box<T>` 实现了 `Deref` trait，可以像引用一样使用，也实现了 `Drop` trait，在离开作用域时自动清理堆数据。
 
-## 37.1 Box&lt;T&gt; 的基本用法
+## 37.1 Box&lt;T> 的基本用法
 
 使用 `Box::new()` 将数据放在堆上：
 
@@ -88,7 +88,7 @@ fn main() {
 | 存储位置 | 大小确定性 | 访问速度 | 所有权转移开销 |
 |---------|-----------|---------|-------------|
 | 栈（直接存储） | 编译时已知 | 快 | 复制整个数据 |
-| 堆（Box&lt;T&gt;） | 运行时可增长 | 稍慢（需解引用） | 只复制指针 |
+| 堆（Box&lt;T>） | 运行时可增长 | 稍慢（需解引用） | 只复制指针 |
 
 使用 `Box` 时，栈上只存储一个指针（通常是 8 字节，64 位系统），堆上存储实际数据。转移所有权时，只需复制栈上的指针，开销很小。
 
@@ -116,6 +116,6 @@ fn main() {
 
 ## 参考
 
-- [The Rust Programming Language - Box&lt;T&gt; 指向堆上数据](https://doc.rust-lang.org/book/ch15-01-box.html)
+- [The Rust Programming Language - Box&lt;T> 指向堆上数据](https://doc.rust-lang.org/book/ch15-01-box.html)
 - [Rust By Example - Box](https://doc.rust-lang.org/rust-by-example/std/box.html)
 - [Rust 标准库文档 - Box](https://doc.rust-lang.org/std/boxed/struct.Box.html)

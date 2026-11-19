@@ -1,6 +1,6 @@
 # 第 108 章：cc crate：在 build.rs 中编译 C/C++ 代码
 
-&gt; **本章目标**：掌握使用 cc crate 在构建脚本中编译 C/C++ 代码，理解构建脚本与 FFI 的配合，能编写混合 Rust 和 C/C++ 的项目。
+> **本章目标**：掌握使用 cc crate 在构建脚本中编译 C/C++ 代码，理解构建脚本与 FFI 的配合，能编写混合 Rust 和 C/C++ 的项目。
 
 cc crate 是 Rust 生态中常用的工具，用于在构建脚本（build.rs）中编译 C/C++ 代码，并将其链接到 Rust 程序中。
 

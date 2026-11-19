@@ -1,6 +1,6 @@
 # 第 102 章：FFI 简介：为何需要与 C/C++ 互操作
 
-&gt; **本章目标**：理解 FFI（Foreign Function Interface）的概念，了解 Rust 与 C/C++ 互操作的必要性，掌握 FFI 的基本安全模型，能理解为什么需要与 C/C++ 代码互操作。
+> **本章目标**：理解 FFI（Foreign Function Interface）的概念，了解 Rust 与 C/C++ 互操作的必要性，掌握 FFI 的基本安全模型，能理解为什么需要与 C/C++ 代码互操作。
 
 FFI（Foreign Function Interface，外函数接口）是指一种编程语言调用另一种编程语言编写的函数的机制。Rust 通过 FFI 可以与 C/C++ 等语言编写的代码互操作。
 

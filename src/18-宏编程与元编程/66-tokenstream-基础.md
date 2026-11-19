@@ -1,6 +1,6 @@
 # 第 66 章：TokenStream 基础
 
-&gt; **本章目标**：理解 `TokenStream` 的概念与作用，掌握 `TokenStream`、`TokenTree`、`Ident`、`Literal`、`Punct`、`Group` 等核心类型，了解过程宏中如何解析和生成 `TokenStream`，能使用 `syn` 和 `quote` 处理 token 流。
+> **本章目标**：理解 `TokenStream` 的概念与作用，掌握 `TokenStream`、`TokenTree`、`Ident`、`Literal`、`Punct`、`Group` 等核心类型，了解过程宏中如何解析和生成 `TokenStream`，能使用 `syn` 和 `quote` 处理 token 流。
 
 `TokenStream` 是 Rust 过程宏的核心数据类型，代表一段 Rust 代码的“标记流”（token stream），即经过词法分析后的 token 序列。过程宏接收 `TokenStream` 作为输入，输出转换后的 `TokenStream`。
 

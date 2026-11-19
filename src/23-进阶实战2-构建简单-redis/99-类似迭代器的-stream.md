@@ -1,6 +1,6 @@
 # 第 99 章：类似迭代器的 Stream
 
-&gt; **本章目标**：理解 `Stream` trait 的概念与作用，掌握 `StreamExt` 扩展 trait 的常用方法（`next`、`map`、`filter`、`take`、`for_each`、`collect`），理解流的创建与消费，能使用 `tokio_stream` 或 `futures` 处理异步流数据。
+> **本章目标**：理解 `Stream` trait 的概念与作用，掌握 `StreamExt` 扩展 trait 的常用方法（`next`、`map`、`filter`、`take`、`for_each`、`collect`），理解流的创建与消费，能使用 `tokio_stream` 或 `futures` 处理异步流数据。
 
 流（Stream）是异步编程中的“异步迭代器”，表示一系列随时间产生的值。与 `Iterator` 产出同步值不同，`Stream` 产出异步值，需要 `.await` 获取每个元素。
 

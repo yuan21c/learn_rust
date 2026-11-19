@@ -1,6 +1,6 @@
 # 第 119 章：Clone 与 Copy
 
-&gt; **本章目标**：理解 Clone 与 Copy trait 的区别与用法，掌握何时使用 Clone、何时使用 Copy，能正确为自定义类型实现这两个 trait，避免不必要的克隆开销。
+> **本章目标**：理解 Clone 与 Copy trait 的区别与用法，掌握何时使用 Clone、何时使用 Copy，能正确为自定义类型实现这两个 trait，避免不必要的克隆开销。
 
 Rust 中值的复制主要通过两种机制实现：`Clone` trait 和 `Copy` trait。理解它们的区别对于编写高性能代码至关重要。
 

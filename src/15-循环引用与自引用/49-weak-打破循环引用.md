@@ -1,6 +1,6 @@
 # 第 49 章：Weak 打破循环引用
 
-&gt; **本章目标**：理解引用计数的循环引用问题，掌握 `Weak<T>` 弱引用的概念与用法，掌握 `Rc::downgrade()` 创建弱引用、`Weak::upgrade()` 尝试升级为强引用，理解 `Weak` 不增加强引用计数、如何打破循环引用，能使用 `Rc<RefCell<T>>` 与 `Weak<RefCell<T>>` 组合构建树形和图形结构。
+> **本章目标**：理解引用计数的循环引用问题，掌握 `Weak<T>` 弱引用的概念与用法，掌握 `Rc::downgrade()` 创建弱引用、`Weak::upgrade()` 尝试升级为强引用，理解 `Weak` 不增加强引用计数、如何打破循环引用，能使用 `Rc<RefCell<T>>` 与 `Weak<RefCell<T>>` 组合构建树形和图形结构。
 
 `Rc<T>` 和 `Arc<T>` 的引用计数在存在循环引用时会导致内存泄漏：两个或多个值互相引用，引用计数永远不会归零，数据无法被释放。`Weak<T>` 弱引用通过不增加强引用计数来打破这个循环。
 
@@ -39,7 +39,7 @@ fn main() {
 
 在这个例子中，`branch` 的 `children` 包含 `leaf`（强引用），`leaf` 的 `parent` 指向 `branch`（也强引用）。两者的引用计数都至少为 1，即使 `main` 函数结束，它们也不会被释放，造成内存泄漏。
 
-## 49.2 Weak&lt;T&gt; 弱引用
+## 49.2 Weak&lt;T> 弱引用
 
 `Weak<T>` 是 `Rc<T>` 的弱引用版本。弱引用**不增加**强引用计数，只增加弱引用计数。当强引用计数归零时，数据会被释放，即使还有弱引用存在。
 
@@ -183,6 +183,6 @@ fn main() {
 
 ## 参考
 
-- [The Rust Programming Language - Weak&lt;T&gt; 与循环引用](https://doc.rust-lang.org/book/ch15-06-reference-cycles.html)
+- [The Rust Programming Language - Weak&lt;T> 与循环引用](https://doc.rust-lang.org/book/ch15-06-reference-cycles.html)
 - [Rust By Example - Rc Weak](https://doc.rust-lang.org/rust-by-example/std/rc/weak.html)
 - [Rust 标准库文档 - Weak](https://doc.rust-lang.org/std/rc/struct.Weak.html)

@@ -1,10 +1,10 @@
-# 第 17 章：Option&lt;T&gt; 与 Result&lt;T, E&gt;
+# 第 17 章：Option&lt;T> 与 Result&lt;T, E>
 
-&gt; **本章目标**：掌握 Option&lt;T&gt; 和 Result&lt;T, E&gt; 枚举的定义与用法，理解可选值与可恢复错误的处理方式，掌握 map、and_then、unwrap_or 等常用方法，能安全地处理可选值和错误。
+> **本章目标**：掌握 Option&lt;T> 和 Result&lt;T, E> 枚举的定义与用法，理解可选值与可恢复错误的处理方式，掌握 map、and_then、unwrap_or 等常用方法，能安全地处理可选值和错误。
 
 Rust 没有空值（null），而是使用 `Option<T>` 和 `Result<T, E>` 枚举来表示可选值和可恢复错误。
 
-## 17.1 Option&lt;T&gt;：可选值
+## 17.1 Option&lt;T>：可选值
 
 `Option<T>` 表示一个值可能存在也可能不存在：
 
@@ -53,7 +53,7 @@ fn main() {
 }
 ```
 
-## 17.2 Result&lt;T, E&gt;：可恢复错误
+## 17.2 Result&lt;T, E>：可恢复错误
 
 `Result<T, E>` 表示操作可能成功也可能失败：
 
@@ -133,6 +133,6 @@ fn main() {
 
 ## 参考
 
-- [The Rust Programming Language - Option&lt;T&gt; 与 Result&lt;T, E&gt;](https://doc.rust-lang.org/book/ch06-01-enums.html)
+- [The Rust Programming Language - Option&lt;T> 与 Result&lt;T, E>](https://doc.rust-lang.org/book/ch06-01-enums.html)
 - [Rust By Example - Option](https://doc.rust-lang.org/rust-by-example/custom_types/enum_option.html)
 - [Rust By Example - Result](https://doc.rust-lang.org/rust-by-example/error/result.html)

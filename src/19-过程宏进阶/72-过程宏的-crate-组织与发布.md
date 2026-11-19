@@ -1,6 +1,6 @@
 # 第 72 章：过程宏的 crate 组织与发布
 
-&gt; **本章目标**：理解过程宏 crate 的组织结构，掌握三crate 拆分模式（trait 定义 crate、derive 宏 crate、internals crate），掌握 `proc-macro = true` 的配置与依赖限制，了解过程宏 crate 的发布与使用方式。
+> **本章目标**：理解过程宏 crate 的组织结构，掌握三crate 拆分模式（trait 定义 crate、derive 宏 crate、internals crate），掌握 `proc-macro = true` 的配置与依赖限制，了解过程宏 crate 的发布与使用方式。
 
 过程宏必须定义在声明了 `proc-macro = true` 的独立 crate 中。由于过程宏 crate 有一些限制（如不能包含普通代码、依赖受限等），实际项目中通常采用三crate 拆分模式来组织代码。
 

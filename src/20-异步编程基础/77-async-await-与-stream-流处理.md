@@ -1,6 +1,6 @@
 # 第 77 章：async / await 与 Stream 流处理
 
-&gt; **本章目标**：理解 Stream trait 的概念与作用，掌握 `Stream` 的 `next()` 方法、`StreamExt` 扩展 trait，理解流的创建、消费与转换，能使用 `tokio_stream` 或 `futures` 处理异步流数据。
+> **本章目标**：理解 Stream trait 的概念与作用，掌握 `Stream` 的 `next()` 方法、`StreamExt` 扩展 trait，理解流的创建、消费与转换，能使用 `tokio_stream` 或 `futures` 处理异步流数据。
 
 流（Stream）是异步编程中的“异步迭代器”，表示一系列随时间产生的值。与 `Future` 表示单个异步结果不同，`Stream` 表示多个异步结果的序列。
 

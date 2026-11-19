@@ -1,6 +1,6 @@
 # 第 16 章：if let 与 while let
 
-&gt; **本章目标**：掌握 `if let` 和 `while let` 语法，理解它们与 `match` 的关系，能在只关心单一模式时使用更简洁的语法编写代码。
+> **本章目标**：掌握 `if let` 和 `while let` 语法，理解它们与 `match` 的关系，能在只关心单一模式时使用更简洁的语法编写代码。
 
 `if let` 和 `while let` 是 Rust 提供的语法糖，用于在只关心单一模式时简化 `match` 表达式。
 
