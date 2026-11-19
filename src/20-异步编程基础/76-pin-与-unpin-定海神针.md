@@ -27,6 +27,14 @@ pub trait Future {
 
 大多数类型都实现了 `Unpin`，表示可以安全移动。异步状态机如果包含跨 `.await` 的自引用，编译器会将其标记为 `!Unpin`（通过 `PhantomPinned`），必须被 `Pin`。
 
+**Pin 的声音性说明**：
+
+- **固定不变量**：被 `Pin<P>` 封装的数据，其内存地址在 `Pin` 的生命周期内不得改变。
+- **`get_unchecked_mut` 安全契约**：调用 `Pin::get_unchecked_mut()` 获取 `&mut T` 的调用者，必须保证在获取可变引用期间和之后，`T` 的内存地址不会被移动。违反此契约会导致未定义行为（例如自引用状态机的指针指向旧地址，产生悬垂引用）。
+- **`Pin` 仅对 `!Unpin` 类型有意义**：对 `Unpin` 类型，`Pin` 不提供额外的移动保护（`get_mut()` 仍可用）；只有对 `!Unpin` 类型，`Pin` 才真正禁止移动。
+
+异步状态机如果包含跨 `.await` 点的自引用，编译器会将其标记为 `!Unpin`，必须用 `Pin` 固定，否则在轮询过程中若状态机被移动，自引用将指向旧地址，产生未定义行为。
+
 ```rust,playable
 use std::marker::PhantomPinned;
 use std::pin::Pin;
