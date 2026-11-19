@@ -18,7 +18,15 @@ Rust 的值默认可以自由移动（move）。当一个值被移动时，其�
 pub trait Unpin {}
 ```
 
-`Unpin` 是一个自动 trait（auto trait），大多数类型都会自动实现。如果要创建一个 `!Unpin` 的类型，可以使用 `std::marker::PhantomPinned`：
+`Unpin` 是一个自动 trait（auto trait），大多数类型都会自动实现。它表示“该类型的值可以安全地被移动”。如果一个类型实现了 `Unpin`，那么即使将其 `Pin`，也仍然可以通过 `Pin::get_mut()` 获取可变引用并修改（甚至移动）数据，因为该类型的值在移动后不会破坏任何不变量。
+
+未实现 `Unpin` 的类型（称为 `!Unpin`）一旦被 `Pin`，就不能再被移动。对 `!Unpin` 类型，`Pin` 的声音性依赖于以下不变量：
+
+- **固定不变量**：被 `Pin<P>` 封装的数据，其内存地址在 `Pin` 的生命周期内不得改变。
+- **`get_unchecked_mut` 安全契约**：调用 `Pin::get_unchecked_mut()` 获取 `&mut T` 的调用者，必须保证在获取可变引用期间和之后，`T` 的内存地址不会被移动。违反此契约会导致未定义行为（例如自引用结构体的指针指向旧地址，产生悬垂引用）。
+- **`Pin` 仅对 `!Unpin` 类型有意义**：对 `Unpin` 类型，`Pin` 不提供额外的移动保护（`get_mut()` 仍可用）；只有对 `!Unpin` 类型，`Pin` 才真正禁止移动。
+
+如果要创建一个 `!Unpin` 的类型，可以使用 `std::marker::PhantomPinned`：
 
 ```rust,playable
 use std::marker::PhantomPinned;
