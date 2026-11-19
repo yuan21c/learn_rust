@@ -104,7 +104,7 @@ fn main() {
 
 derive 宏通常需要处理输入类型的字段。`syn` 提供 `Data` 枚举来区分结构体、枚举和联合体：
 
-```rust,playable
+```rust
 use syn::{Data, Fields, DeriveInput};
 
 fn process_fields(input: &DeriveInput) {
