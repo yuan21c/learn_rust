@@ -1,6 +1,6 @@
 # 目录
 
-# [简介](README.md)
+# [简介](01-安装与基础/01-安装-rustup.md)
 
 # [第 1 章：安装 Rust (rustup)](01-安装与基础/01-安装-rustup.md)
 - [第 1 章：安装 Rust (rustup)](01-安装与基础/01-安装-rustup.md)
