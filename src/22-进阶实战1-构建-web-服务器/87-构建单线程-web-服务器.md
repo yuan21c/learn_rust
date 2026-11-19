@@ -1,8 +1,8 @@
-# 第 87 章 章：构建单线程 Web 服务器
+# 第 87 章：Web 服务器基础原理
 
-&gt; **本章目标**：理解 Web 服务器的基本工作原理，掌握使用 `std::net::TcpListener` 监听 TCP 连接，解析 HTTP 请求，构造 HTTP 响应，能编写一个能处理多个请求的单线程 Web 服务器。
+> **本章目标**：理解 Web 服务器的基本工作原理，掌握使用 `std::net::TcpListener` 监听 TCP 连接，解析 HTTP 请求，构造 HTTP 响应，理解单线程服务器的并发局限，能编写一个最小的单线程 Web 服务器原型。
 
-本章通过从零构建一个单线程 Web 服务器，讲解网络编程和 HTTP 协议的基本概念。虽然单线程服务器一次只能处理一个请求，但它是理解多线程和异步服务器的基础。
+Web 服务器是网络编程的经典应用。本章从零开始构建一个最小的单线程 Web 服务器，讲解 TCP 监听、HTTP 请求解析、HTTP 响应构造等基础概念。单线程服务器一次只能处理一个请求，但它是理解多线程和异步服务器的基础。
 
 ## 87.1 Web 服务器的工作原理
 
@@ -17,7 +17,7 @@ Web 服务器的基本流程：
 
 ## 87.2 监听 TCP 连接
 
-使用 `std::net::TcpListener` 监听端口：
+使用 `std::net::TcpListener` 监听端口，接受客户端连接：
 
 ```rust,playable
 use std::net::TcpListener;
@@ -77,7 +77,7 @@ fn main() {
 
         let request = String::from_utf8_lossy(&buffer);
         let request_line = request.lines().next().unwrap_or("");
-        
+
         // 解析请求行：GET /path HTTP/1.1
         let parts: Vec<&str> = request_line.split_whitespace().collect();
         let method = parts.get(0).copied().unwrap_or("");
@@ -87,9 +87,9 @@ fn main() {
 
         // 根据路径返回不同内容
         let (status_line, content) = if path == "/" {
-            ("HTTP/1.1 200 OK", "<h1>首页</h1><p>欢迎访问我的 Web 服务器！</p>")
+            ("HTTP/1.1 200 OK", "<h1>首页</h1>")
         } else if path == "/about" {
-            ("HTTP/1.1 200 OK", "<h1>关于我们</h1><p>这是一个简单的 Rust Web 服务器。</p>")
+            ("HTTP/1.1 200 OK", "<h1>关于我们</h1>")
         } else {
             ("HTTP/1.1 404 NOT FOUND", "<h1>404 未找到</h1>")
         };
@@ -135,7 +135,7 @@ Hello, World!
 
 单线程服务器一次只能处理一个请求。如果一个请求处理耗时较长（如读取大文件、查询数据库），其他客户端的请求必须等待，导致响应延迟。
 
-这正是下一章（第 88 章）引入多线程的原因：使用线程池并发处理多个请求。
+这正是下一章（第 88 章）引入线程池的原因：使用线程池并发处理多个请求。
 
 ## 87.6 练习
 
@@ -167,6 +167,6 @@ Hello, World!
 
 ## 参考
 
-- [The Rust Programming Language - 构建多线程 Web 服务器](https://doc.rust-lang.org/book/ch20-01-single-threaded.md) (注：官方书中相关项目)
+- [The Rust Programming Language - 构建单线程 Web 服务器](https://doc.rust-lang.org/book/ch20-01-single-threaded.md)
 - [Rust 标准库文档 - TcpListener](https://doc.rust-lang.org/std/net/struct.TcpListener.html)
 - [HTTP 协议规范](https://developer.mozilla.org/zh-CN/docs/Web/HTTP)
