@@ -74,7 +74,17 @@ use std::time::{Duration, Instant};
 use std::thread;
 
 struct TimerFuture {
+    start_time: Instant,
     duration: Duration,
+}
+
+impl TimerFuture {
+    fn new(duration: Duration) -> Self {
+        TimerFuture {
+            start_time: Instant::now(),
+            duration,
+        }
+    }
 }
 
 impl Future for TimerFuture {

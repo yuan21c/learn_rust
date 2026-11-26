@@ -94,19 +94,9 @@ let (a, b) = join!(task_a(), task_b());
 
 Rust 标准库不提供异步执行器，需要第三方异步运行时。Tokio 是最流行的 Rust 异步运行时。
 
-使用 `#[tokio::main]` 宏标记 `main` 函数，Tokio 会自动设置运行时：
+使用 `#[tokio::main]` 宏标记 `main` 函数，Tokio 会自动设置运行时，将 `async fn main` 转换为普通的 `fn main` 并驱动异步 main 函数。
 
-```rust,playable
-#[tokio::main]
-async fn main() {
-    let data = fetch_data("https://example.com").await;
-    println!("{}", data);
-}
-```
-
-`#[tokio::main]` 会将 `async fn main` 转换为普通的 `fn main`，内部创建 Tokio 运行时并驱动异步 main 函数。
-
-Tokio 的详细内容将在第 80 章详细介绍。
+Tokio 的详细内容（运行时类型、运行时风格、tokio::spawn 等）将在第 80 章（Tokio 运行时概览）详细介绍。
 
 ## 74.6 练习
 

@@ -54,7 +54,7 @@ documentation = "https://docs.rs/my_crate"
 cargo login
 ```
 
-运行后会提示输入从 [Crates.io](https://crates.io) 获取的 API token。你可以在 Crates.io 的账号设置页面生成 token。
+运行后会提示输入从 [Crates.io](https://crates.io/) 获取的 API token。你可以在 Crates.io 的账号设置页面生成 token。
 
 ## 39.4 发布 crate
 
@@ -137,8 +137,27 @@ cargo unyank --vers 1.0.1  # 恢复已撤回的版本
 - 遵循语义化版本（SemVer）管理版本号
 - `cargo yank` 可撤回有问题的版本，但不等于删除
 
+### 依赖安全审计（cargo audit）
+
+`cargo audit` 是 Rust 社区提供的依赖安全漏洞检查工具，扫描项目依赖树中的已知安全漏洞。
+
+**安装**：
+```bash
+cargo install cargo-audit
+```
+
+**使用**：
+```bash
+# 运行依赖审计
+cargo audit
+```
+
+在 CI/CD 流程中集成 `cargo audit` 可以在依赖出现安全漏洞时及时发现并修复，是现代 Rust 项目依赖管理的重要组成部分。
+
+更多信息请参考 [cargo-audit 文档](https://rustsec.org/book/cargo-audit.html)。
+
 ## 参考
 
-- [The Rust Programming Language - 发布 Crate 到 Crates.io](https://doc.rust-lang.org/book/ch14-01-publishing-to-crates-io.html)
+- [The Rust Programming Language - 发布 Crate 到 Crates.io](https://doc.rust-lang.org/book/ch14-02-publishing-to-crates-io.html)
 - [Cargo Book - 发布](https://doc.rust-lang.org/cargo/reference/publishing.html)
 - [Crates.io](https://crates.io)

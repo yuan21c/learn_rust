@@ -40,11 +40,16 @@ extern "C" {
 }
 
 pub fn safe_abs(input: i32) -> i32 {
+    // 注意：C 标准库的 abs() 对 i32::MIN（INT_MIN）的行为是未定义的，
+    // 因为 INT_MIN 的绝对值无法用 i32 表示。直接封装为“安全”函数
+    // 具有误导性。生产代码中应优先使用 Rust 原生的 i32::abs()，
+    // 或在调用前检查输入是否为 i32::MIN。
     unsafe { abs(input) }
 }
 
 fn main() {
     println!("绝对值：{}", safe_abs(-5)); // 安全调用，无需 unsafe
+    // 注意：safe_abs(i32::MIN) 会触发未定义行为
 }
 ```
 

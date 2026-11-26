@@ -1,0 +1,43 @@
+use std::future::Future;
+use std::pin::Pin;
+use std::task::{Context, Poll};
+use std::time::{Duration, Instant};
+use std::thread;
+
+struct TimerFuture {
+    start_time: Instant,
+    duration: Duration,
+}
+
+impl TimerFuture {
+    fn new(duration: Duration) -> Self {
+        TimerFuture {
+            start_time: Instant::now(),
+            duration,
+        }
+    }
+}
+
+impl Future for TimerFuture {
+    type Output = ();
+
+    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> {
+        if Instant::now() >= self.start_time + self.duration {
+            Poll::Ready(())
+        } else {
+            let waker = cx.waker().clone();
+            let duration = self.duration;
+            thread::spawn(move || {
+                thread::sleep(duration);
+                waker.wake();
+            });
+            Poll::Pending
+        }
+    }
+}
+
+#[test]
+fn test_timer_future_creation() {
+    let future = TimerFuture::new(Duration::from_millis(100));
+    assert_eq!(future.duration, Duration::from_millis(100));
+}

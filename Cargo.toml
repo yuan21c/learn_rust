@@ -1,0 +1,8 @@
+[workspace]
+members = [
+    "examples/unsafe_queue",
+    "examples/timer_future",
+    "examples/pin_selfref",
+]
+
+[workspace.dependencies]

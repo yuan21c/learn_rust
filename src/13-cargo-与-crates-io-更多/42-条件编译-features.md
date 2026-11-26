@@ -177,5 +177,5 @@ use core::println;
 ## 参考
 
 - [Cargo Book - 特性](https://doc.rust-lang.org/cargo/reference/features.html)
-- [The Rust Programming Language - 条件编译](https://doc.rust-lang.org/book/ch14-04-custom-types.html) (注：相关内容)
+- [The Rust Programming Language - 条件编译](https://doc.rust-lang.org/book/ch14-04-installing-binaries.html) (注：相关内容)
 - [serde crate 特性文档](https://docs.serde.rs/)
