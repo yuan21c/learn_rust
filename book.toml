@@ -13,8 +13,8 @@ extra-watch-dirs = []
 
 [rust]
 edition = "2021"
-# MSRV（最小支持 Rust 版本）：1.99.1 stable
-# 教程中的代码示例在 Rust 1.99.1 stable 下经过实际编译/运行验证
+# MSRV（最小支持 Rust 版本）：1.75.0 stable
+# 教程中的代码示例在 Rust 1.75.0 stable 下经过实际编译/运行验证
 
 [output.html]
 preferred-dark-theme = "ayu"
