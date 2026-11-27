@@ -49,6 +49,7 @@ impl Queue {
         }
     }
 
+    #[allow(dead_code)]
     fn peek(&self) -> Option<i32> {
         if self.head.is_null() {
             return None;

@@ -1,5 +1,5 @@
-use std::pin::Pin;
 use std::marker::PhantomPinned;
+use std::pin::Pin;
 
 struct SelfRef {
     text: String,
@@ -34,6 +34,6 @@ impl SelfRef {
 
 fn main() {
     let s = SelfRef::new(String::from("hello"));
-    println!("{}", s.get_text());      // hello
-    println!("{}", s.get_ptr_text());  // hello
+    println!("{}", s.get_text()); // hello
+    println!("{}", s.get_ptr_text()); // hello
 }

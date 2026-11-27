@@ -1,8 +1,8 @@
 use std::future::Future;
 use std::pin::Pin;
 use std::task::{Context, Poll};
-use std::time::{Duration, Instant};
 use std::thread;
+use std::time::{Duration, Instant};
 
 struct TimerFuture {
     start_time: Instant,
@@ -27,7 +27,7 @@ impl Future for TimerFuture {
         } else {
             let waker = cx.waker().clone();
             let duration = self.duration;
-            let start_time = self.start_time;
+            let _start_time = self.start_time;
             thread::spawn(move || {
                 thread::sleep(duration);
                 waker.wake();
@@ -38,6 +38,6 @@ impl Future for TimerFuture {
 }
 
 fn main() {
-    let future = TimerFuture::new(Duration::from_millis(100));
+    let _future = TimerFuture::new(Duration::from_millis(100));
     println!("TimerFuture created successfully");
 }
