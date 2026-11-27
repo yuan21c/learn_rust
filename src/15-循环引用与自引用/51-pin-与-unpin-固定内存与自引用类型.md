@@ -2,13 +2,20 @@
 
 > **本章目标**：理解 Pin 与 Unpin 的概念与作用，掌握 `Pin<P>` 的使用方式，理解 `Unpin` trait 与 `!Unpin` 类型，掌握 `Box::pin()` 固定堆上数据，理解 Pin 在自引用结构体和异步编程中的作用，能正确使用 Pin 固定不会被移动的数据。
 
-`Pin` 是 Rust 用于固定内存位置的机制，防止数据被移动。它主要用于自引用结构体（一个字段引用另一个字段）和异步编程中的状态机。
+> **本章深度**：L2 核心机制
+> **前置要求**：第 8-10 章所有权/借用/生命周期、第 50 章自引用结构体
+> **require**：Rust 1.33+ (Pin 稳定)
+> **后续关联**：第 51 章 Pin 投影、第 76 章异步编程中的 Pin
+
+---
 
 ## 51.1 为什么需要 Pin
 
 Rust 的值默认可以自由移动（move）。当一个值被移动时，其内存地址会改变。如果某个结构体内部有一个字段引用另一个字段（自引用），移动结构体会导致引用指向旧地址，产生悬垂引用。
 
 `Pin` 通过承诺“被固定的数据不会被移动”来解决这个问题，使自引用结构体成为可能。
+
+---
 
 ## 51.2 Unpin trait
 
@@ -36,7 +43,31 @@ struct MyType {
 }
 ```
 
-## 51.3 Pin&lt;P> 类型
+### `!Unpin` 类型的安全契约
+
+```rust
+/// # Safety
+/// ## 前置条件
+/// - 类型包含 `PhantomPinned` 或其他导致 `!Unpin` 的字段
+/// - 数据已通过 `Box::pin` 或 `pin!` 宏固定在内存中
+/// ## 不变量
+/// - 数据地址在 `Pin` 生命周期内永不改变
+/// - 结构体内部自引用指针始终指向有效地址
+/// ## 后置条件
+/// - 数据可被安全地通过 `Pin` 访问而不会产生悬垂引用
+/// ## 调用者责任
+/// - **绝不移动** 被 `Pin<Box<T>>` 或 `Pin<&mut T>` 固定的数据
+/// - 不得同时创建指向固定数据的可变引用
+/// ## 违反后果
+/// - 未定义行为：自引用指针指向旧地址，访问时崩溃或数据损坏
+/// ## 验证方法
+/// - Miri: `cargo miri test -p <crate>`
+/// - 审查清单: 确认无 `mem::swap`、`mem::replace` 等移动操作
+```
+
+---
+
+## 51.3 Pin<P> 类型
 
 `Pin<P>` 封装一个指针 `P`（如 `Box<T>`、`&mut T`），提供对内部数据的受限访问，保证指向的数据不会被移动。
 
@@ -75,6 +106,8 @@ fn main() {
 
 `get_mut()` 只在 `T: Unpin` 时可用。对于 `!Unpin` 类型，不能通过 `get_mut()` 获取可变引用，因为这可能导致数据被移动。
 
+---
+
 ## 51.4 Pin 在自引用结构体中的应用
 
 自引用结构体需要固定内存位置，防止移动导致引用失效：
@@ -98,6 +131,9 @@ impl SelfRef {
         });
         
         let text_ptr = &boxed.text as *const String;
+        // Safety: boxed 已被 Pin 固定，地址永不改变
+        // ptr_to_text 仅在构造函数内初始化，之后只读
+        // SelfRef 实现 !Unpin，编译器禁止移动
         unsafe {
             boxed.as_mut().get_unchecked_mut().ptr_to_text = text_ptr;
         }
@@ -110,6 +146,7 @@ impl SelfRef {
     }
     
     fn get_ptr_text(&self) -> &str {
+        // 安全：ptr_to_text 指向自身 text 字段，地址固定
         unsafe { &*self.ptr_to_text }
     }
 }
@@ -121,7 +158,29 @@ fn main() {
 }
 ```
 
-> 注意：使用 `get_unchecked_mut()` 是不安全的，需要程序员自己保证不会移动数据。在实际代码中，应谨慎使用 `unsafe`。
+### `get_unchecked_mut` 安全契约
+
+```rust
+/// # Safety
+/// ## 前置条件
+/// - `self` 已被 `Pin<Box<Self>>` 固定在堆上
+/// - `ptr_to_text` 尚未初始化（为 null）
+/// ## 不变量
+/// - `SelfRef` 实现 `!Unpin`（通过 `PhantomPinned`）
+/// - `ptr_to_text` 一旦初始化永不修改，始终指向 `text` 字段
+/// - `text` 字段地址在 `Pin` 生命周期内不变
+/// ## 后置条件
+/// - `ptr_to_text` 正确指向 `text` 字段
+/// ## 调用者责任
+/// - **绝不移动** `Pin<Box<SelfRef>>` 指向的数据
+/// - 不得在其他地方创建指向 `text` 的可变引用
+/// ## 违反后果
+/// - 未定义行为：自引用指针指向旧地址，访问时崩溃或数据损坏
+/// ## 验证方法
+/// - Miri: `cargo miri test -p pin_selfref`
+```
+
+---
 
 ## 51.5 Pin 在异步编程中的作用
 
@@ -137,6 +196,8 @@ fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output>;
 
 异步编程的详细内容在第 73–86 章会重点介绍。
 
+---
+
 ## 51.6 常见误区
 
 | 误区 | 正确做法 |
@@ -145,6 +206,8 @@ fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output>;
 | 任何类型都可以 `Pin` | 只有指针类型（`Box<T>`、`&mut T` 等）可以封装为 `Pin` |
 | `Pin::new_unchecked` 是安全的 | 它是 `unsafe` 的，调用者需保证数据不会被移动 |
 | `Unpin` 与 `Pin` 无关 | `Unpin` 决定了类型能否在被 `Pin` 后仍被移动 |
+
+---
 
 ## 51.7 练习
 
@@ -164,6 +227,8 @@ fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output>;
 
 思考：如果一个 `Pin<Box<T>>` 所指向的 `T` 是 `!Unpin` 的，能否将 `Pin<Box<T>>` 本身移动给另一个变量？（提示：可以，因为移动的是 `Box` 指针，不是 `T` 数据本身）
 
+---
+
 ## 小结
 
 - `Pin<P>` 固定指针指向的数据，防止其被移动
@@ -172,6 +237,9 @@ fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output>;
 - `Box::pin()` 将值固定在堆上，返回 `Pin<Box<T>>`
 - 自引用结构体需要 `Pin` 防止移动导致引用失效
 - `Future` 状态机在异步编程中需要 `Pin`（第 73–86 章详解）
+- 所有 `unsafe` 操作（如 `get_unchecked_mut`）必须附带标准化安全契约
+
+---
 
 ## 参考
 
@@ -179,3 +247,37 @@ fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output>;
 - [Rust By Example - Pin](https://doc.rust-lang.org/rust-by-example/std/pin.html)
 - [Rust 标准库文档 - Pin](https://doc.rust-lang.org/std/pin/struct.Pin.html)
 - [Rust 标准库文档 - Unpin](https://doc.rust-lang.org/std/marker/trait.Unpin.html)
+- [docs/unsafe-safety-contract-template.md](../docs/unsafe-safety-contract-template.md) - 标准化安全契约模板
+
+---
+
+## 标准化安全契约模板
+
+```rust
+/// # Safety
+///
+/// ## 前置条件
+/// - [调用前必须满足的条件，如指针有效、对齐、生命周期等]
+/// - 示例：`ptr` 必须非空、正确对齐、指向有效内存
+///
+/// ## 不变量
+/// - [代码维护的不变量，如数据结构完整性、所有权状态等]
+/// - 示例：队列节点形成有效链表、无循环引用
+///
+/// ## 后置条件
+/// - [执行后保证的状态，如返回值有效、状态更新等]
+/// - 示例：返回的指针指向已初始化内存
+///
+/// ## 调用者责任
+/// - [调用者必须保证的条件，如不移动数据、不同时访问等]
+/// - 示例：调用者必须保证 `Pin<Box<T>>` 指向的数据永不移动
+///
+/// ## 违反后果
+/// - 未定义行为：[具体 UB 类型，如悬垂指针、双重释放、数据竞争等]
+/// - 可能导致：崩溃、数据损坏、安全漏洞、编译器优化导致的逻辑错误
+///
+/// ## 验证方法
+/// - Miri: `cargo miri test -p <crate>`
+/// - 审查清单: [关键审查点]
+/// - 测试用例: [覆盖边界情况的测试]
+```
