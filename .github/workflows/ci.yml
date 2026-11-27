@@ -1,0 +1,22 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy, miri
+      - name: Check fmt
+        run: cargo fmt --all -- --check
+      - name: Check clippy
+        run: cargo clippy --workspace --all-targets -- -D warnings
+      - name: Build book
+        run: mdbook build
+      - name: Test doc examples
+        run: cargo test --doc
+      - name: Test workspace
+        run: cargo test --workspace
+      - name: Miri test (unsafe)
+        run: cargo miri test --workspace
