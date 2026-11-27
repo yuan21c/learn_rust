@@ -1,7 +1,7 @@
 use std::ptr::null_mut;
 
 /// Node in the queue.
-/// 
+///
 /// # Safety
 /// - `next` must be either null or point to a valid `Node` allocated by `Box::new`
 /// - The node must not be accessed after being popped and dropped
@@ -11,7 +11,7 @@ struct Node {
 }
 
 /// A thread-unsafe queue implemented with raw pointers.
-/// 
+///
 /// # Safety Invariants
 /// - `head` and `tail` are either null or point to valid `Node` allocations
 /// - The linked list from `head` to `tail` is well-formed (no cycles, proper termination)
@@ -32,7 +32,7 @@ impl Queue {
     }
 
     /// Pushes an element to the back of the queue.
-    /// 
+    ///
     /// # Safety
     /// - `self.tail` is either null or points to a valid Node
     /// - No other references to the tail node exist during this mutation
@@ -56,7 +56,7 @@ impl Queue {
     }
 
     /// Pops an element from the front of the queue.
-    /// 
+    ///
     /// # Safety
     /// - `self.head` is non-null (checked before)
     /// - `self.head` points to a valid Node allocated by Box::new
@@ -80,7 +80,7 @@ impl Queue {
     }
 
     /// Peeks at the front element without removing it.
-    /// 
+    ///
     /// # Safety
     /// - `self.head` is non-null (checked before)
     /// - `self.head` points to a valid Node
