@@ -1,0 +1,45 @@
+[workspace]
+members = [
+    "01-变量可变性",
+    "02-所有权转移",
+    "03-借用与NLL",
+    "04-Slice操作",
+    "05-结构体方法",
+    "06-枚举模式匹配",
+    "07-模块组织",
+    "08-集合实战",
+    "09-错误处理链",
+    "10-泛型管道",
+    "11-Trait接口",
+    "12-生命周期标注",
+    "13-Box-Deref-Drop",
+    "14-Rc-Arc-Weak",
+    "15-Cell-RefCell",
+    "16-Pin自引用",
+    "17-线程通道",
+    "18-原子操作",
+    "19-Send-Sync判断",
+    "20-Unsafe契约",
+    "21-Future手写",
+    "22-宏编写",
+    "23-FFI绑定",
+    "24-性能基准",
+    "25-字符串处理",
+    "26-配置解析",
+    "27-并发计数器",
+    "28-异步下载",
+    "29-错误诊断",
+    "30-泛型数据结构",
+]
+
+resolver = "2"
+
+[workspace.dependencies]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.75"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/yuan21c/learn_rust"
+description = "Rust 教程练习库"
