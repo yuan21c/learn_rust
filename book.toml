@@ -11,6 +11,8 @@ create-missing = false
 use-default-preprocessors = true
 extra-watch-dirs = []
 
+[preprocessor.playground]
+
 [rust]
 edition = "2021"
 # MSRV（最小支持 Rust 版本）：1.75.0 stable

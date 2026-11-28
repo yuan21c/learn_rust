@@ -1,160 +1,178 @@
-# 第 91 章：使用初印象
+# 第 24 章：async/await 入门
 
-> **本章目标**：理解 Redis 的基本概念与数据模型，掌握使用 `redis` crate 连接 Redis 服务器，掌握基本的键值操作（SET、GET、DEL），能编写一个简单的 Redis 客户端程序进行读写操作。
+> **本章目标**：理解异步编程的概念与必要性，掌握同步阻塞与异步非阻塞的区别，掌握 async/await 语法的基本用法，理解 Future 基本概念，掌握 Tokio 运行时的使用，能编写简单的异步 Rust 程序。
 
-Redis 是一个开源的内存数据结构存储，用作数据库、缓存和消息代理。支持字符串、哈希、列表、集合、有序集合等多种数据类型。本章介绍如何在 Rust 中使用 `redis` crate 连接和操作 Redis。
+异步编程是 Rust 处理高并发 I/O 密集型任务的重要方式。本章介绍为什么需要异步编程，以及 async/await 语法的基本使用。
 
-## 91.1 Redis 基本概念
+---
 
-Redis 的核心是键值对存储，所有数据都以键（key）访问。常见数据类型：
+## 24.1 同步阻塞模型的局限
 
-| 类型 | 说明 | 常用命令 |
-|------|------|---------|
-| 字符串 | 最基本的类型，可存储文本、二进制 | SET, GET, DEL |
-| 哈希 | 字段-值对的映射 | HSET, HGET, HGETALL |
-| 列表 | 字符串列表，双向链表 | LPUSH, RPUSH, LPOP, RPOP |
-| 集合 | 无序字符串集合 | SADD, SMEMBERS, SISMEMBER |
-| 有序集合 | 带分数的有序集合 | ZADD, ZRANGE, ZSCORE |
+在传统的同步阻塞模型中，每个线程处理一个任务，当任务需要等待 I/O（如网络请求、文件读取、数据库查询）时，线程会被阻塞，CPU 无法执行其他工作。
 
-Redis 操作是原子的，适合作为缓存、计数器、会话存储等场景。
-
-## 91.2 添加 redis 依赖
-
-在 `Cargo.toml` 中添加：
-
-```toml
-[dependencies]
-redis = "0.23"
-tokio = { version = "1", features = ["full"] }
+```rust
+// 同步阻塞示例：每个请求占用一个线程，等待 I/O 时线程空闲
+fn handle_request(request: Request) {
+    let data = read_from_database(&request); // 阻塞，线程等待
+    let response = process(data);
+    send_response(response);
+}
 ```
 
-## 91.3 连接 Redis
+### 问题
 
-使用 `redis::Client` 创建连接客户端，使用 `get_async_connection()` 获取异步连接：
+1. **线程资源昂贵**：操作系统线程占用内存（通常 2MB 栈），上下文切换开销大
+2. **并发数受限**：线程数受限于系统资源，无法处理海量并发连接
+3. **I/O 等待浪费**：大量线程在等待 I/O 时空闲，CPU 利用率低
 
-```rust,playable
-use redis::AsyncCommands;
+---
 
-#[tokio::main]
-async fn main() -> redis::RedisResult<()> {
-    let client = redis::Client::open("redis://127.0.0.1:6379/")?;
-    let mut con = client.get_async_connection().await?;
+## 24.2 异步非阻塞模型
 
-    // 设置键值
-    con.set("my_key", "hello world").await?;
+异步编程允许单个线程同时处理多个任务。当一个任务等待 I/O 时，线程会切换到另一个任务执行，I/O 完成后再回来继续。
 
-    // 读取键值
-    let value: String = con.get("my_key").await?;
-    println!("my_key = {}", value);
+```rust
+// 异步示例：单个线程可处理多个并发请求
+async fn handle_request(request: Request) {
+    let data = read_from_database(&request).await; // 不阻塞线程，等待期间处理其他任务
+    let response = process(data);
+    send_response(response).await;
+}
+```
 
-    Ok(())
+### 核心优势
+
+1. **轻量级**：异步任务（Future）只占用几十到几百字节内存，可在单个线程上跑成千上万个任务
+2. **高并发**：适合 I/O 密集型场景，如 Web 服务器、代理服务器、聊天服务器
+3. **资源利用率高**：线程在 I/O 等待期间可处理其他任务，减少空闲等待
+
+---
+
+## 24.3 Future 基本概念
+
+`Future` 是异步编程的核心抽象，表示一个尚未完成但未来可能完成的计算。
+
+```rust
+use std::future::Future;
+use std::pin::Pin;
+use std::task::{Context, Poll};
+
+// Future trait 简化定义
+trait SimpleFuture {
+    type Output;
+    fn poll(self: Pin<&mut Self>, cx: &mut Context) -> Poll<Self::Output>;
+}
+
+enum Poll<T> {
+    Ready(T),    // 计算完成，返回结果
+    Pending,     // 计算未完成，稍后再轮询
+}
+```
+
+- `Poll::Ready(T)`：异步操作完成，返回结果 `T`
+- `Poll::Pending`：异步操作未完成，需要稍后再轮询
+
+`Future` 本身是惰性的：创建 `Future` 不会立即执行，只有当它被驱动（poll）时才会执行。
+
+---
+
+## 24.4 async/await 基本语法
+
+`async` 用于定义异步函数或异步块，`.await` 用于等待异步操作完成。
+
+```rust
+async fn fetch_data(url: &str) -> String {
+    // 模拟异步 I/O
+    println!("开始请求：{}", url);
+    // 实际会调用异步 I/O 接口，此处简化
+    String::from("数据内容")
+}
+
+async fn main_async() {
+    let data = fetch_data("https://example.com").await;
+    println!("{} ", data);
 }
 ```
 
 ### 关键点
 
-- `redis::Client::open(url)` 创建客户端，URL 格式为 `redis://[密码@]主机:端口/数据库`
-- `get_async_connection()` 获取异步连接，返回 `redis::aio::Connection`
-- `AsyncCommands` trait 提供 `set`、`get`、`del` 等方法
-- 函数返回 `redis::RedisResult<()>`，错误处理使用 `?` 算子
+1. `async fn` 定义的函数调用后不会立即执行，而是返回一个 `Future`
+2. `.await` 会暂停当前异步任务，等待被 await 的 `Future` 完成，期间线程可处理其他任务
+3. `.await` 只能在 `async` 函数或 `async` 块中使用
 
-## 91.4 基本键值操作
+### async 块
 
-### SET / GET
+```rust
+let future = async {
+    let data = fetch_data("https://example.com").await;
+    data
+};
+// future 是一个 Future，需要被执行器驱动才会运行
+```
 
-```rust,playable
-use redis::AsyncCommands;
+---
+
+## 24.5 执行器（Executor）与驱动
+
+`Future` 是惰性的，需要一个执行器（Executor）来驱动它反复调用 `poll()` 直到完成。Rust 标准库不提供执行器，常见的异步运行时有：
+
+- **Tokio**：最流行的 Rust 异步运行时，适合生产环境
+- **async-std**：另一个异步运行时，API 与标准库风格一致
+- **smol**：轻量级异步运行时
+
+下面是使用 Tokio 运行时的示例：
+
+```rust
+use tokio;
 
 #[tokio::main]
-async fn main() -> redis::RedisResult<()> {
-    let client = redis::Client::open("redis://127.0.0.1:6379/")?;
-    let mut con = client.get_async_connection().await?;
-
-    // SET
-    con.set("greeting", "hello").await?;
-    
-    // GET
-    let val: String = con.get("greeting").await?;
-    println!("greeting: {}", val);
-
-    Ok(())
+async fn main() {
+    let data = fetch_data("https://example.com").await;
+    println!("{} ", data);
 }
 ```
 
-### DEL（删除键）
+---
 
-```rust
-let deleted: bool = con.del("greeting").await?;
-println!("删除成功：{}", deleted);
-```
+## 24.6 何时使用异步
 
-### INCR（原子递增）
+| 场景 | 推荐模型 |
+|------|---------|
+| I/O 密集型（Web 服务器、数据库、网络代理） | 异步 |
+| CPU 密集型（图像处理、加密计算） | 多线程同步 |
+| 简单脚本、命令行工具 | 同步 |
+| 需要海量并发连接（C10K 问题） | 异步 |
 
-```rust
-let count: i32 = con.incr("counter", 1).await?;
-println!("计数器：{}", count);
-```
+---
 
-### 设置过期时间
+## 24.7 练习
 
-```rust
-// 设置键在 60 秒后过期
-con.set_ex("session", "user123", 60).await?;
-```
+### 练习 1：async/await 基础
 
-### 检查键是否存在
+编写一个 `async fn` 函数，模拟异步获取数据，在 `main` 中使用 `.await` 获取结果并打印。
 
-```rust
-let exists: bool = con.exists("my_key").await?;
-println!("键是否存在：{}", exists);
-```
+### 练习 2：Future 惰性验证
 
-## 91.5 错误处理
+编写一个 `async` 块，但不 `.await` 它，确认异步块中的代码不会立即执行。
 
-`redis::RedisResult<T>` 是 `Result<T, RedisError>` 的类型别名。常见错误包括：
+### 练习 3：多个异步任务
 
-- 连接拒绝（Redis 服务器未启动）
-- 认证失败（密码错误）
-- 键不存在（GET 不存在的键）
-- 类型错误（对错误类型的键执行操作）
+编写一个程序，启动多个异步任务，每个任务模拟不同延迟的 I/O 操作，观察它们的并发执行顺序。
 
-使用 `?` 算子传播错误，或使用 `match` 处理具体错误：
-
-```rust
-match con.get("nonexistent").await {
-    Ok(val) => println!("值：{}", val),
-    Err(e) => eprintln!("错误：{}", e),
-}
-```
-
-## 91.6 练习
-
-### 练习 1：连接 Redis
-
-编写一个程序，连接本地 Redis 服务器，设置一个键 `test_key` 为 `hello`，然后读取并打印。
-
-### 练习 2：计数器
-
-使用 `INCR` 命令实现一个原子计数器，连续递增 5 次并打印每次的值。
-
-### 练习 3：过期时间
-
-设置一个键及其过期时间（如 5 秒），读取值确认存在，等待超过过期时间后再次读取，确认键已过期（返回 `None`）。
-
-### 练习 4：多键操作
-
-设置多个键值对，然后使用 `MGET` 一次获取多个键的值。
+---
 
 ## 小结
 
-- Redis 是内存键值数据库，支持多种数据类型
-- `redis` crate 提供异步 Redis 客户端，需配合 Tokio 运行时
-- `redis::Client::open()` 创建客户端，`get_async_connection()` 获取连接
-- `AsyncCommands` trait 提供 `set`、`get`、`del`、`incr` 等方法
-- 函数返回 `RedisResult<T>`，使用 `?` 算子处理错误
+- 异步编程允许单个线程同时处理多个 I/O 密集型任务
+- `Future` 表示尚未完成的计算，`Poll::Ready` 表示完成，`Poll::Pending` 表示未完成
+- `async fn` 返回一个 `Future`，`.await` 暂停等待完成
+- `Future` 是惰性的，需要执行器驱动
+- 异步适合 I/O 密集型高并发场景，CPU 密集型任务仍适合多线程同步
+
+---
 
 ## 参考
 
-- [redis crate 文档](https://docs.rs/redis)
-- [Redis 官方文档](https://redis.io/documentation)
+- [The Rust Asynchronous Programming Book](https://rust-lang.github.io/async-book/)
 - [Tokio 官方文档](https://docs.rs/tokio)
+- [Rust By Example - 异步](https://doc.rust-lang.org/rust-by-example/std_misc/async_await.html)
