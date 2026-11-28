@@ -1,5 +1,5 @@
-use clap::{Parser, Subcommand};
 use anyhow::Result;
+use clap::{Parser, Subcommand};
 use std::path::PathBuf;
 
 #[derive(Parser)]
@@ -15,25 +15,25 @@ enum Commands {
     Add {
         /// The todo description
         description: String,
-        
+
         /// Priority level (1-3)
         #[arg(short, long, default_value = "1")]
         priority: u8,
     },
-    
+
     /// List all todo items
     List {
         /// Show completed items
         #[arg(short, long)]
         all: bool,
     },
-    
+
     /// Mark a todo as done
     Done {
         /// The todo ID to mark as done
         id: usize,
     },
-    
+
     /// Remove a todo item
     Remove {
         /// The todo ID to remove
@@ -51,12 +51,19 @@ struct Todo {
 
 fn main() -> Result<()> {
     let cli = Cli::parse();
-    
+
     let mut todos = load_todos()?;
-    
+
     match cli.command {
-        Commands::Add { description, priority } => {
-            let id = if todos.is_empty() { 1 } else { todos.last().unwrap().id + 1 };
+        Commands::Add {
+            description,
+            priority,
+        } => {
+            let id = if todos.is_empty() {
+                1
+            } else {
+                todos.last().unwrap().id + 1
+            };
             let todo = Todo {
                 id,
                 description,
@@ -71,7 +78,10 @@ fn main() -> Result<()> {
             for todo in &todos {
                 if all || !todo.completed {
                     let status = if todo.completed { "✓" } else { " " };
-                    println!("[{}] {} - {} (priority: {})", status, todo.id, todo.description, todo.priority);
+                    println!(
+                        "[{}] {} - {} (priority: {})",
+                        status, todo.id, todo.description, todo.priority
+                    );
                 }
             }
         }
@@ -94,7 +104,7 @@ fn main() -> Result<()> {
             }
         }
     }
-    
+
     Ok(())
 }
 
