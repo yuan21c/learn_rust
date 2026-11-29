@@ -1,7 +1,7 @@
 # 第 23 章：Future/Waker/执行器
 
 > **本章深度**：L3 高级机制与工程实践
-> **前置要求**：第 17 章 Pin/Unpin、第 23 章异步编程简介
+> **前置要求**：第 13 章生命周期、第 51 章 Pin/Unpin、第 24 章 async/await入门
 > **require**：Rust 1.36+ (Future 稳定)
 > **后续关联**：第 24 章 Tokio 实战、第 25 章 Stream、专题库/Waker 实现
 

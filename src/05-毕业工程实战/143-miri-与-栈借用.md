@@ -1,4 +1,4 @@
-# 第 143 章：Miri 与栈借用
+# 第 47 章：Miri 与栈借用
 
 > **本章目标**：理解 Miri 的概念与作用，掌握使用 Miri 检测未定义行为（UB），理解栈借用（stack borrowing）规则，掌握在 unsafe 代码中编写可通过 Miri 验证的代码，能使用 Miri 调试 unsafe Rust 程序。
 
