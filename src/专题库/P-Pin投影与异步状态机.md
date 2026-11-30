@@ -36,6 +36,17 @@ struct StateMachine {
 
 ---
 
+---
+
+## 阅读时机
+
+- **建议阅读时机**：阶段4 第046-047章 Pin/自引用、第051-052章 Future/Waker 之后
+- **前置知识**：第046章 Pin 与 Unpin、第051章 Future/Waker 执行器
+- **阅读建议**：在完成上述章节后，返回本专题深入理解相关知识点。
+
+---
+
+
 ## pin_project 宏
 
 ```rust
