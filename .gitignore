@@ -27,6 +27,8 @@
 *.iml
 # VS Code
 .vscode/
+# kilocode
+.kilocode/
 # 通用编辑器临时/交换文件
 *.swp
 *.swo
