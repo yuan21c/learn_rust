@@ -48,3 +48,10 @@ fn main() {
 ## 参考
 
 - [The Rust Programming Language - 可推导的 Trait](https://doc.rust-lang.org/book/appendix-03-derivable-traits.html)
+
+
+---
+
+## 参见正文章节
+
+- 参见第 032-Trait共享行为与动态分发章

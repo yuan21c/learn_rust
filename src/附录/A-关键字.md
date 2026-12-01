@@ -65,3 +65,12 @@
 ## 参考
 
 - [The Rust Programming Language - 关键字](https://doc.rust-lang.org/reference/keywords.html)
+
+
+---
+
+## 参见正文章节
+
+- 参见第 001-安装-rust与工具链章
+- 参见第 002-变量类型函数控制流章
+- 参见第 003-所有权与移动语义章

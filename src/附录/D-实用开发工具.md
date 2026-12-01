@@ -180,3 +180,11 @@ fn example(x: &i32) {
 - [Cargo Book](https://doc.rust-lang.org/cargo/)
 - [rustfmt 文档](https://github.com/rust-lang/rustfmt)
 - [clippy 文档](https://rust-lang.github.io/rust-clippy/)
+
+
+---
+
+## 参见正文章节
+
+- 参见第 001-安装-rust与工具链章
+- 参见第 030-cargo进阶与发布章
