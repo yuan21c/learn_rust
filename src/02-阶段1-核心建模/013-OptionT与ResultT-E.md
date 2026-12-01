@@ -97,7 +97,7 @@ fn main() {
 
 `map` 只在 `Some` 时执行转换；遇到 `None` 时仍然得到 `None`：
 
-```rust,playable
+```rust
 let length = Some("Rust").map(|text| text.len());
 assert_eq!(length, Some(4));
 
@@ -110,7 +110,7 @@ assert_eq!(absent_length, None);
 
 当转换函数本身也返回 `Option` 时，可以使用 `and_then`：
 
-```rust,playable
+```rust
 fn first_char(text: &str) -> Option<char> {
     text.chars().next()
 }
@@ -123,7 +123,7 @@ assert_eq!(result, Some('R'));
 
 `unwrap_or(default)` 在值存在时返回内部值，在值缺失时返回默认值：
 
-```rust,playable
+```rust
 let configured_port = Some(8080);
 let default_port = None;
 
@@ -137,7 +137,7 @@ assert_eq!(default_port.unwrap_or(3000), 3000);
 
 当“没有值”需要被解释为一个具体错误时，可以使用 `ok_or` 将 `Option` 转为 `Result`：
 
-```rust,playable
+```rust
 let username: Option<&str> = None;
 let result = username.ok_or("缺少用户名");
 
