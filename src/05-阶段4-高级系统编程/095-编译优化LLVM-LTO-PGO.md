@@ -1,115 +1,100 @@
-# 第 095 章：编译优化LLVM-LTO-PGO
+# 第 095 章：编译优化、LTO 与 PGO
 
-> **本章目标**：理解 Rust 编译过程，掌握 LLVM 优化级别，掌握 LTO（链接时优化）和 PGO（性能导向优化）的使用，能为发布版本配置优化选项以提升运行性能。
+## 学习目标
 
-Rust 使用 LLVM 作为后端编译器，编译过程涉及多个阶段。理解编译优化选项可以帮助生成更高效的二进制文件。
+- 理解 Rust 编译优化级别与 Cargo profile。
+- 说明 LTO 的作用及编译成本。
+- 理解 PGO 的插桩、工作负载采集、profile 合并和再编译流程。
+- 区分 Cargo profile 字段与 rustc/LLVM 工具链参数。
 
-## 123.1 Rust 编译流程
+## 1. Rust 编译流程概览
 
-Rust 源码 → MIR（中间表示）→ LLVM IR → 机器码 → 可执行文件
+简化来看，Rust 编译器将源代码解析并进行类型检查，生成 MIR，再降低为 LLVM IR，最后由 LLVM 优化并生成目标机器码。链接阶段还可能进行跨 crate 优化。
 
-每个阶段都有优化机会，其中 LLVM 阶段是最关键的。
+优化不是越高越好：更激进的优化可能增加编译时间、内存占用或二进制大小。性能结论必须基于代表性工作负载测量。
 
-## 123.2 优化级别
+## 2. Cargo 优化级别
 
-Rust 通过 `Cargo.toml` 的 `[profile]` 部分配置优化级别：
-
-```toml
-[profile.release]
-opt-level = 3  # 最高优化级别
-```
-
-### 优化级别说明
-
-| 级别 | 说明 | 适用场景 |
-|------|------|---------|
-| 0 | 无优化 | 调试构建 |
-| 1 | 基础优化 | 平衡编译速度和性能 |
-| 2 | 标准优化 | 默认发布级别 |
-| 3 | 最高优化 | 最大性能，编译时间最长 |
-| s | 优化代码大小 | 嵌入式设备 |
-| z | 极致优化代码大小 | 极度受限环境 |
-
-## 123.3 LTO（链接时优化）
-
-LTO 允许编译器在链接阶段跨模块进行优化，可以进一步提升性能：
+Cargo profile 在 Cargo.toml 的 [profile] 中配置：
 
 ```toml
 [profile.release]
-lto = true  # 启用 LTO
-# 或
-lto = "fat"  # 完整 LTO，效果更好但编译更慢
-# 或
-lto = "thin"  # ThinLTO，平衡编译速度和优化效果
+opt-level = 3
 ```
 
-### LTO 的优点
+常见 opt-level：
+- 0：不进行常规优化，适合开发调试。
+- 1：较低优化级别。
+- 2：较高优化级别。
+- 3：更激进优化，可能增加编译成本。
+- "s"：偏向减小代码体积。
+- "z"：更激进地优化代码体积。
 
-- 可以跨模块内联函数
-- 可以消除未使用的函数
-- 可以进行更精确的死代码消除
+具体效果取决于程序、目标平台和编译器版本，不应承诺 opt-level 越高运行一定越快。
 
-### LTO 的缺点
+## 3. LTO
 
-- 编译时间显著增加
-- 内存占用增加
-
-## 123.4 PGO（性能导向优化）
-
-PGO 是基于实际运行数据的优化，分为三个步骤：
-
-1. **插桩编译**：生成带插桩的二进制文件
-2. **运行采集**：运行程序收集执行数据
-3. **优化编译**：基于采集数据重新编译
+链接时优化允许编译器在链接阶段利用跨 crate 的信息进行优化。Cargo 支持：
 
 ```toml
 [profile.release]
-pgo = true  # 启用 PGO
+lto = "thin"
 ```
 
-### PGO 工作流
+常见设置包括 false、true、"thin"。thin LTO 通常在优化收益与构建成本之间折中；fat LTO 可进行更全面的跨模块优化，但可能增加编译时间和内存消耗。LTO 通常用于发布构建，不适合默认加入开发 profile。
+
+## 4. PGO 的工作原理
+
+Profile-Guided Optimization（PGO）使用程序运行时采集的 profile 数据指导后续优化。流程分为：
+
+1. 插桩构建：编译器在程序中加入 profile 采集代码。
+2. 代表性运行：使用真实或接近真实的工作负载执行插桩程序，生成原始 profile 数据。
+3. 合并数据：使用 LLVM 的 llvm-profdata 将原始数据合并为 profile 文件。
+4. 使用 profile 重新构建：编译器读取 profile 数据，优化分支预测、代码布局等决策。
+
+**PGO 不是 Cargo profile 的标准字段。** 不能在 [profile.release] 中写 `pgo = true`。PGO 通过 rustc/LLVM 参数或专门工具驱动。
+
+## 5. 使用 rustc 的 profile 参数
+
+下面展示通用工作流。路径和环境变量语法需按操作系统调整；执行前应确认当前 Rust 工具链包含匹配版本的 LLVM 工具。
+
+Unix shell 示例：
 
 ```bash
-# 1. 插桩编译
-cargo build --release --profile=pgo-instrument
+mkdir -p /tmp/rust-pgo-data
 
-# 2. 运行采集数据
-./target/release/pgo-instrument/my_program
+# 1. 插桩构建
+RUSTFLAGS="-Cprofile-generate=/tmp/rust-pgo-data" cargo build --release
 
-# 3. 优化编译
-cargo build --release --profile=pgo
+# 2. 使用代表性输入运行插桩程序
+./target/release/my_program
+
+# 3. 合并插桩运行产生的 .profraw 文件
+llvm-profdata merge -o /tmp/rust-pgo-data/merged.profdata /tmp/rust-pgo-data/*.profraw
+
+# 4. 使用 profile 数据重新构建
+RUSTFLAGS="-Cprofile-use=/tmp/rust-pgo-data/merged.profdata" cargo build --release
 ```
 
-## 123.4 其他优化选项
+插桩程序必须覆盖真实重要路径；若采集工作负载与生产流量差异很大，PGO 可能优化错误的热点。上例中的通配符由 Unix shell 展开；PowerShell 等环境需要使用对应的文件枚举方式。执行前还要确保 llvm-profdata 与编译器使用兼容的 LLVM profile 格式。某些工具链需要安装 llvm-tools-preview 组件，或使用匹配版本的 LLVM 工具。不同目标平台、工具链版本和构建布局可能需要调整参数。也可以使用 cargo-pgo 等工具封装工作流，但它们属于额外工具，不是 Cargo 内置 profile 字段。
+
+## 6. 其他发布选项
 
 ```toml
 [profile.release]
-codegen-units = 1  # 减少代码生成单元，提高优化效果但减慢编译
-panic = 'abort'    # 减少二进制体积，禁用栈展开
+codegen-units = 1
+panic = "abort"
 ```
 
-## 123.5 练习
+减少 codegen-units 可能让优化器获得更大范围的代码，但通常会降低编译并行度、增加构建时间。panic = "abort" 改变 panic 时的终止策略，可能减少二进制体积，但不适用于需要栈展开清理的场景。应根据应用需求选择。
 
-### 练习 1：启用 LTO
+## 7. 练习
 
-编写一个计算密集型程序，分别使用不同优化级别编译，比较执行时间。
-
-### 练习 2：PGO 实践
-
-编写一个程序，使用 PGO 流程优化，比较优化前后的性能差异。
-
-### 练习 3：二进制体积优化
-
-编写一个程序，尝试不同配置（panic = 'abort', codegen-units = 1 等），比较二进制体积。
+1. 对同一工作负载比较 opt-level 2 与 3 的构建时间和运行时间。
+2. 启用 thin LTO，测量构建时间、二进制大小和性能。
+3. 按 PGO 四步流程采集 profile，确保运行输入具有代表性。
+4. 比较未采集 profile 与 PGO 构建的性能，并记录测试环境与数据。
 
 ## 小结
 
-- 优化级别越高，代码执行越快，但编译时间越长
-- LTO 可以跨模块优化，提升性能但增加编译时间
-- PGO 基于实际运行数据优化，通常效果最好
-- 代码生成单元数量影响编译并行度和优化效果
-
-## 参考
-
-- [Cargo Book - profile](https://doc.rust-lang.org/cargo/reference/profiles.html)
-- [Rust 性能书 - 编译优化](https://nnethercote.github.io/perf-book/compile-time.html)
+Cargo profile 控制常规构建优化；LTO 提供跨 crate 优化；PGO 使用真实运行 profile 指导优化。PGO 不是 Cargo profile 的 pgo=true 字段，而是通过 rustc/LLVM 参数或工具完成插桩、采集、合并和再构建。

@@ -1,70 +1,65 @@
-# 第 066 章：过程宏简介与proc-macro-crate
+# 第 066 章：过程宏简介与 proc-macro-crate
 
-> **本章目标**：理解过程宏的概念与分类，掌握三种过程宏（函数式宏、属性宏、派生宏）的定义方式，了解 `proc-macro` crate 与 `quote`、`syn` 生态，能编写简单的过程宏并理解宏在编译期的代码转换机制。
+## 学习目标
 
-过程宏（procedural macro）比声明式宏更强大，它是一个在编译期执行的 Rust 函数，接收 `TokenStream` 作为输入，输出转换后的 `TokenStream`。过程宏必须定义在专门的 `proc-macro` crate 中。
+- 区分函数式、属性和派生过程宏。
+- 理解过程宏 crate 的编译期边界和导出规则。
+- 使用 Syn 2 解析输入并用 quote 生成 TokenStream。
+- 理解 proc-macro-crate 如何处理调用方对依赖 crate 的重命名。
 
-## 65.1 过程宏的三种类型
+## 1. 过程宏是什么
 
-| 类型 | 语法 | 用途 |
-|------|------|------|
-| 函数式宏（函数-like macro） | `macro_name!(input)` | 像函数一样调用，生成代码 |
-| 属性宏（Attribute-like macro） | `#[attr_name]` | 附加在项上，修改项的行为 |
-| 派生宏（Derive macro） | `#[derive(TraitName)]` | 自动为类型实现 trait |
+过程宏在编译期间接收 TokenStream，并生成新的 TokenStream。它不是普通运行时函数，也不是宏展开后在程序运行时继续执行的代码。
 
-## 65.2 proc-macro crate 结构
+Rust 提供三类过程宏：
 
-过程宏必须放在独立的 crate 中，且该 crate 在 `Cargo.toml` 中声明 `proc-macro = true`：
+| 类型 | 调用形式 | 典型用途 |
+|---|---|---|
+| 函数式宏 | `make_answer!(...)` | 根据输入 token 生成代码 |
+| 属性宏 | `#[route(...)]` | 转换被标记的 item |
+| 派生宏 | `#[derive(MyTrait)]` | 为类型生成 trait 实现 |
 
-```
-my_proc_macro/
-├── Cargo.toml
-└── src/
-    └── lib.rs
-```
+过程宏在构建时运行，通常用于生成代码、校验声明或提供声明式 API。宏实现应尽量确定、快速，并避免不必要的文件、环境或网络副作用。
 
-`Cargo.toml`：
+## 2. proc-macro crate 的规则
+
+过程宏必须定义在单独的 crate 中，并在 Cargo.toml 中声明：
 
 ```toml
-[package]
-name = "my_proc_macro"
-version = "0.1.0"
-edition = "2021"
-
 [lib]
 proc-macro = true
-
-[dependencies]
-syn = "2.0"
-quote = "1.0"
 ```
 
-### 示例：函数式过程宏
+过程宏 crate 的关键限制是：对外只能导出过程宏入口（函数式宏、属性宏、派生宏），不能像普通 library crate 一样导出任意普通 Rust API 供调用方使用。它仍然可以在 crate 内部定义私有辅助函数和模块，也可以依赖普通 crate。依赖是否可用取决于它们能否在构建宏的 host target 上编译，并非只能依赖 syn、quote 等少数指定 crate。
+
+典型依赖：
+
+```toml
+[dependencies]
+proc-macro2 = "1"
+quote = "1"
+syn = { version = "2", features = ["full"] }
+proc-macro-crate = "3"
+```
+
+## 3. 函数式过程宏
 
 ```rust
-// my_proc_macro/src/lib.rs
 use proc_macro::TokenStream;
 use quote::quote;
 
 #[proc_macro]
-pub fn make_answer(input: TokenStream) -> TokenStream {
-    let _ = input; // 忽略输入
-    let expanded = quote! {
-        fn answer() -> i32 {
+pub fn make_answer(_input: TokenStream) -> TokenStream {
+    quote! {
+        fn answer() -> u32 {
             42
         }
-    };
-    expanded.into()
+    }
+    .into()
 }
 ```
 
-### 在其他 crate 中使用
-
-```toml
-# Cargo.toml
-[dependencies]
-my_proc_macro = { path = "../my_proc_macro" }
-```
+使用方依赖宏 crate 并导入宏：
 
 ```rust
 use my_proc_macro::make_answer;
@@ -72,111 +67,109 @@ use my_proc_macro::make_answer;
 make_answer!();
 
 fn main() {
-    println!("{}", answer()); // 42
+    println!("{}", answer());
 }
 ```
 
-## 65.3 派生宏示例
+## 4. 派生宏
 
-派生宏用于自动实现 trait。下面是一个简化版的 `#[derive(HelloMacro)]`：
+派生宏通常需要与被实现的 trait 分开组织。下面仅展示宏入口的基本形式：
 
 ```rust
-// my_proc_macro/src/lib.rs
 use proc_macro::TokenStream;
 use quote::quote;
 use syn::{parse_macro_input, DeriveInput};
 
 #[proc_macro_derive(HelloMacro)]
-pub fn hello_macro_derive(input: TokenStream) -> TokenStream {
+pub fn hello_macro(input: TokenStream) -> TokenStream {
     let input = parse_macro_input!(input as DeriveInput);
-    let name = input.ident;
-    
-    let expanded = quote! {
+    let name = &input.ident;
+
+    quote! {
         impl HelloMacro for #name {
-            fn hello_macro() {
-                println!("你好，来自 {} 的宏！", stringify!(#name));
+            fn hello_macro(&self) {
+                println!("Hello from {}", stringify!(#name));
             }
         }
-    };
-    
-    TokenStream::from(expanded)
+    }
+    .into()
 }
 ```
 
-### 使用派生宏
+这里假定使用方能够解析到 HelloMacro trait。真实 derive 还应考虑泛型、where 子句、字段类型约束、crate 路径和不支持的数据类型；后续章节会展开。
+
+## 5. 属性宏
+
+属性宏接收属性参数和被标记 item：
 
 ```rust
-use my_proc_macro::HelloMacro;
+use proc_macro::TokenStream;
+use quote::quote;
+use syn::{parse_macro_input, ItemFn};
 
-#[derive(HelloMacro)]
-struct Pancakes;
-
-fn main() {
-    Pancakes::hello_macro();
-}
-```
-
-## 65.4 属性宏示例
-
-属性宏可以修改被标记的项，例如添加日志、修改函数行为：
-
-```rust
 #[proc_macro_attribute]
-pub fn log_calls(_attr: TokenStream, item: TokenStream) -> TokenStream {
-    let input = parse_macro_input!(item as syn::ItemFn);
-    // ... 修改函数，添加日志打印
-    // 省略具体实现，需使用 syn 解析函数结构
-    input.into()
+pub fn keep_function(_attr: TokenStream, item: TokenStream) -> TokenStream {
+    let function = parse_macro_input!(item as ItemFn);
+    quote!(#function).into()
 }
 ```
 
-## 65.5 syn 与 quote 生态
+这个示例只解析后原样输出函数，没有添加行为。修改函数时，应在 syn AST 上进行有目的的转换，再用 quote 生成结果。
 
-过程宏开发通常依赖两个核心 crate：
+## 6. Syn 与 quote
 
-| crate | 作用 |
-|-------|------|
-| `syn` | 解析 Rust 代码为语法树（`TokenStream` → AST） |
-| `quote` | 将语法树或 Rust 代码片段转回 `TokenStream` |
+- syn 将 TokenStream 解析为 Rust 语法树，例如 DeriveInput、ItemFn。
+- quote 使用插值和重复语法生成 TokenStream。
+- proc_macro2 提供可在普通 crate 和测试环境中使用的 TokenStream 类型。
+- proc_macro 是编译器提供的过程宏 API，入口函数使用它的 TokenStream 类型。
 
-`syn` 提供 `parse_macro_input!` 宏将 `TokenStream` 解析为具体的 AST 类型（如 `DeriveInput`、`ItemFn`）；`quote!` 宏用于生成输出代码，支持 `#var` 插值语法。
+对于可恢复的输入错误，使用 syn::Error 并转换为 compile_error! token；不要用 panic! 代替用户可理解的诊断。
 
-## 65.6 过程宏的局限
+## 7. proc-macro-crate：处理依赖重命名
 
-1. **必须在独立 crate 中**：过程宏 crate 必须声明 `proc-macro = true`，不能包含普通代码
-2. **编译期执行**：过程宏在编译期运行，错误处理需要返回 `TokenStream` 或调用 `panic!`（会显示为编译错误）
-3. **调试困难**：过程宏的错误信息有时不够直观，需要仔细处理 `syn` 解析错误
+宏生成代码时，若直接写死 `::hello_macro`，调用方把依赖重命名后，生成代码可能无法解析：
 
-## 65.7 练习
+```toml
+[dependencies]
+my_api = { package = "hello_macro", version = "0.1" }
+```
 
-### 练习 1：函数式过程宏
+proc-macro-crate 可以根据包名查询调用方实际使用的 crate 名：
 
-编写一个 `#[proc_macro]` 函数式宏 `say_hello`，输出一个打印 "Hello from proc macro!" 的函数。
+```rust
+use proc_macro2::Span;
+use proc_macro_crate::{crate_name, FoundCrate};
+use quote::format_ident;
 
-### 练习 2：派生宏实现 Display
+fn api_crate_path() -> proc_macro2::TokenStream {
+    match crate_name("hello_macro") {
+        Ok(FoundCrate::Itself) => quote::quote!(crate),
+        Ok(FoundCrate::Name(name)) => {
+            let ident = format_ident!("{}", name, span = Span::call_site());
+            quote::quote!(::#ident)
+        }
+        Err(_) => quote::quote!(::hello_macro),
+    }
+}
+```
 
-编写一个 `#[proc_macro_derive(MyDisplay)]`，为结构体自动实现一个 `my_display()` 方法，打印结构体名称。
+实际项目应将包名与生成路径策略集中管理，并为依赖重命名场景添加编译测试。proc-macro-crate 查询的是调用方 Cargo crate 的依赖名称，不会替你定义 trait，也不会自动修复错误的生成代码。
 
-### 练习 3：属性宏
+## 8. 常见误区
 
-编写一个 `#[proc_macro_attribute]` 属性宏 `log_execution`，在被标记函数的入口和退出处打印日志。
+- 过程宏在运行时执行：错误，它在编译期间执行。
+- proc-macro crate 不能包含任何普通代码：错误，限制的是对外导出普通 API；私有辅助逻辑可以存在。
+- 过程宏只能依赖 syn/quote：错误，依赖需要能在 host 构建环境编译。
+- 属性宏返回 syn::ItemFn：错误，入口必须返回 proc_macro::TokenStream。
+- 写死依赖 crate 名总是可靠：错误，调用方可以重命名依赖。
 
-### 练习 4：syn 解析练习
+## 9. 练习
 
-使用 `syn` 解析一个 `ItemFn`，打印函数名和参数列表。
+1. 编写函数式过程宏，生成一个返回常量的函数。
+2. 编写属性宏，解析 ItemFn 并原样输出。
+3. 将宏内部纯逻辑移到普通 crate，使用 proc_macro2 TokenStream 编写单元测试。
+4. 在使用方 Cargo.toml 中重命名 trait crate，使用 proc-macro-crate 生成正确路径。
 
 ## 小结
 
-- 过程宏是编译期执行的 Rust 函数，接收并输出 `TokenStream`
-- 三种过程宏：函数式宏、`#[proc_macro_derive]`、属性宏
-- 过程宏必须在 `proc-macro = true` 的独立 crate 中定义
-- `syn` 用于解析代码，`quote` 用于生成代码
-- 派生宏常用于自动实现 trait，属性宏可修改项行为
-
-## 参考
-
-- [The Rust Programming Language - 过程宏](https://doc.rust-lang.org/book/ch19-06-macros.html)
-- [Rust By Example - 过程宏](https://doc.rust-lang.org/rust-by-example/macros.html)
-- [syn crate 文档](https://docs.rs/syn)
-- [quote crate 文档](https://docs.rs/quote)
-- [The Little Book of Rust Macros - 过程宏](https://danielkeep.github.io/tlborm/book/proc-macros.html)
+过程宏在编译期间转换 TokenStream，必须定义在 proc-macro crate。Syn 负责解析，quote 负责生成。proc-macro crate 可有私有辅助代码和普通依赖，但对外导出受限。proc-macro-crate 用于识别调用方重命名后的依赖路径。

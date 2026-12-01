@@ -1,86 +1,80 @@
-# 第 073 章：过程宏的crate组织与发布
+# 第 073 章：过程宏的 Crate 组织与发布
 
-> **本章目标**：理解过程宏 crate 的组织结构，掌握三crate 拆分模式（trait 定义 crate、derive 宏 crate、internals crate），掌握 `proc-macro = true` 的配置与依赖限制，了解过程宏 crate 的发布与使用方式。
+## 学习目标
 
-过程宏必须定义在声明了 `proc-macro = true` 的独立 crate 中。由于过程宏 crate 有一些限制（如不能包含普通代码、依赖受限等），实际项目中通常采用三crate 拆分模式来组织代码。
+- 设计 trait/API crate 与 derive proc-macro crate 的边界。
+- 理解 proc-macro crate 的导出限制，而不是误解为不能包含普通私有代码。
+- 了解何时需要独立 internals crate。
+- 掌握重导出、依赖关系和发布前检查。
 
-## 72.1 过程宏 crate 的限制
+## 1. proc-macro crate 的边界
 
-声明了 `proc-macro = true` 的 crate 有以下限制：
-
-1. **不能包含普通代码**：该 crate 只能导出过程宏，不能有普通的库代码供其他 crate 直接使用
-2. **依赖受限**：只能依赖少数几个 crate（如 `proc-macro2`、`quote`、`syn`），且这些依赖也需要支持 proc-macro 环境
-3. **编译期执行**：过程宏代码在编译期运行，不能访问运行时的文件系统、网络等（除非通过构建脚本）
-
-### Cargo.toml 配置示例
+过程宏必须在单独 crate 中定义，并在 Cargo.toml 中设置：
 
 ```toml
-[package]
-name = "my_proc_macro"
-version = "0.1.0"
-edition = "2021"
-
 [lib]
 proc-macro = true
-
-[dependencies]
-syn = "2.0"
-quote = "1.0"
-proc-macro2 = "1.0"
 ```
 
-## 72.2 三crate 拆分模式
+该 crate 对外导出的项目受到限制：只能导出过程宏入口，不能把普通函数或 trait 作为常规公共 API 导出给下游使用。crate 内部仍可定义私有函数、模块和类型，也可以依赖普通 crate。依赖并非限定为少数几个固定 crate；它们需要能够在构建过程宏的 host 环境中编译。
 
-为了克服过程宏 crate 的限制，并方便测试，实际项目通常将过程宏拆分为三个 crate：
+过程宏在编译期间执行。它可以访问构建环境提供的能力，因此宏实现应避免不必要的文件、网络或环境副作用，并尽量保证可重复构建。
 
+## 2. 推荐的 crate 组织
+
+最常见的是两个 crate：
+
+```text
+hello_macro/
+├── Cargo.toml
+└── src/lib.rs                 # trait/API，并重导出 derive 宏
+
+hello_macro_derive/
+├── Cargo.toml
+└── src/lib.rs                 # proc-macro = true
 ```
-my_macro/
-├── Cargo.toml                  # 重导出 crate，对外暴露宏
-├── my_macro_derive/            # 过程宏实现（proc-macro = true）
-│   ├── Cargo.toml
-│   └── src/
-│       └── lib.rs
-└── my_macro_internals/         # 宏内部共享逻辑（可选，可用于测试）
-    ├── Cargo.toml
-    └── src/
-        └── lib.rs
+
+只有当宏展开逻辑需要跨多个宏复用，或希望在普通 crate 中进行更完整的单元测试时，才增加可选的 internals crate：
+
+```text
+hello_macro_internals/
+├── Cargo.toml
+└── src/lib.rs                 # proc_macro2 + syn + quote 的普通库逻辑
 ```
 
-### 三个 crate 的职责
+职责如下：
 
-| crate | 用途 | 特点 |
-|-------|------|------|
-| `my_macro` | 重导出，对外接口 | 依赖 `my_macro_derive`，向用户暴露 `#[derive]` |
-| `my_macro_derive` | 过程宏实现 | `proc-macro = true`，编写宏逻辑 |
-| `my_macro_internals` | 共享逻辑（可选） | 普通 crate，可编写单元测试，供 `my_macro_derive` 依赖 |
+| crate | 职责 |
+|---|---|
+| hello_macro | 定义 trait/API，重导出 derive 宏 |
+| hello_macro_derive | 只负责过程宏入口与编译期桥接 |
+| hello_macro_internals（可选） | 保存可复用、可测试的宏展开逻辑 |
 
-### 示例：HelloMacro 三crate 结构
-
-#### 1. trait 定义 crate（`hello_macro`）
+## 3. Trait/API crate
 
 ```toml
-# hello_macro/Cargo.toml
 [package]
 name = "hello_macro"
 version = "0.1.0"
 edition = "2021"
 
 [dependencies]
-hello_macro_derive = { path = "./hello_macro_derive" }
+hello_macro_derive = { path = "../hello_macro_derive" }
 ```
 
 ```rust
-// hello_macro/src/lib.rs
 pub use hello_macro_derive::HelloMacro;
+
 pub trait HelloMacro {
     fn hello_macro(&self);
 }
 ```
 
-#### 2. 过程宏实现 crate（`hello_macro_derive`）
+同名 trait 和 derive 宏可以在不同命名空间中共存。调用方只需依赖 hello_macro，并导入 HelloMacro。
+
+## 4. Derive crate
 
 ```toml
-# hello_macro_derive/Cargo.toml
 [package]
 name = "hello_macro_derive"
 version = "0.1.0"
@@ -90,45 +84,46 @@ edition = "2021"
 proc-macro = true
 
 [dependencies]
-syn = "2.0"
-quote = "1.0"
-proc-macro2 = "1.0"
+proc-macro2 = "1"
+quote = "1"
+syn = { version = "2", features = ["full"] }
+proc-macro-crate = "3"
 ```
 
+入口示例：
+
 ```rust
-// hello_macro_derive/src/lib.rs
 use proc_macro::TokenStream;
 use quote::quote;
 use syn::{parse_macro_input, DeriveInput};
 
 #[proc_macro_derive(HelloMacro)]
-pub fn hello_macro_derive(input: TokenStream) -> TokenStream {
+pub fn derive_hello_macro(input: TokenStream) -> TokenStream {
     let input = parse_macro_input!(input as DeriveInput);
     let name = &input.ident;
-    
-    let expanded = quote! {
-        impl HelloMacro for #name {
+
+    quote! {
+        impl ::hello_macro::HelloMacro for #name {
             fn hello_macro(&self) {
-                println!("你好，来自 {} 的宏！", stringify!(#name));
+                println!("Hello from {}", stringify!(#name));
             }
         }
-    };
-    
-    TokenStream::from(expanded)
+    }
+    .into()
 }
 ```
 
-#### 3. 使用 crate
+上例为展示最小结构，生成路径写死为 `::hello_macro`。正式发布的宏应考虑调用方重命名依赖，并使用 proc-macro-crate 解析实际 crate 名；相关实现见第 066 章。
+
+## 5. 使用方
 
 ```toml
-# 使用者/Cargo.toml
 [dependencies]
 hello_macro = { path = "../hello_macro" }
 ```
 
 ```rust
 use hello_macro::HelloMacro;
-use hello_macro::hello_macro_derive::HelloMacro; // 或通过重导出
 
 #[derive(HelloMacro)]
 struct Pancakes;
@@ -138,113 +133,35 @@ fn main() {
 }
 ```
 
-## 72.3 使用 `proc-macro2` 方便测试
+若 API crate 没有重导出 derive 宏，使用方才需要分别依赖并导入 trait crate 与 derive crate。推荐重导出可以简化使用者接口。
 
-`proc_macro::TokenStream` 只能在过程宏 crate 中使用，且难以在单元测试中直接构建。`proc_macro2` 提供了功能相同的 `TokenStream`，可用于普通 crate 和测试中。
+## 6. proc_macro2 与可测试逻辑
 
-### 在 internals crate 中编写可测试逻辑
+proc_macro::TokenStream 是过程宏入口使用的编译器 API。proc_macro2::TokenStream 与其互转，且可在普通 crate 的测试中构造和检查。
 
-```rust
-// my_macro_internals/src/lib.rs
-use proc_macro2::TokenStream;
-use quote::quote;
+可把解析和代码生成放入普通函数，入口只负责类型转换与错误返回。只有当这段逻辑确实需要跨 crate 复用或隔离测试时，才值得增加 internals crate；不要为了凑“三 crate 模式”增加不必要的包。
 
-pub fn expand_my_macro(input: TokenStream) -> TokenStream {
-    quote! {
-        // 生成代码
-        42
-    }
-}
+## 7. 发布前检查
 
-#[cfg(test)]
-mod tests {
-    use super::*;
-    
-    #[test]
-    fn test_expand() {
-        let input: TokenStream = quote!(hello);
-        let output = expand_my_macro(input);
-        assert!(!output.to_string().is_empty());
-    }
-}
-```
+发布前确认：
+- derive crate 的 Cargo.toml 声明 proc-macro = true。
+- trait/API crate 正确依赖并重导出 derive crate。
+- 生成代码中的 trait 路径在依赖重命名时仍有效。
+- 宏对不支持的输入返回清晰编译错误。
+- 泛型、where 子句和目标数据类型均有测试。
+- cargo package / publish --dry-run 中包含所需文件。
+- README、文档和版本号符合实际发布接口。
 
-然后在 `my_macro_derive` 中调用：
+库项目通常不要求提交 Cargo.lock；应用项目是否提交锁文件应遵循项目策略。
 
-```rust
-// hello_macro_derive/src/lib.rs
-use proc_macro::TokenStream;
-use my_macro_internals::expand_my_macro;
+## 8. 练习
 
-#[proc_macro_derive(MyMacro)]
-pub fn my_macro_derive(input: TokenStream) -> TokenStream {
-    let input2: proc_macro2::TokenStream = input.into();
-    let output2 = expand_my_macro(input2);
-    output2.into()
-}
-```
-
-## 72.4 发布过程宏 crate
-
-过程宏 crate 可以像普通 crate 一样发布到 Crates.io。发布前需要确保：
-
-1. `Cargo.toml` 中 `[lib]` 声明了 `proc-macro = true`
-2. 所有依赖都已正确声明（`syn`、`quote`、`proc-macro2` 等）
-3. `Cargo.lock` 已生成（应用项目应提交，库项目可选）
-
-发布命令：
-
-```bash
-cargo publish
-```
-
-### 使用者的依赖方式
-
-```toml
-[dependencies]
-hello_macro = "0.1.0"
-```
-
-用户不需要知道过程宏的内部实现，只需依赖重导出的 `hello_macro` crate 即可。
-
-## 72.5 常见问题
-
-| 问题 | 原因 | 解决方案 |
-|------|------|---------|
-| `proc-macro crate` 不能有普通代码 | 限制 | 将普通代码放入 `internals` crate |
-| `syn` 版本不匹配 | 过程宏和使用者使用不同版本的 `syn` | 统一版本，或在 `internals` 中统一管理 |
-| 过程宏调试困难 | 编译期执行，不易调试 | 使用 `cargo expand`、`eprintln!` |
-| 宏不生效 | 没有导入宏 | 确保 `use` 导入了过程宏 trait 或宏函数 |
-
-## 72.6 练习
-
-### 练习 1：三crate 拆分
-
-创建一个三crate 结构的过程宏项目：`my_trait`（trait 定义）、`my_trait_derive`（过程宏实现）、`my_trait_internals`（共享逻辑）。在 `my_trait_derive` 中实现 `#[derive(MyTrait)]`。
-
-### 练习 2：internals 测试
-
-在 `my_trait_internals` crate 中编写单元测试，测试宏展开逻辑的正确性。
-
-### 练习 3：发布准备
-
-运行 `cargo publish --dry-run`，检查过程宏 crate 是否可以正常打包，查看会包含哪些文件。
-
-### 练习 4：使用者视角
-
-创建一个独立的使用 crate，依赖你的 `my_trait` crate，使用 `#[derive(MyTrait)]`，确认宏可以正常工作。
+1. 创建 trait/API crate 与 derive crate，并从 API crate 重导出宏。
+2. 为泛型结构体生成 trait 实现。
+3. 增加可选 internals crate，并为宏展开逻辑写单元测试。
+4. 在调用方重命名依赖，修复生成代码路径。
+5. 运行 cargo publish --dry-run，检查打包内容。
 
 ## 小结
 
-- 过程宏必须在 `proc-macro = true` 的独立 crate 中定义
-- 过程宏 crate 有依赖和代码限制，推荐采用三crate 拆分模式
-- `proc-macro2` 可用于编写可测试的宏逻辑
-- 过程宏 crate 可正常发布到 Crates.io
-- 使用者只需依赖重导出的 trait crate，无需关心过程宏内部实现
-
-## 参考
-
-- [The Little Book of Rust Macros - Proc Macro Crates](https://danielkeep.github.io/tlborm/book/proc-macros/crates.html)
-- [proc-macro2 crate 文档](https://docs.rs/proc-macro2)
-- [Cargo Book - proc-macro](https://doc.rust-lang.org/cargo/reference/manifest.html#the-proc-macro-keyword)
-- [syn crate 文档](https://docs.rs/syn)
+过程宏 crate 的限制重点在公共导出边界，而不是禁止私有辅助代码或任意普通依赖。常见项目只需 trait/API crate 与 derive crate；internals crate 是可选的测试/复用边界。对外重导出宏能简化使用者依赖。

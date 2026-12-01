@@ -1,108 +1,115 @@
-# 第 051 章：FutureWaker执行器
+# 第 051 章：Future、Waker 与执行器
 
----
+## 学习目标
 
-## Problem：为什么需要 Future/Waker/执行器？
+- 理解 Future 的惰性与轮询模型。
+- 说明 Poll、Context 和 Waker 各自的职责。
+- 理解 Pending 必须伴随唤醒通知的协作约定。
+- 区分 Future、异步任务、执行器和操作系统线程。
+- 理解 Pin 为 !Unpin Future 提供的地址稳定保证。
 
-### 核心痛点：阻塞 I/O 的资源浪费
+## 1. 为什么需要 Future、Waker 和执行器
 
-| 模式 | 优势 | 致命缺陷 |
-|------|------|----------|
-| 同步阻塞 I/O | 简单直观 | 线程阻塞、上下文切换开销大、无法支撑高并发 |
-| 回调地狱 | 非阻塞 | 代码碎片化、错误处理困难、控制流倒置 |
-| 多线程 | 并行 | 线程开销大、同步复杂、难以扩展到万级连接 |
+阻塞 I/O 会让当前线程等待结果；回调可以避免阻塞，却容易把控制流拆散。Rust 的 Future 抽象把“尚未完成的计算”表示为一个可轮询对象，执行器负责驱动它，事件源通过 Waker 通知执行器何时值得再次轮询。
 
-### 如果没有 Future/Waker/执行器会怎样？
+这几个概念不是同一层：
 
-- 无法实现零成本的异步编程
-- 无法在单线程支撑万级并发连接
-- 无法统一处理 I/O、定时器、信号等异步事件
+| 概念 | 职责 |
+|---|---|
+| Future | 表示一个可能尚未完成的计算 |
+| poll | 推进 Future；返回 Ready 或 Pending |
+| Waker | 通知执行器：这个 Future 可能取得进展了 |
+| Executor | 调度并轮询它管理的任务 |
+| Runtime | 通常还管理 I/O 驱动、定时器、任务调度等设施 |
+| Task | 运行时管理的 Future 执行单元 |
 
----
+## 2. Future 与 Poll
 
-## Motivation：异步编程的核心抽象
-
-### 设计目标
-
-1. **零成本抽象**：Future 编译为状态机，运行时零开销
-2. **可组合性**：Future 可组合（`join!`、`select!`、`try_join!`）
-3. **可驱动性**：Waker 让执行器知道何时轮询
-4. **可扩展性**：自定义执行器、自定义 Waker
-
-### 核心洞察
-
-**Future = 惰性状态机**。Future 不会自动运行，必须被执行器轮询。Waker 是执行器与 Future 之间的通知机制。
-
----
-
-## Mechanism：Future/Waker/执行器的核心机制
-
-### Future Trait 定义
-
-```rust
-pub trait Future {
-    type Output;
-    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output>;
-}
-```
-
-### Poll 枚举
-
-```rust
-pub enum Poll<T> {
-    Ready(T),    // 计算完成，返回结果 T
-    Pending,     // 计算未完成，稍后再轮询
-}
-```
-
-### Context 与 Waker
-
-```rust
-use std::task::{Context, Poll, Waker};
-
-fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> {
-    let waker = cx.waker();  // 获取 Waker
-    // 当异步操作完成时，调用 waker.wake()
-}
-```
-
-### Waker 的作用
-
-```
-Future 状态机
-      │
-      ▼
-   poll()
-      │
-      ├── Ready(value) ──► 执行器获取结果
-      │
-      └── Pending
-            │
-            ▼
-      注册 waker 到事件源（IO、定时器、信号等）
-            │
-            ▼
-      事件发生 → waker.wake() → 执行器重新轮询
-```
-
-### 手写 Future 示例：定时器
+标准库 Future 的核心接口：
 
 ```rust
 use std::future::Future;
 use std::pin::Pin;
 use std::task::{Context, Poll};
-use std::time::{Duration, Instant};
-use std::thread;
+
+pub trait Future {
+    type Output;
+
+    fn poll(
+        self: Pin<&mut Self>,
+        cx: &mut Context<'_>,
+    ) -> Poll<Self::Output>;
+}
+```
+
+- `Poll::Ready(value)`：计算完成，结果为 value。完成后的 Future 不应再被轮询。
+- `Poll::Pending`：当前无法完成。Future 应确保在未来可能取得进展时，已注册或安排了相应 Waker。
+- `poll` 不应长时间阻塞；否则会阻塞执行器所在的线程，影响同一线程上的其他任务。
+
+Future 是惰性的：调用 async 函数或创建 async 块会得到 Future，不代表函数体已经完整执行。执行器轮询它时，代码才会推进到完成或遇到尚未就绪的 await。
+
+## 3. Context 与 Waker
+
+Future 在 poll 中通过 Context 取得当前任务的 Waker：
+
+```rust
+use std::task::{Context, Poll};
+
+fn poll_example(
+    cx: &mut Context<'_>,
+) -> Poll<()> {
+    let waker = cx.waker();
+    // 将 waker.clone() 注册到 I/O、定时器或其他事件源。
+    let _registered_waker = waker.clone();
+
+    Poll::Pending
+}
+```
+
+典型协作过程：
+
+1. 执行器调用 Future::poll。
+2. Future 发现 I/O 或定时器尚未就绪。
+3. Future 将当前 Waker 注册给对应事件源，然后返回 Pending。
+4. 事件源就绪后调用 wake()。
+5. 执行器收到通知，将任务重新安排轮询。
+6. 下一次 poll 检查状态并返回 Pending 或 Ready。
+
+Waker 不是“直接执行 Future”的按钮；它是唤醒/调度通知。调用 wake 不保证 Future 会立即运行，也不保证在哪个线程运行。
+
+## 4. 教学示例：一个可被唤醒的定时器 Future
+
+下面示例用后台线程模拟定时器事件源。它只在首次 poll 时启动线程，并在状态中保存最新 Waker，避免每次 poll 都创建一个线程。
+
+```rust
+use std::{
+    future::Future,
+    pin::Pin,
+    sync::{Arc, Mutex},
+    task::{Context, Poll, Waker},
+    thread,
+    time::Duration,
+};
+
+struct SharedState {
+    completed: bool,
+    started: bool,
+    waker: Option<Waker>,
+}
 
 struct TimerFuture {
-    start_time: Instant,
+    shared: Arc<Mutex<SharedState>>,
     duration: Duration,
 }
 
 impl TimerFuture {
     fn new(duration: Duration) -> Self {
-        TimerFuture {
-            start_time: Instant::now(),
+        Self {
+            shared: Arc::new(Mutex::new(SharedState {
+                completed: false,
+                started: false,
+                waker: None,
+            })),
             duration,
         }
     }
@@ -111,145 +118,103 @@ impl TimerFuture {
 impl Future for TimerFuture {
     type Output = ();
 
-    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> {
-        if Instant::now() >= self.start_time + self.duration {
-            Poll::Ready(())
-        } else {
-            // Safety: 克隆 waker，在新线程中唤醒
-            let waker = cx.waker().clone();
-            let duration = self.duration;
-            let start_time = self.start_time;
+    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<()> {
+        // TimerFuture 没有自引用字段，因此当前类型实现 Unpin。
+        let this = self.get_mut();
+        let mut state = this.shared.lock().expect("timer state poisoned");
+
+        if state.completed {
+            return Poll::Ready(());
+        }
+
+        // 保存本次 poll 的 Waker；执行器可能在两次 poll 之间变化。
+        state.waker = Some(cx.waker().clone());
+
+        if !state.started {
+            state.started = true;
+            let shared = Arc::clone(&this.shared);
+            let duration = this.duration;
+            drop(state);
+
             thread::spawn(move || {
                 thread::sleep(duration);
-                waker.wake();
+
+                let waker = {
+                    let mut state = shared.lock().expect("timer state poisoned");
+                    state.completed = true;
+                    state.waker.take()
+                };
+
+                if let Some(waker) = waker {
+                    waker.wake();
+                }
             });
-            Poll::Pending
         }
+
+        Poll::Pending
     }
 }
 ```
 
----
+这里的后台线程只是模拟定时器驱动，不是生产级运行时实现。真实运行时会将 I/O 和定时器注册到平台事件机制中。该示例也刻意保持简单，没有处理线程创建失败或运行时关闭等生产问题。
 
-## Usage：Future/Waker/执行器常见模式
+## 5. Pin 在这里做什么
 
-### 组合 Future
+Future::poll 接收 Pin<&mut Self>，是因为某些 Future 在被轮询后可能包含自引用状态；若这类值被移动，自引用就可能失效。
+
+Pin 的核心保证是：对于 !Unpin 类型，安全代码不能随意移动被 Pin 固定的值。它不意味着：
+- 所有 Future 都是 !Unpin；
+- 每个 Future 都一定含有自引用；
+- Pin 会自动修复错误的指针或生命周期；
+- tokio::spawn 的 Send 约束来自 Pin。
+
+本例 TimerFuture 没有自引用字段，因此是 Unpin；get_mut() 可以安全使用。
+
+## 6. 组合 Future 与运行时
+
+Future 可以组合，但组合器通常来自生态 crate，例如 futures：
 
 ```rust
-use futures::future::{join, select, try_join};
+use futures::future::{join, try_join};
 
-// 并发执行
-let (a, b) = join(future_a(), future_b()).await;
-
-// 竞态：任一完成即返回
-let result = select(future_a(), future_b()).await;
-
-// 错误传播
-let result = try_join(fallible_a(), fallible_b()).await;
+async fn combine() {
+    let (left, right) = join(async { 1 }, async { 2 }).await;
+    println!("{left} + {right}");
+}
 ```
 
-### 异步块与 async/await
+`join` 同时驱动两个 Future 并等待它们都完成；竞速选择可使用 futures 的 select 组合器，或 Tokio 的 `tokio::select!`。具体 API 取决于使用的 crate，不要把这些组合器误认为标准库 Future trait 的方法。
+
+## 7. 为什么通常使用 Tokio 等运行时
+
+手写执行器还需要处理任务队列、Waker 唤醒、并发访问、任务完成与 panic、I/O 事件注册、定时器和关闭流程。一个仅仅循环调用 poll 的示意代码，并不是可用的执行器。
+
+实际应用通常使用 Tokio 等运行时：
 
 ```rust
-async fn fetch_data() -> Result<String, Error> {
-    let response = reqwest::get("https://api.example.com").await?;
-    response.text().await
-}
-
+#[tokio::main]
 async fn main() {
-    let data = fetch_data().await?;
+    let timer = tokio::time::sleep(std::time::Duration::from_millis(100));
+    timer.await;
+    println!("timer completed");
 }
 ```
 
-### 手动实现执行器（简化版）
+## 8. 常见误区
 
-```rust
-use std::future::Future;
-use std::pin::Pin;
-use std::task::{Context, Poll, Waker};
-use std::sync::{Arc, Mutex};
-use std::task::Waker;
-use std::collections::VecDeque;
+- Future 创建后会自动运行：错误，必须由执行器或其他 Future 驱动。
+- Pending 表示执行器会不停忙轮询：错误，Future 应注册 Waker 以便事件就绪后唤醒。
+- wake() 会立即执行 Future：错误，它只通知执行器安排后续轮询。
+- Pin 让所有 Future 永远不能移动：错误，关键在于 !Unpin 类型被固定后的保证。
+- async 等同于新线程：错误，任务由运行时调度，通常不是每个 Future 一个 OS 线程。
 
-struct SimpleExecutor {
-    tasks: VecDeque<Arc<Task>>,
-}
+## 9. 练习
 
-struct Task {
-    future: Mutex<Pin<Box<dyn Future<Output = ()> + Send>>>,
-    waker: Waker,
-}
+1. 画出一次 Future 从 poll、Pending、wake 到再次 poll 的时序图。
+2. 为定时器示例增加状态日志，观察首次 poll 与后续 poll 的区别。
+3. 解释为什么 Waker 必须在事件源完成时被调用，而不是在 Future 返回 Pending 后立刻调用。
+4. 比较 Future、Task、Executor、Runtime 和 OS thread 的职责。
 
-impl SimpleExecutor {
-    fn spawn(&self, future: impl Future<Output = ()> + Send + 'static) {
-        // 创建 Task 并加入队列
-    }
+## 小结
 
-    fn run(&self) {
-        while let Some(task) = self.tasks.pop_front() {
-            let waker = task.waker.clone();
-            let mut cx = Context::from_waker(&waker);
-            let mut future = task.future.lock().unwrap();
-            let _ = future.as_mut().poll(&mut cx);
-        }
-    }
-}
-```
-
----
-
-## Trade-offs：异步编程的代价与边界
-
-| 维度 | 优势 | 代价/限制 |
-|------|------|-----------|
-| 并发性能 | 单线程万级连接 | 复杂性显著增加 |
-| 资源利用 | 极高（无阻塞） | 调试困难、栈追踪断裂 |
-| 组合性 | 强大的组合子 | 学习曲线极陡峭 |
-| 生态 | Tokio/async-stdio 成熟 | 版本兼容性问题 |
-
-### 适用 vs 避免
-
-- **适用**：高并发 I/O、Web 服务、网关、实时系统
-- **避免**：CPU 密集型计算、简单脚本、团队无异步经验
-
----
-
-## Practice：实践验证
-
-### 知识点练习（L1）：手写 Future
-
-**目标**：实现一个简单的 `Delay` Future
-
-**任务**：
-1. 实现 `Delay { duration: Duration }` 实现 `Future<Output = ()>`
-2. 使用 `thread::spawn` + `Waker` 实现定时唤醒
-3. 在 `main` 中使用 `async/await` 调用
-
-**验收**：
-- [ ] 编译通过
-- [ ] 运行正确：打印 "start" → 等待 1 秒 → 打印 "done"
-- [ ] 能解释 `Pin` 为什么必须用于 `Future::poll`
-
-### 进阶挑战（L2）：自定义 Waker
-
-**目标**：实现一个打印日志的自定义 `Waker`
-
-```rust
-struct LoggingWaker {
-    inner: Waker,
-    name: String,
-}
-```
-
-**验收**：
-- [ ] 编译通过
-- [ ] 能解释 `Waker::wake()` 如何触发重新轮询
-
-### 常见错误诊断
-
-```rust,compile_fail
-async fn bad() {
-    let x = 5;
-    let y = async { x + 1 }.await; // 错误：x 不满足 'static
-}
-```
+Future 表示计算，poll 推进计算，Pending 表示暂时无法完成，Waker 通知执行器重新调度。执行器负责轮询，运行时通常还管理 I/O 和定时器。Pin 为 !Unpin Future 的地址稳定提供类型级保证。

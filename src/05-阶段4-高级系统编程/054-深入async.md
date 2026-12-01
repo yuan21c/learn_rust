@@ -1,185 +1,104 @@
-# 第 054 章：深入async
+# 第 054 章：深入 async
 
-> **本章目标**：深入理解 `async`/`await` 的编译期转换机制，理解状态机的生成过程，理解 `Future` 的 `pin` 要求，掌握 `async` 块与 `async fn` 的区别，能理解异步代码的底层运行原理。
+## 学习目标
 
-`async`/`await` 是 Rust 异步编程的核心语法，但其背后的编译期转换机制对理解异步程序的行为至关重要。本章深入讲解 `async`/`await` 的工作原理。
+- 理解 async/await 如何被编译为状态机 Future。
+- 识别跨越 await 点的局部变量。
+- 正确理解 Pin、Unpin 和自引用状态机。
+- 区分 Future 的 Send/'static 约束与 Pin 的地址稳定保证。
 
-## 97.1 async fn 的编译期转换
+## 1. async fn 的状态机模型
 
-当你定义一个 `async fn` 时，编译器会将其转换为一个返回 `impl Future<Output = T>` 的普通函数。函数体被转换为一个状态机（状态机结构体），每个 `.await` 点都是一个状态。
+`async fn` 调用时返回一个匿名 Future。编译器会把函数体转换为状态机：每个可能挂起的位置都需要保存足够的状态，使 Future 下一次被 poll 时能从正确位置继续。
 
-### 转换示例
-
-原始代码：
+示例：
 
 ```rust
-async fn my_async() -> i32 {
-    let a = task_a().await;
-    let b = task_b().await;
-    a + b
+async fn calculate() -> i32 {
+    let left = task_a().await;
+    let right = task_b(left).await;
+    left + right
 }
 ```
 
-编译器大致转换为：
+概念上，生成的状态机会保存：
+- 当前执行到哪个 await 阶段；
+- 挂起后仍然需要使用的局部变量；
+- 当前等待的子 Future。
 
-```rust
-fn my_async() -> impl Future<Output = i32> {
-    MyAsyncFuture { state: State::Start, a: None }
-}
+编译器生成的具体结构和状态数量属于实现细节，不能简单断言“每个 await 点恰好对应一个独立状态”。
 
-enum State {
-    Start,
-    AwaitA(future_a::FutureType),
-    AwaitB(future_b::FutureType),
-    Done,
-}
+## 2. 跨 await 点的局部变量
 
-struct MyAsyncFuture {
-    state: State,
-    a: Option<i32>,
-}
-
-impl Future for MyAsyncFuture {
-    type Output = i32;
-
-    fn poll(mut self: Pin<&mut Self>, cx: &mut Context) -> Poll<Self::Output> {
-        loop {
-            match self.state {
-                State::Start => {
-                    let future_a = task_a();
-                    self.state = State::AwaitA(future_a);
-                }
-                State::AwaitA(ref mut f) => {
-                    match Pin::new(f).poll(cx) {
-                        Poll::Ready(val) => {
-                            self.a = Some(val);
-                            self.state = State::AwaitB(task_b());
-                        }
-                        Poll::Pending => return Poll::Pending,
-                    }
-                }
-                State::AwaitB(ref mut f) => {
-                    match Pin::new(f).poll(cx) {
-                        Poll::Ready(val) => {
-                            self.state = State::Done;
-                            return Poll::Ready(self.a.unwrap() + val);
-                        }
-                        Poll::Pending => return Poll::Pending,
-                    }
-                }
-                State::Done => unreachable!(),
-            }
-        }
-    }
-}
-```
-
-### 关键点
-
-1. 每个 `.await` 点对应一个状态
-2. 跨 `.await` 点的局部变量被存储在状态机结构体中
-3. 状态机必须实现 `Future` trait
-4. 状态机通常是 `!Unpin` 的（因为包含自引用），必须用 `Pin` 固定
-
-## 97.2 async 块 vs async fn
-
-### async fn
-
-```rust
-async fn foo() -> i32 {
-    42
-}
-
-// 等价于
-fn foo() -> impl Future<Output = i32> {
-    async { 42 }
-}
-```
-
-### async 块
-
-```rust
-let future = async {
-    let x = 1;
-    x + 1
-};
-```
-
-`async` 块是一个表达式，返回一个匿名的 `Future` 类型，可以存储在变量中，稍后 `.await` 或传递给 `tokio::spawn`。
-
-### 区别
-
-| 特性 | async fn | async 块 |
-|------|---------|---------|
-| 形式 | 函数定义 | 表达式 |
-| 返回类型 | `impl Future<Output = T>` | 匿名 Future 类型 |
-| 可命名 | 是（函数名） | 否（需类型推断） |
-| 适用场景 | 定义可复用的异步函数 | 内联异步代码块 |
-
-## 97.3 Pin 与自引用状态机
-
-当 `async fn` 中有变量跨越 `.await` 点时，编译器生成的状态机会包含指向自身字段的引用（自引用）。例如：
+在 await 之后仍会使用的局部变量，需要保存在 Future 的状态中：
 
 ```rust
 async fn example() {
-    let x = String::from("hello");
-    let y = async { x.len() }.await; // x 跨越 .await 点
-    println!("{}", y);
+    let text = String::from("hello");
+    tokio::task::yield_now().await;
+    println!("{text}");
 }
 ```
 
-编译器生成的状态机中，`x` 存储在一个字段，`y` 的 Future 可能持有对 `x` 的引用。当状态机被移动时，`x` 的地址会变，引用会失效。
+这里 text 必须在任务挂起期间保持存活，因此会成为 Future 状态的一部分。若某个局部变量在 await 之后不再使用，编译器通常不需要让它跨越该挂起点存活。
 
-因此，异步状态机必须被 `Pin` 固定，防止移动。这就是为什么 `Future::poll` 接收 `Pin<&mut Self>`，以及为什么 `tokio::spawn` 要求 `Send`（跨线程移动时需要保证自引用仍然有效）。
+## 3. Pin、Unpin 与地址稳定
 
-## 97.4 Send 约束与跨 await 点
+Future::poll 的签名接收 `Pin<&mut Self>`。这是因为某些 Future 可能包含自引用状态；一旦这类值被固定，安全代码不能再随意移动它。
 
-`tokio::spawn` 要求 `Future: Send`，因为任务可能在不同线程间移动。如果 Future 跨 `.await` 点持有非 `Send` 类型（如 `Rc<T>`、`std::sync::MutexGuard`），则该 Future 不是 `Send`，不能被 `spawn`。
+要点：
+- Unpin 类型可以在 Pin 包装下安全地移动其值；Pin 对其不提供额外的禁止移动效果。
+- !Unpin 类型一旦被 Pin 固定，就必须保持其内存地址稳定，直到该 Pin 保证结束。
+- Pin 不会自动创建自引用，也不会让一个错误的指针变正确。
+- 并非每个 async Future 都必然包含自引用；是否 Unpin 取决于生成状态及其捕获/持有的类型。
+
+Pin 保护的是被固定对象的移动约束，不是“所有字段都永远不能改变”。字段仍可按类型规则被修改；不能移动的是会破坏 !Unpin 对象地址稳定保证的整体值。
+
+## 4. 为什么 tokio::spawn 需要 Send + 'static
+
+Tokio 多线程运行时可能把任务从一个工作线程迁移到另一个线程，因此 `tokio::spawn` 要求任务 Future 满足 Send。spawn 的任务也可能比当前函数调用存活更久，因此 Future 必须是 'static，即不能借用当前栈帧中可能提前失效的数据。
+
+这两个约束与 Pin 的作用不同：
+- Send：Future 可以安全地在线程间移动。
+- 'static：Future 不包含短于 'static 的外部借用。
+- Pin：固定 !Unpin Future 的地址，避免移动破坏自引用。
+
+例如：
 
 ```rust
-use std::rc::Rc;
+use std::sync::Arc;
 
-async fn bad() {
-    let data = Rc::new(5);
-    tokio::time::sleep(...).await; // data 跨越 await 点
-    println!("{}", data); // 错误：Rc 不是 Send
+#[tokio::main]
+async fn main() {
+    let value = Arc::new(String::from("shared"));
+
+    let task_value = Arc::clone(&value);
+    let handle = tokio::spawn(async move {
+        println!("{task_value}");
+    });
+
+    handle.await.unwrap();
 }
 ```
 
-解决办法：
-1. 将非 Send 类型的作用域限制在 `.await` 之外
-2. 使用 `Arc<T>` 替代 `Rc<T>`
-3. 避免在 `.await` 之前创建非 Send 类型
+若 Future 在 await 之间持有 Rc<T> 等非 Send 值，就可能不满足 spawn 的 Send 约束。将非 Send 值的作用域限制在 await 之前、使用适当的线程安全类型，或选择支持本地任务的 API，才是针对约束的处理方式。
 
-## 97.5 练习
+## 5. 取消与析构
 
-### 练习 1：状态机思考
+Future 被 drop 时，其状态会被销毁，已持有的资源按 Rust 的析构规则释放。但这不意味着异步操作已经“回滚”：若 Future 在 drop 前已经向远端发送请求、写入文件或修改外部状态，这些副作用可能已经发生。
 
-编写一个 `async fn`，包含两个 `.await` 点和一个跨越两个 await 点的局部变量，思考编译器生成的状态机有多少个状态。
+因此，取消安全是 API 行为的一部分：
+- 有些操作在被取消后可以安全重试；
+- 有些操作可能已经消费了部分输入或产生部分输出；
+- 对不具备取消安全性的操作，应避免在可能被 select! 取消的路径中直接反复创建和丢弃。
 
-### 练习 2：async 块存储
+## 6. 练习
 
-创建一个 `async` 块，将其存储在变量中，稍后 `.await` 获取结果，确认 async 块是惰性的。
-
-### 练习 3：Send 约束验证
-
-编写一个使用 `Rc<T>` 跨 `.await` 点的 `async fn`，尝试用 `tokio::spawn` 启动，观察编译错误；改用 `Arc<T>`，确认正常工作。
-
-### 练习 4：Pin 的必要性
-
-思考：如果异步状态机没有被 `Pin` 固定，在 `poll()` 期间被移动会发生什么？（提示：自引用会指向旧地址，产生悬垂引用）
+1. 编写一个含两个 await 点的 async fn，标出哪些局部变量需要跨挂起点保存。
+2. 比较一个只含整数的 Future 与一个持有非 Unpin 字段的 Future，理解 Unpin 的差异。
+3. 解释 Send、'static 和 Pin 分别解决什么问题。
+4. 讨论一个异步写入操作在 Future 被 drop 时是否可能留下部分外部副作用。
 
 ## 小结
 
-- `async fn` 被编译器转换为返回 `impl Future` 的函数，函数体变为状态机
-- 每个 `.await` 点对应状态机的一个状态
-- 跨 `.await` 点的局部变量存储在状态机中
-- 异步状态机通常是 `!Unpin` 的，必须用 `Pin` 固定防止移动
-- `tokio::spawn` 要求 `Future: Send`，避免跨 `.await` 持有非 Send 类型
-
-## 参考
-
-- [The Rust Asynchronous Programming Book - async/await](https://rust-lang.github.io/async-book/)
-- [Tokio 教程 - Tasks](https://tokio.rs/tokio/tutorial/tasks)
-- [Rust 标准库文档 - Future](https://doc.rust-lang.org/std/future/trait.Future.html)
-- [Rust 标准库文档 - Pin](https://doc.rust-lang.org/std/pin/struct.Pin.html)
+async/await 生成状态机 Future；跨 await 仍然需要的值保存在状态中。Pin 为 !Unpin Future 提供地址稳定保证。Send 和 'static 是任务迁移与生命周期约束，不应与 Pin 混为一谈。Future 被取消时会 drop，但外部副作用不一定回滚。
