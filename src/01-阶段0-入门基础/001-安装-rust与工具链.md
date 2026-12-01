@@ -132,3 +132,9 @@ rustc --version
 - [Rust 官方安装指南](https://www.rust-lang.org/tools/install)
 - [The Rust Programming Language - 安装](https://doc.rust-lang.org/book/ch01-01-installation.html)
 - [其他 Rust 安装方式](https://forge.rust-lang.org/infra/other-installation-methods.html)
+
+
+## 参见附录
+
+- 参见附录 E E-版本
+- 参见附录 D D-实用开发工具
