@@ -1,139 +1,178 @@
-# 第 044 章：Send与Sync与线程安全
+# 第 044 章：Send 与 Sync——线程间移动和共享
 
-> **本章目标**：理解 `Send` 和 `Sync` 两个自动 trait 的概念与作用，理解哪些类型是 `Send`/`Sync`、哪些不是，掌握 `Rc<T>` 不是 `Send`、`Arc<T>` 是 `Send`+`Sync` 的原因，理解线程安全的编程原则，能判断一个类型是否可以安全地在线程间共享和转移。
+## 学习目标
 
-`Send` 和 `Sync` 是 Rust 并发编程的两个核心自动 trait（auto trait），它们在编译期决定哪些类型可以安全地在线程间传递和共享。
+- 准确解释 Send 与 Sync 的定义。
+- 区分把值移动到另一个线程和在多个线程间共享引用。
+- 理解自动 trait 如何根据字段类型推导。
+- 正确判断 Rc、Arc、Cell、RefCell、Mutex 和裸指针的线程属性。
+- 理解手动实现 Send/Sync 为什么需要 unsafe，以及实现者承担的责任。
 
-## 56.1 Send trait
+## 1. 两种不同的线程安全问题
 
-`Send` 表示一个类型的值可以安全地**转移到另一个线程**的所有权。如果类型 `T` 是 `Send` 的，那么 `T` 可以被 `thread::spawn` 的 `move` 闭包捕获并移入新线程。
+并发程序需要回答两个不同的问题：
 
-大多数类型都实现了 `Send`，但有些例外：
-- `Rc<T>`：**不是** `Send`，因为 `Rc` 的引用计数操作不是线程安全的，多个线程同时修改引用计数会导致数据竞争
-- `*const T`、`*mut T`（裸指针）：**不是** `Send`（编译器保守处理）
-- 包含 `!Send` 字段的结构体：自动不是 `Send`
+1. 一个值能否把所有权从当前线程转移到另一个线程？
+2. 多个线程能否同时持有同一个值的共享引用？
 
-## 56.2 Sync trait
+Rust 用两个自动 trait 表达这两种能力：Send 和 Sync。
 
-`Sync` 表示一个类型的值可以安全地**在多个线程间共享引用**。如果 `&T` 是 `Send`，那么 `T` 就是 `Sync`。换句话说，`Sync` 表示多个线程可以同时持有 `T` 的不可变引用。
+## 2. Send：值可以安全地跨线程转移
 
-大多数原子类型和不可变共享类型都是 `Sync` 的：
-- `AtomicBool`、`AtomicUsize` 等：`Sync`
-- `Arc<T>`：如果 `T: Send + Sync`，则 `Arc<T>: Send + Sync`
-- `Mutex<T>`：如果 `T: Send`，则 `Mutex<T>: Send + Sync`
-- `Rc<T>`：**不是** `Sync`（因为不是 `Send`）
+`Send` 表示一个类型的值可以安全地转移到另一个线程。典型场景是把值 move 进 thread::spawn 的闭包：
 
-### Send 与 Sync 的关系
+```rust
+use std::thread;
 
-| trait | 含义 | 问题 |
-|-------|------|------|
-| `Send` | `T` 可以移到另一个线程 | 所有权转移是否安全 |
-| `Sync` | `&T` 可以移到另一个线程（即多线程可共享 `T` 的引用） | 引用共享是否安全 |
+fn main() {
+    let message = String::from("hello from worker");
 
-一个类型如果是 `Send`，不一定是 `Sync`；如果是 `Sync`，通常也是 `Send`（但也不绝对）。
+    let worker = thread::spawn(move || {
+        println!("{message}");
+    });
 
-### Sync 与 Send 的等价关系
-
-`Sync` 的核心定义可以等价地表述为：**`T: Sync` 当且仅当 `&T: Send`**。
-
-推导过程如下：
-
-1. `Send` 表示一个值可以安全地**转移所有权**到另一个线程。
-2. `&T` 是一个不可变引用，它本身也是一个值，可以被 `Send`。
-3. 如果 `&T: Send`，意味着多个线程可以安全地持有并传递 `T` 的不可变引用，即多个线程可以同时共享 `T` 的只读访问。
-4. 这就是 `Sync` 的含义：多个线程可以同时持有 `T` 的不可变引用。
-
-因此：
-
-```
-T: Sync   ⇔   &T: Send
+    worker.join().unwrap();
+}
 ```
 
-#### 示例
+String 实现 Send，因此所有权可以安全地转移到新线程。move 关键字负责把闭包捕获的值按值捕获；它本身不会让一个 !Send 类型变成 Send。
 
-- `i32: Send`，且 `&i32: Send`，因此 `i32: Sync`。
-- `Arc<T>: Send`（当 `T: Send + Sync`），且 `&Arc<T>: Send`，因此 `Arc<T>: Sync`。
-- `Rc<T>: !Send`（引用计数非原子），因此 `Rc<T>: !Sync`。
+一个类型不是 Send，意味着不能安全地把它的值所有权转移到另一个线程。常见例子是 Rc<T>：它的引用计数不是原子操作，不能在多个线程中安全地并发增减。
 
-## 56.3 常见类型的 Send/Sync 表
+## 3. Sync：共享引用可以跨线程传递
 
-| 类型 | Send | Sync | 说明 |
-|------|------|------|------|
-| `i32`, `bool`, `char` 等基本类型 | ✅ | ✅ | 简单值，线程安全 |
-| `String`, `Vec<T>` | ✅ | ✅ (若 T: Sync) | 可移动，可共享引用 |
-| `Box<T>` | ✅ (若 T: Send) | ✅ (若 T: Sync) |  |
-| `Rc<T>` | ❌ | ❌ | 引用计数非线程安全 |
-| `Arc<T>` | ✅ (若 T: Send + Sync) | ✅ (若 T: Send + Sync) | 原子引用计数，线程安全 |
-| `Mutex<T>` | ✅ (若 T: Send) | ✅ (若 T: Send) | 互斥锁，线程安全 |
-| `RefCell<T>` | ❌ | ❌ | 运行时借用检查非线程安全 |
-| `Cell<T>` | ✅ (若 T: Send) | ❌ | 内部可变性，可移动但不可共享引用 |
-| `*const T`, `*mut T` | ❌ | ❌ | 裸指针，编译器保守 |
+`Sync` 的定义是：
 
-### Cell<T> 和 RefCell<T> 的 Send/Sync 说明
+**T: Sync，当且仅当 &T: Send。**
 
-- **`Cell<T>`**：是 `Send`（当 `T: Send` 时），但不是 `Sync`。`Cell<T>` 允许通过不可变引用修改内部数据，如果多个线程共享 `&Cell<T>`，会发生数据竞争。因此 `Cell<T>` 可以移动到另一个线程（所有权转移），但不能在多个线程间共享引用。
-- **`RefCell<T>`**：既不是 `Send` 也不是 `Sync`。`RefCell<T>` 的运行时借用检查器使用非原子整数，多个线程同时访问会导致数据竞争，因此既不能安全转移所有权，也不能共享引用。
+换句话说，如果 T 是 Sync，那么指向 T 的共享引用可以安全地转移到其他线程，因此多个线程可以同时持有 &T。
 
-## 56.4 为什么 Rc 不是 Send/Sync
+这不表示所有字段都必须物理只读。一个类型可以通过 Mutex、原子类型等同步机制提供内部可变性，同时仍然满足 Sync。
 
-`Rc<T>` 使用非原子整数管理引用计数。如果两个线程同时克隆或释放同一个 `Rc`，引用计数的增减操作可能发生竞态，导致计数错误，进而可能提前释放内存或造成内存泄漏。因此 `Rc` 不实现 `Send` 和 `Sync`。
+Send 与 Sync 是不同属性：
+- Send 关注值的所有权转移。
+- Sync 关注共享引用的跨线程传递。
+- 不能从其中一个 trait 简单推断另一个 trait；具体类型的属性由其组成和实现决定。
 
-需要在线程间共享时，应使用 `Arc<T>`，它使用原子操作管理引用计数，线程安全。
+## 4. 自动 trait 如何推导
 
-## 56.5 自动 trait 与手动实现
+Send 和 Sync 是 auto trait。对于普通结构体，编译器会根据字段自动推导：
 
-`Send` 和 `Sync` 是自动 trait：编译器根据类型的组成自动决定是否实现。如果一个类型的所有字段都是 `Send`，则该结构体自动是 `Send`；如果有任何字段是 `!Send`，则该结构体自动是 `!Send`。
+```rust
+struct Data {
+    name: String,
+    count: usize,
+}
+```
 
-通常不需要手动实现 `Send` 和 `Sync`（且手动实现需要 `unsafe`）。如果确定一个包含 `!Send` 字段的类型在线程间使用是安全的，可以使用 `unsafe impl Send for MyType {}`，但这需要极其谨慎。
+String 和 usize 都是 Send + Sync，因此 Data 也自动满足 Send + Sync。
 
-## 56.6 练习
+如果字段中包含 !Send 或 !Sync 的类型，整个结构体通常也会相应地不满足该 auto trait。PhantomData<T> 等类型级标记也会参与自动 trait 推导，不能只看结构体是否真的保存了 T 的运行时字段。
 
-### 练习 1：Rc 不是 Send
+## 5. 常见类型的 Send / Sync
 
-编写一个程序，尝试将 `Rc::new(5)` 移入 `thread::spawn` 的 `move` 闭包，观察编译错误，理解 `Rc` 不是 `Send`。
+下表中的条件是类型实现的关键边界；不要把“通常是”误解为无条件实现。
 
-### 练习 2：Arc 是 Send + Sync
+| 类型 | Send 条件 | Sync 条件 | 说明 |
+|---|---|---|---|
+| i32、bool 等标量 | 是 | 是 | 可移动，也可共享引用 |
+| String | 是 | 是 | 可转移所有权，也可共享不可变引用 |
+| Vec<T> | T: Send | T: Sync | 由元素类型决定 |
+| Box<T> | T: Send | T: Sync | 由被拥有值决定 |
+| Rc<T> | 否 | 否 | 非原子引用计数 |
+| Arc<T> | T: Send + Sync | T: Send + Sync | 原子引用计数；内部 T 仍必须线程安全 |
+| Mutex<T> | T: Send | T: Send | 锁保护内部数据，跨线程共享锁要求 T: Send |
+| Cell<T> | T: Send | 否 | 可以移动 Cell，但不能跨线程共享 &Cell |
+| RefCell<T> | T: Send | 否 | 可移动到另一线程，但运行时借用状态不是线程安全共享机制 |
+| *const T、*mut T | 否 | 否 | 原始指针默认不自动获得线程安全保证 |
 
-编写一个程序，使用 `Arc::new(Mutex::new(0))` 在多个线程间共享并修改计数器，确认 `Arc<Mutex<T>>` 可以跨线程共享。
+### 5.1 为什么 Arc<T> 不是无条件线程安全
 
-### 练习 3：自定义类型的 Send/Sync
+Arc 使用原子引用计数，但这只保证引用计数本身可以跨线程安全操作。它不会自动让 T 的内部状态线程安全。
 
-定义一个包含 `Rc<String>` 字段的结构体，确认它自动不是 `Send`。然后将 `Rc` 改为 `Arc`，确认它变成了 `Send`。
+例如 Arc<RefCell<T>> 不能因此变成可跨线程共享的类型，因为 RefCell<T> 不是 Sync。若要在线程间共享可变状态，常见方案是 Arc<Mutex<T>>，其中 T 必须是 Send。
 
-### 练习 4：Cell 的 Send/Sync
+### 5.2 Cell 与 RefCell 的区别
 
-思考：`Cell<i32>` 是 `Send` 但不是 `Sync`。为什么可以移动到另一个线程，但不能共享引用？（提示：`Cell` 的修改通过不可变引用进行，如果多个线程共享 `&Cell`，会发生数据竞争）
+Cell<T> 和 RefCell<T> 都提供内部可变性，但两者在 Send 上都可以在 T: Send 时跨线程移动所有权；两者都不是 Sync，因此不能通过共享引用让多个线程同时访问同一个 Cell/RefCell。
 
-## Trade-offs：Send/Sync 的设计权衡
+RefCell<T> 使用非原子借用状态计数，所以它不是线程间共享借用检查器。把 RefCell 移入另一个线程与在多个线程间共享同一个 RefCell 是两件不同的事。
 
-作为自动 trait（auto trait），`Send` 和 `Sync` 的设计存在以下权衡：
+## 6. 用编译器验证 trait 约束
 
-| 维度 | 优势 | 代价/限制 |
-|------|------|----------|
-| 自动推导 | 无需手动声明，编译器根据类型组成自动决定 | 手动实现 `unsafe impl Send` 或 `unsafe impl Sync` 存在风险，可能导致未定义行为 |
-| 性能 | 编译期检查，运行时零开销 | 无运行时开销，但编译期类型检查稍复杂 |
-| 安全性 | 防止编译期数据竞争，线程间共享和转移安全 | 某些合法场景（如某些原始指针操作）被保守拒绝，需用 `unsafe` 绕过 |
-| 表达力 | 大多数常见类型自动满足 | 某些合法模式（如某些自引用结构体）可能不符合 `Send`/`Sync`，需额外封装 |
+可以用泛型边界要求编译器证明一个类型满足 Send 或 Sync：
 
-### 适用 vs 避免
+```rust
+fn assert_send<T: Send>() {}
+fn assert_sync<T: Sync>() {}
 
-- **适用**：大多数常见类型（基本类型、集合类型、原子类型、`Arc<T>`、`Mutex<T>` 等）天然是 `Send + Sync`，可直接在多线程间使用。
-- **避免**：`Rc<T>`、`RefCell<T>`、裸指针等不是 `Send`/`Sync`，不应在多线程间共享或转移；如确需跨线程使用，应改用 `Arc<T>`、`Mutex<T>` 等线程安全替代品，或谨慎使用 `unsafe impl Send/Sync`。
+fn main() {
+    assert_send::<String>();
+    assert_sync::<String>();
 
----
+    assert_send::<std::cell::Cell<String>>();
+    assert_send::<std::cell::RefCell<String>>();
+
+    // 以下调用无法通过编译：
+    // assert_sync::<std::cell::Cell<String>>();
+    // assert_sync::<std::cell::RefCell<String>>();
+    // assert_send::<std::rc::Rc<String>>();
+}
+```
+
+取消注释错误行，可以观察编译器给出的 trait bound 诊断。编译错误是理解自动 trait 约束的直接证据。
+
+## 7. unsafe impl Send / Sync
+
+通常不需要手动实现 Send 或 Sync。若确实需要为自定义类型手动实现，必须使用 unsafe impl：
+
+```rust
+struct MyHandle {
+    // 某个由程序员维护不变量的原始资源句柄
+}
+
+// 仅为说明语法；真实实现必须证明句柄可安全跨线程转移。
+// unsafe impl Send for MyHandle {}
+```
+
+unsafe impl 并不是向编译器“申请忽略检查”那么简单。实现者必须证明：
+- 移动到其他线程不会使资源所有权或析构责任失效；
+- 并发共享引用不会造成数据竞争或违反别名规则；
+- 内部指针、句柄和同步状态在所有允许的调用顺序下都保持有效；
+- Drop 与线程退出等边界行为也满足安全契约。
+
+如果无法给出可审查的不变量和证明，就不要手动实现。
+
+## 8. 练习
+
+### 练习 1：Send 与 move
+把 String move 进 thread::spawn 的闭包。解释所有权转移和 Send 分别解决什么问题。
+
+### 练习 2：Rc 与 Arc
+尝试把 Rc<i32> move 进新线程，观察编译错误；再改用 Arc<i32>。说明 Arc 的原子引用计数为什么不能让任意内部类型自动线程安全。
+
+### 练习 3：Cell 与 RefCell
+使用 assert_send 和 assert_sync 验证 Cell<String> 与 RefCell<String> 的属性。解释为什么它们可以 Send 却不是 Sync。
+
+### 练习 4：Mutex
+使用 Arc<Mutex<String>> 在线程间共享字符串并修改它。说明 Mutex<T> 的 Sync 条件为什么与 T: Send 相关。
+
+### 练习 5：自动 trait
+定义一个包含 Rc<String> 的结构体，尝试验证 Send；再将字段替换为 Arc<String>，观察类型属性变化。
 
 ## 小结
 
-- `Send`：值的所有权可以安全转移到另一个线程
-- `Sync`：值的引用可以安全地在多个线程间共享（`&T` 是 `Send`）
-- 大多数基本类型、集合类型、原子类型都是 `Send + Sync`
-- `Rc<T>` 不是 `Send` 也不是 `Sync`（引用计数非原子）
-- `Arc<T>` 是 `Send + Sync`（若 `T: Send + Sync`），用于多线程共享
-- `Send` 和 `Sync` 是自动 trait，由编译器根据类型组成自动推导
+- Send：值的所有权可以安全地转移到另一个线程。
+- Sync：T: Sync 当且仅当 &T: Send，表示共享引用可以安全地跨线程传递。
+- Send 与 Sync 是不同属性，不能互相简单推断。
+- 自动 trait 通常根据字段和类型级标记推导。
+- Arc 的原子引用计数不会自动使内部 T 线程安全。
+- Cell<T> 与 RefCell<T> 在 T: Send 时可以 Send，但都不是 Sync。
+- unsafe impl Send/Sync 需要完整的安全不变量证明。
 
 ## 参考
 
-- [The Rust Programming Language - Send 和 Sync](https://doc.rust-lang.org/book/ch16-03-shared-state.html) (注：相关内容)
-- [Rust By Example - Send 和 Sync](https://doc.rust-lang.org/rust-by-example/std_misc/send_sync.html)
-- [Rust 标准库文档 - Send](https://doc.rust-lang.org/std/marker/trait.Send.html)
-- [Rust 标准库文档 - Sync](https://doc.rust-lang.org/std/marker/trait.Sync.html)
+- [The Rust Programming Language：Extensible Concurrency with Send and Sync](https://doc.rust-lang.org/book/ch16-04-extensible-concurrency-sync-and-send.html)
+- [Rust 标准库：Send](https://doc.rust-lang.org/std/marker/trait.Send.html)
+- [Rust 标准库：Sync](https://doc.rust-lang.org/std/marker/trait.Sync.html)
+- [Rustonomicon：Send and Sync](https://doc.rust-lang.org/nomicon/send-and-sync.html)
