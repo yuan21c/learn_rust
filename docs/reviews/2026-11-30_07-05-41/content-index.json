@@ -1,0 +1,860 @@
+[
+  {
+    "path": "src\\18-宏编程与元编程\\65-声明式宏基础.md",
+    "title": "第 65 章：声明式宏 macro_rules!",
+    "preview": "# 第 65 章：声明式宏 macro_rules!\n\n> **本章目标**：掌握 `macro_rules!` 声明式宏的基本语法，理解宏的匹配器、重复结构、元变量，能编写简单的声明式宏。\n\n声明式宏（Declarative Macro）使用 `macro_rules!` 宏定义，是 Rust 中最常用的宏类型。它通过模式匹配将输入的代码转换为另一段代码。\n\n## 63.1 基本语法\n\n```rust,playable\nmacro_rules! say_hello {\n    () => {\n        println!(\"Hello!\");\n    };\n}\n\nfn main() {\n    say_hello!();\n}\n```\n\n宏调用使用感叹号 `!` 而不是括号 `()`。\n\n## 63.2 匹配器与元变量\n\n宏的每条规则由**匹配器**（matcher）和**转换体**（transcriber）组成。匹配器使用 `$name:fragment` 形式的元变量捕获输入片段：\n\n| 片段说明符 | 匹配内容 |\n|-----------|---------|\n| `blo",
+    "length": 2763
+  },
+  {
+    "path": "src\\18-宏编程与元编程\\69-自定义-derive-宏.md",
+    "title": "第 69 章：自定义 derive 宏",
+    "preview": "# 第 69 章：自定义 derive 宏\n\n> **本章目标**：掌握自定义派生宏（derive macro）的完整编写流程，理解 `syn` 解析 `DeriveInput`、`quote` 生成代码、宏 crate 的组织，能为自定义 trait 编写 `#[derive(MyTrait)]` 宏并实现自动代码生成。\n\n派生宏是最常用的过程宏类型，使用 `#[derive(TraitName)]` 语法自动为结构体或枚举实现 trait。本章通过完整示例讲解如何编写自定义 derive 宏。\n\n## 67.1 derive 宏的完整流程\n\n编写 derive 需要三个 crate：\n\n1. **宏定义 crate**（`proc-macro = true`）：编写宏逻辑\n2. **trait 定义 crate**：定义要自动实现的 trait\n3. **使用 crate**：使用 `#[derive(Trait)]`\n\n### 示例：自定义 `HelloMacro` trait\n\n#### 第一步：定义 trait crate（`hello_macro`）\n\n```toml\n# ",
+    "length": 5950
+  },
+  {
+    "path": "src\\18-宏编程与元编程\\68-tokenstream-基础.md",
+    "title": "第 68 章：TokenStream 基础",
+    "preview": "# 第 68 章：TokenStream 基础\n\n> **本章目标**：理解 `TokenStream` 的概念与作用，掌握 `TokenStream`、`TokenTree`、`Ident`、`Literal`、`Punct`、`Group` 等核心类型，了解过程宏中如何解析和生成 `TokenStream`，能使用 `syn` 和 `quote` 处理 token 流。\n\n`TokenStream` 是 Rust 过程宏的核心数据类型，代表一段 Rust 代码的“标记流”（token stream），即经过词法分析后的 token 序列。过程宏接收 `TokenStream` 作为输入，输出转换后的 `TokenStream`。\n\n## 66.1 什么是 TokenStream\n\nRust 编译器在处理宏之前，首先将源代码分解为 token 流。每个 token 代表一个最小的语法单元，如标识符、字面量、标点符号、分组（括号等）。\n\n`proc_macro::TokenStream` 是过程宏使用的 token 流类型，它是 `Vec<TokenTree>` 的封装。\n\n## 66",
+    "length": 3930
+  },
+  {
+    "path": "src\\18-宏编程与元编程\\70-派生宏的输入输出与返回值.md",
+    "title": "第 70 章：派生宏的输入输出与返回值",
+    "preview": "# 第 70 章：派生宏的输入输出与返回值\n\n> **本章目标**：理解派生宏如何接收输入（被标记的结构体/枚举定义）和输出（生成的 impl 代码），掌握 `syn` 解析 `DeriveInput` 的完整结构，掌握 `quote!` 生成带条件逻辑的代码，能根据字段属性（如 `#[skip]`）生成差异化的代码。\n\n派生宏的输入是被 `#[derive(...)]` 标记的项的完整定义，输出是一个 `impl` 块。本章深入讲解如何解析复杂的输入结构，并生成包含条件逻辑的输出代码。\n\n## 68.1 派生宏的输入：DeriveInput\n\n`syn::DeriveInput` 包含被标记项的完整信息：\n\n```rust\npub struct DeriveInput {\n    pub attrs: Vec<Attribute>,        // 属性\n    pub vis: Visibility,              // 可见性\n    pub ident: Ident,                 // 类型名称\n    pub generics: Gener",
+    "length": 5809
+  },
+  {
+    "path": "src\\18-宏编程与元编程\\67-过程宏简介与-proc-macro-crate.md",
+    "title": "第 67 章：过程宏简介与 proc-macro crate",
+    "preview": "# 第 67 章：过程宏简介与 proc-macro crate\n\n> **本章目标**：理解过程宏的概念与分类，掌握三种过程宏（函数式宏、属性宏、派生宏）的定义方式，了解 `proc-macro` crate 与 `quote`、`syn` 生态，能编写简单的过程宏并理解宏在编译期的代码转换机制。\n\n过程宏（procedural macro）比声明式宏更强大，它是一个在编译期执行的 Rust 函数，接收 `TokenStream` 作为输入，输出转换后的 `TokenStream`。过程宏必须定义在专门的 `proc-macro` crate 中。\n\n## 65.1 过程宏的三种类型\n\n| 类型 | 语法 | 用途 |\n|------|------|------|\n| 函数式宏（函数-like macro） | `macro_name!(input)` | 像函数一样调用，生成代码 |\n| 属性宏（Attribute-like macro） | `#[attr_name]` | 附加在项上，修改项的行为 |\n| 派生宏（Derive macro） | `#[derive(TraitN",
+    "length": 3804
+  },
+  {
+    "path": "src\\18-宏编程与元编程\\66-声明式宏进阶.md",
+    "title": "第 66 章：声明式宏进阶",
+    "preview": "# 第 66 章：声明式宏进阶\n\n> **本章目标**：掌握 `macro_rules!` 声明式宏的进阶用法，理解宏的匹配器、重复结构（`$(...)*`、`$(...),*`）、元变量（metavariable）、卫生（hygiene），能编写复杂的声明式宏并理解宏展开机制。\n\n声明式宏（`macro_rules!`）是 Rust 最常用的宏系统，允许通过模式匹配生成代码。本章深入讲解其进阶特性。\n\n## 64.1 声明式宏基础回顾\n\n```rust,playable\nmacro_rules! say_hello {\n    () => {\n        println!(\"Hello!\");\n    };\n}\n\nfn main() {\n    say_hello!();\n}\n```\n\n## 64.2 匹配器与元变量\n\n宏的每一条规则由**匹配器**（matcher）和**转换体**（transcriber）组成。匹配器使用 `$name:fragment` 形式的元变量捕获输入片段，`fragment` 指定片段类型：\n\n| 片段说明符 | 匹配内容 |\n|----------",
+    "length": 3286
+  },
+  {
+    "path": "src\\appendix.md",
+    "title": "附录",
+    "preview": "# 附录\n\n本书的附录部分提供快速查阅参考，包括关键字、运算符与符号、可推导的 Trait、实用开发工具和 Rust 版本说明。\n\n---\n\n# 附录 A：关键字\n\nRust 的关键字分为三类：**保留关键字**（目前使用）、**未使用的保留关键字**（未来可能使用）和**原始标识符**（使用 `r#` 前缀可作为标识符）。\n\n## 目前使用的关键字\n\n| 关键字 | 说明 |\n|--------|------|\n| `as` | 类型转换或重命名导入 |\n| `async` | 定义异步函数或块 |\n| `await` | 等待异步操作完成 |\n| `break` | 退出循环 |\n| `const` | 定义常量或不变指针 |\n| `continue` | 继续下一次循环 |\n| `crate` | 引用当前 crate 根 |\n| `else` | if 表达式的分支 |\n| `enum` | 定义枚举 |\n| `extern` | 链接外部代码（FFI） |\n| `false` | 布尔值 false |\n| `fn` | 定义函数 |\n| `for` | 遍历迭代器 |\n| ",
+    "length": 6327
+  },
+  {
+    "path": "src\\05-阶段5-毕业工程实战\\106-生产级的双向-unsafe-队列.md",
+    "title": "第 106 章：生产级的双向 unsafe 队列",
+    "preview": "# 第 106 章：生产级的双向 unsafe 队列\n\n> **本章目标**：理解双向链表的实现复杂度，掌握使用 `*mut Node` 裸指针和手动内存管理实现双向队列，掌握 `ptr::read`、`ptr::write`、`ptr::drop_in_place` 等原始指针操作，理解 `unsafe` 中的所有权转移与生命周期，能编写一个可通过 Miri 验证的生产级双向 unsafe 队列。\n\n双向链表是 Rust 中最难安全实现的数据结构之一，因为节点既指向前一个节点，也指向后一个节点，形成循环引用。安全 Rust 中很难表达这种互相引用的关系，必须使用 `unsafe` 和裸指针。本章实现一个生产级的双向 unsafe 队列（Deque），支持在两端高效插入和删除。\n\n## 144.1 双向链表节点定义\n\n```rust,playable\nuse std::ptr::{null_mut, NonNull};\n\nstruct Node<T> {\n    elem: T,\n    next: Option<NonNull<Node<T>>>,\n    prev: Option<",
+    "length": 8014
+  },
+  {
+    "path": "src\\05-阶段5-毕业工程实战\\102-持久化单向链表.md",
+    "title": "第 102 章：持久化单向链表",
+    "preview": "# 第 102 章：持久化单向链表\n\n> **本章目标**：理解持久化数据结构的概念，掌握使用 `Rc<Node>` 实现不可变单向链表，理解结构共享（structural sharing）原理，掌握 `push`、`pop`、`peek` 在持久化链表中的实现，能编写一个可编译运行的持久化单向链表。\n\n持久化数据结构是指在修改操作后，原数据结构仍然保持不变，新旧版本共享大部分结构。单向链表天然适合持久化实现：新版本可以复用旧版本的尾部节点，只需创建新的头节点。\n\n## 140.1 什么是持久化数据结构\n\n持久化数据结构在修改后保留原版本，新旧版本可以共享内存。这在函数式编程和并发场景中很有用，因为不可变数据天然线程安全。\n\n单向链表的持久化实现：\n\n```\n原版本：  A → B → C → Nil\n          ↑\n新版本：  X → A → B → C → Nil   (X 是新头节点，A→B→C 部分共享)\n```\n\n新版本只创建了一个新节点 `X`，其 `next` 指向原版本的头节点 `A`，其余节点完全共享。\n\n## 140.2 使用 Rc 实现不可变节点\n\n由于多",
+    "length": 4232
+  },
+  {
+    "path": "src\\05-阶段5-毕业工程实战\\105-miri-与-栈借用.md",
+    "title": "第 105 章：Miri 与栈借用",
+    "preview": "# 第 105 章：Miri 与栈借用\n\n> **本章目标**：理解 Miri 的概念与作用，掌握使用 Miri 检测未定义行为（UB），理解栈借用（stack borrowing）规则，掌握在 unsafe 代码中编写可通过 Miri 验证的代码，能使用 Miri 调试 unsafe Rust 程序。\n\nMiri 是 Rust 的一个解释执行器，用于在编译期检测 Rust 程序中的未定义行为（Undefined Behavior, UB）。对于编写 unsafe 代码的程序员来说，Miri 是不可或缺的工具，因为 unsafe 代码中的很多错误在普通编译和运行时不会立即显现，但会导致严重的内存安全问题。\n\n## 143.1 什么是 Miri\n\nMiri 是 Rust 编译器的一个子项目，它将 Rust 中间表示（MIR）解释执行，而不是编译成机器码运行。Miri 可以检测以下问题：\n\n| 检测项目 | 说明 |\n|---------|------|\n| 栈借用违规 | 违反 Stacked Borrows 模型的指针使用 |\n| 使用未初始化内存 | 读取未初始化的内存 |\n| 空指",
+    "length": 2855
+  },
+  {
+    "path": "src\\05-阶段5-毕业工程实战\\103-不咋样的双端队列.md",
+    "title": "第 103 章：不咋样的双端队列",
+    "preview": "# 第 103 章：不咋样的双端队列\n\n> **本章目标**：理解双端队列（Deque）的概念，使用 `VecDeque` 或基于 `Vec` 的环形缓冲区实现双端队列，掌握 `push_front`、`push_back`、`pop_front`、`pop_back` 操作，理解双端队列与栈/队列的关系，能编写一个可编译运行的双端队列。\n\n双端队列（Deque，Double-Ended Queue）是一种允许在两端都能插入和删除元素的队列。它同时支持栈（后进先出，LIFO）和队列（先进先出，FIFO）的操作。\n\n## 141.1 双端队列的概念\n\n双端队列支持在头部和尾部都进行插入和删除：\n\n```\n        push_front        push_back\n           ↓                   ↓\n    [ 3, 2, 1 ] ←→ [ 3, 2, 1, 4 ]\n           ↑                   ↑\n        pop_front          pop_back\n```\n\n核心操作（均为 O(1)）：\n\n| ",
+    "length": 4818
+  },
+  {
+    "path": "src\\05-阶段5-毕业工程实战\\28-链表实现.md",
+    "title": "第 28 章：我们到底需不需要链表",
+    "preview": "# 第 28 章：我们到底需不需要链表\n\n> **本章目标**：理解链表的基本概念与优缺点，理解链表与数组/Vec 的性能差异，掌握链表适用的场景，理解在 Rust 中实现链表的困难（所有权、递归类型、Pin），能判断何时使用链表、何时使用 Vec。\n\n链表是计算机科学中最经典的数据结构之一，但它在现代编程（尤其是 Rust）中的实际用处经常被质疑。本章探讨链表的价值、局限性，以及在 Rust 中实现链表的挑战。\n\n## 137.1 什么是链表\n\n链表是一种线性数据结构，由一系列节点组成，每个节点包含数据和指向下一个节点的指针。常见的有：\n\n- **单向链表（Singly Linked List）**：每个节点只指向下一个节点\n- **双向链表（Doubly Linked List）**：每个节点既指向下一个节点，也指向前一个节点\n\n```text\n单向链表：\n[数据 | next] → [数据 | next] → [数据 | next] → null\n\n双向链表：\nnull ← [prev | 数据 | next] → [prev | 数据 | next] → [prev | 数据 ",
+    "length": 3188
+  },
+  {
+    "path": "src\\05-阶段5-毕业工程实战\\101-还可以的单向链表.md",
+    "title": "第 101 章：还可以的单向链表",
+    "preview": "# 第 101 章：还可以的单向链表\n\n> **本章目标**：使用 `Option<Box<Node>>` 实现单向链表，掌握 `push`、`pop`、`peek` 等基本操作，理解 `Option` 和 `Box` 在链表节点中的作用，能编写一个可编译运行的单向链表并通过基本测试。\n\n在上一章中，我们使用递归枚举实现了一个基础的单向链表栈，但每次操作都需要转移整个链表的所有权，使用不便。本章使用 `Option<Box<Node>>` 模式，实现一个更实用的单向链表，支持 `push`、`pop`、`peek` 等操作。\n\n## 139.1 节点定义\n\n使用 `Option<Box<Node>>` 表示下一节点，`Option` 表示可能存在也可能不存在（链表尾部），`Box` 在堆上分配节点：\n\n```rust,playable\nstruct Node {\n    elem: i32,\n    next: Option<Box<Node>>,\n}\n\nstruct List {\n    head: Option<Box<Node>>,\n}\n```\n\n- `List` 只持有头节点的",
+    "length": 3791
+  },
+  {
+    "path": "src\\05-阶段5-毕业工程实战\\100-不太优秀的单向链表-栈.md",
+    "title": "第 100 章：不太优秀的单向链表：栈",
+    "preview": "# 第 100 章：不太优秀的单向链表：栈\n\n> **本章目标**：使用 `Box` 和递归枚举实现一个简单的单向链表栈，掌握 `push`、`pop` 操作，理解 Rust 中递归类型的内存布局，能编写一个可编译运行的基础单向链表。\n\n本章是“手把手实现链表”系列的第一个实战章节。我们将使用 Rust 最自然的方式——`Box` 和递归枚举——实现一个单向链表栈。这个实现比较“基础”，后续章节会逐步优化。\n\n## 138.1 链表节点的定义\n\n单向链表的每个节点包含一个数据值和指向下一个节点的指针。在 Rust 中，因为节点是递归的（节点包含另一个节点），必须使用 `Box` 来打破递归，使类型大小在编译时确定：\n\n```rust,playable\nenum List {\n    Cons(i32, Box<List>),\n    Nil,\n}\n```\n\n- `Cons(i32, Box<List>)`：包含一个整数和指向下一节点的 `Box`\n- `Nil`：空链表的标记\n\n`Box<List>` 在堆上分配下一节点，栈上只存储一个指针（固定大小），因此 `List` 的大小是确定",
+    "length": 2995
+  },
+  {
+    "path": "src\\05-阶段5-毕业工程实战\\104-不错的-unsafe-队列.md",
+    "title": "第 104 章：不错的 unsafe 队列",
+    "preview": "# 第 104 章：不错的 unsafe 队列\n\n> **本章目标**：理解 unsafe Rust 在链表实现中的作用，掌握 `*mut Node` 裸指针、手动内存管理，使用 `unsafe` 实现一个可编译运行的单向链表队列，理解为什么需要 unsafe 以及其风险。\n\n在前面的章节中，我们使用 `Box`、`Rc<RefCell<T>>` 等安全 Rust 构造实现了链表。但安全 Rust 在实现复杂链表（尤其是双向链表、需要多处可变引用的结构）时非常受限。本章使用 `unsafe` Rust 实现一个基于裸指针的单向链表队列，理解 unsafe 的必要性和风险。\n\n## 142.1 为什么需要 unsafe\n\n安全 Rust 的借用检查器要求同一时间要么多个不可变引用，要么一个可变引用。对于链表这样的递归数据结构，节点间的相互引用很难在安全 Rust 中表达，特别是：\n\n1. 双向链表的前后节点互相引用（循环引用）\n2. 迭代器需要借用节点，但节点所有权在链表中\n3. 需要在多个位置可变访问同一节点\n\n`unsafe` Rust 允许：\n- 解引用裸指针（`*const T`",
+    "length": 4422
+  },
+  {
+    "path": "src\\05-阶段5-毕业工程实战\\29-生产级-web-server.md",
+    "title": "第 29 章：构建单线程 Web 服务器",
+    "preview": "# 第 29 章：构建单线程 Web 服务器\n\n> **本章目标**：在最终项目中构建单线程 Web 服务器，掌握 `TcpListener` 监听连接、解析 HTTP 请求、构造 HTTP 响应、处理多种路径，理解单线程服务器的并发局限，能编写一个可运行的单线程 Web 服务器。\n\n单线程 Web 服务器的基础原理已在第 87 章（Web 服务器基础原理）详细介绍。本章侧重于在最终项目中构建可运行的单线程 Web 服务器，综合应用前面学习的网络编程、错误处理、集合类型等知识。\n\n## 145.1 项目结构\n\n```\nweb-server/\n├── Cargo.toml\n└── src/\n    └── main.rs\n```\n\n## 145.2 完整代码实现\n\n```rust,playable\nuse std::io::{Read, Write};\nuse std::net::TcpListener;\nuse std::fs;\nuse std::thread;\nuse std::time::Duration;\n\nfn main() {\n    let listener = TcpLi",
+    "length": 3276
+  },
+  {
+    "path": "src\\05-阶段5-毕业工程实战\\109-优雅关闭与清理.md",
+    "title": "第 109 章：优雅关闭与清理",
+    "preview": "# 第 109 章：优雅关闭与清理\n\n> **本章目标**：在最终项目的异步 Web 服务器中实现优雅关闭，掌握使用 `tokio::signal` 捕获 Ctrl-C 信号，掌握 `tokio::select!` 结合信号处理实现任务取消，理解资源清理时机，能编写支持优雅关闭的异步 Web 服务器。\n\n优雅关闭的基础概念已在第 86 章（优雅关闭）详细介绍。本章侧重于在最终项目的异步 Web 服务器中落地优雅关闭。\n\n## 148.1 为什么需要优雅关闭\n\n直接杀死进程（如 `kill -9`）会导致：\n1. 正在处理的请求中断，客户端收到错误\n2. 写入文件或数据库的数据可能丢失或损坏\n3. 日志未刷新到磁盘\n\n优雅关闭可以：\n- 完成当前正在处理的请求\n- 刷新日志和缓冲区\n- 关闭文件句柄和网络连接\n- 释放系统资源\n\n优雅关闭的基础流程（信号捕获、select! 等待、资源释放）请参考第 86 章。\n\n## 148.2 带优雅关闭的异步 Web 服务器\n\n```rust,playable\nuse tokio::net::TcpListener;\nuse tokio::io::",
+    "length": 4534
+  },
+  {
+    "path": "src\\05-阶段5-毕业工程实战\\108-异步-web-服务器对比-tokio-版本实现.md",
+    "title": "第 108 章：异步 Web 服务器对比 Tokio 版本实现",
+    "preview": "# 第 108 章：异步 Web 服务器对比 Tokio 版本实现\n\n> **本章目标**：在最终项目中使用 Tokio 构建异步 Web 服务器，理解异步服务器与多线程服务器的区别，掌握 `tokio::net::TcpListener`、`tokio::spawn`、异步读写，理解异步服务器的轻量级并发优势，能编写一个基于 Tokio 的异步 Web 服务器并与多线程版本对比。\n\nTokio 异步 I/O 的基础概念已在第 83 章（异步 I/O）详细介绍。本章侧重于在最终项目中构建异步 Web 服务器，并与第 146 章的多线程版本对比。\n\n本章使用 Tokio 异步运行时构建 Web 服务器，与第 146 章的多线程版本对比，理解异步编程在高并发网络服务中的优势。\n\n## 147.1 Cargo 依赖\n\n```toml\n[dependencies]\ntokio = { version = \"1\", features = [\"full\"] }\n```\n\n## 147.2 异步 Web 服务器实现\n\n```rust,playable\nuse tokio::net::TcpListe",
+    "length": 4043
+  },
+  {
+    "path": "src\\05-阶段5-毕业工程实战\\107-将单线程服务器变为多线程服务器.md",
+    "title": "第 107 章：将单线程服务器变为多线程服务器",
+    "preview": "# 第 107 章：将单线程服务器变为多线程服务器\n\n> **本章目标**：在最终项目中将单线程 Web 服务器改造为多线程版本，掌握线程池在 Web 服务器中的应用，理解多线程服务器的并发优势，能编写一个能并发处理多个请求的 Web 服务器。\n\n线程池的基础实现已在第 88 章（将单线程服务器变为多线程服务器）详细介绍。本章侧重于在最终项目中落地多线程 Web 服务器。\n\n## 146.1 线程池基础回顾\n\n线程池预先创建固定数量的工作线程，将任务（客户端请求）分发给空闲线程处理。相比于为每个请求创建新线程，线程池有以下优势：\n\n1. **减少线程创建开销**：线程复用，避免频繁创建/销毁\n2. **控制并发数**：防止过多线程耗尽系统资源\n3. **提升响应速度**：任务可立即分配给空闲线程，无需等待线程创建\n\n线程池的完整代码实现（`ThreadPool`、`Worker`、`Job` 类型及 `Drop` 实现）请参考第 88 章。\n\n## 146.2 最终项目中的多线程 Web 服务器\n\n```rust,playable\nuse std::io::{Read, Write};",
+    "length": 2458
+  },
+  {
+    "path": "src\\11-泛型\\phantomdata基础.md",
+    "title": "附录：PhantomData 基础",
+    "preview": "# 附录：PhantomData 基础\n\n> **本章深度**：L2 核心机制\n> **前置要求**：第 11 章 泛型、第 12 章 Trait、第 13 章 生命周期\n> **require**：Rust 1.0+\n> **后续关联**：第 15 章 Rc/Arc/Weak、第 17 章 Pin/Unpin、第 22 章 Unsafe Rust、专题库/变体与类型系统高级\n\n---\n\nPhantomData 是 Rust 中一个特殊的零大小类型（ZST），用于在类型系统中\"标记\"某个类型参数的存在，而不实际存储该类型的数据。它常用于：\n- 标记所有权关系\n- 控制协变/逆变/不变性\n- 满足 Drop Check 要求\n- 影响 Send/Sync 自动实现\n\n---\n\n## 为什么需要 PhantomData？\n\n### 核心问题：类型参数未使用\n\n当结构体拥有泛型参数 `T`，但字段中**没有直接使用 `T`** 时，编译器会报错：\n\n```rust,compile_fail\nstruct Holder<T> {\n    value: String,\n    // T 未在任何",
+    "length": 4138
+  },
+  {
+    "path": "src\\11-泛型\\README.md",
+    "title": "泛型模块",
+    "preview": "# 泛型模块\n\n## 章节列表\n- 11. 泛型：参数化多态与单态化\n\n## 学习目标\n- 理解单态化机制\n- 掌握 const 泛型\n- 权衡代码膨胀 vs 性能",
+    "length": 82
+  },
+  {
+    "path": "src\\11-泛型\\31-泛型.md",
+    "title": "第 31 章：泛型：参数化多态与单态化",
+    "preview": "# 第 31 章：泛型：参数化多态与单态化\n\n> **本章深度**：L2 核心机制\n> **前置要求**：第 10 章 错误处理工程化\n> **require**：Rust 1.0+ (泛型稳定)、Rust 1.51+ (const 泛型)\n> **后续关联**：第 12 章 Trait、第 13 章 生命周期、专题库/高级 Trait 模式\n\n---\n\n## Problem：为什么需要泛型？\n\n### 核心痛点：代码复用 vs 类型安全的两难\n\n| 方案 | 优势 | 致命缺陷 |\n|------|------|----------|\n| 为每种类型重复代码 | 类型安全、无抽象开销 | 代码爆炸、维护噩梦、易出错 |\n| 使用 `dyn Any`/`Box<dyn Trait>` | 运行时多态、代码复用 | 运行时开销、类型擦除、性能损失、无法内联 |\n| C++ 模板/宏 | 零运行时开销、代码复用 | 编译期类型不安全、错误信息晦涩、编译慢 |\n\n### 如果没有泛型会怎样？\n\n- 每种容器类型（`Vec<i32>`、`Vec<String>`、`Vec<MyStruct>`",
+    "length": 4405
+  },
+  {
+    "path": "src\\26-性能分析与优化基础\\87-性能工具.md",
+    "title": "第 87 章：性能分析工具：perf 与火焰图",
+    "preview": "# 第 87 章：性能分析工具：perf 与火焰图\n\n> **本章目标**：掌握 perf 工具的基本使用，理解火焰图的概念与读法，能使用 perf 采集性能数据并生成火焰图，定位程序中的性能热点。\n\n性能分析工具是性能优化的重要助手。本章介绍 Linux 上常用的性能分析工具 perf 与火焰图，以及如何使用它们分析 Rust 程序的性能。\n\n## 114.1 perf 工具简介\n\nperf 是 Linux 内核自带的性能分析工具，可以收集 CPU 性能计数器、追踪内核和用户空间事件等。\n\n### 安装 perf\n\n```bash\n# Ubuntu/Debian\nsudo apt install linux-tools-common linux-tools-generic\n\n# Arch Linux\nsudo pacman -S linux-tools\n```\n\n## 114.2 常用 perf 命令\n\n### 查看系统整体性能\n\n```bash\nperf stat ./my_program\n```\n\nperf stat 会显示程序运行期间的各种硬件计数器，如 CPU 周期、指令数、",
+    "length": 2151
+  },
+  {
+    "path": "src\\26-性能分析与优化基础\\88-性能陷阱.md",
+    "title": "第 88 章：常见性能陷阱-不必要的克隆、装箱、锁竞争",
+    "preview": "# 第 88 章：常见性能陷阱-不必要的克隆、装箱、锁竞争\n\n> **本章目标**：掌握 Rust 中常见的性能陷阱，包括不必要的克隆、装箱（Boxing）和锁竞争，理解如何避免这些陷阱，能编写高性能的 Rust 代码。\n\nRust 虽然是高性能语言，但如果使用不当，仍然会产生性能问题。本章介绍最常见的几个性能陷阱及其避免方法。\n\n## 115.1 不必要的克隆\n\n### 问题：克隆大型数据结构\n\nRust 的所有权系统要求明确处理所有权转移。不必要的 `.clone()` 会导致大量内存分配和数据拷贝，特别是对大型集合（如 `Vec`、`String`、`HashMap`）来说，性能开销很大。\n\n```rust,playable\n// 不推荐：不必要的克隆\nfn process_data(data: Vec<i32>) -> Vec<i32> {\n    let data_copy = data.clone(); // 不必要的深拷贝\n    process(&data_copy)\n}\n```\n\n### 解决方案：使用借用\n\n```rust,playable\nfn process_d",
+    "length": 2795
+  },
+  {
+    "path": "src\\26-性能分析与优化基础\\85-性能分析基础.md",
+    "title": "第 85 章：性能分析简介：为何需要性能分析",
+    "preview": "# 第 85 章：性能分析简介：为何需要性能分析\n\n> **本章目标**：理解性能分析的概念与重要性，掌握性能测量的基本方法，了解性能瓶颈的常见类型，能正确决定何时进行性能优化。\n\n性能分析是软件工程中不可或缺的一环。无论编写的是简单的命令行工具还是复杂的分布式系统，性能都直接影响用户体验和系统成本。本章介绍性能分析的基本概念，以及为什么需要对 Rust 程序进行性能分析。\n\n## 112.1 什么是性能分析\n\n性能分析（Performance Profiling）是指通过测量程序的运行时间、内存使用、CPU 占用等指标，找出程序中的性能瓶颈，并据此进行优化的过程。\n\n性能分析不仅仅是“让程序跑得更快”，更包括：\n- 降低资源消耗（CPU、内存、网络、磁盘 I/O）\n- 提高系统吞吐量\n- 降低响应延迟\n- 减少能耗（特别是在移动设备和数据中心中）\n\n## 112.2 为什么需要性能分析\n\n### 1. 避免过早优化\n\nDonald Knuth 曾说过：“过早优化是万恶之源。”在没有数据支持的情况下盲目优化，往往会浪费大量时间，甚至引入新的 bug。性能分析帮助我们找出真正的瓶颈，避免",
+    "length": 1557
+  },
+  {
+    "path": "src\\26-性能分析与优化基础\\86-基准测试.md",
+    "title": "第 86 章：基准测试与 criterion：编写第一个基准测试",
+    "preview": "# 第 86 章：基准测试与 criterion：编写第一个基准测试\n\n> **本章目标**：掌握基准测试的概念，学习使用 `criterion` crate 编写基准测试，理解基准测试结果的含义，能编写可重复的性能测试代码。\n\n基准测试（Benchmarking）是性能分析的重要组成部分，它通过在受控环境下重复执行代码并测量执行时间，来评估代码的性能。Rust 社区中最常用的基准测试库是 `criterion`。\n\n## 113.1 什么是基准测试\n\n基准测试是指在标准化环境下反复运行某段代码，测量其执行时间、内存使用等指标，以评估其性能。与单元测试不同，基准测试关注的是性能而非正确性。\n\n## 113.2 安装 criterion\n\n在 `Cargo.toml` 中添加 criterion 依赖：\n\n```toml\n[dev-dependencies]\ncriterion = \"0.5\"\n\n[[bench]]\nname = \"my_benchmark\"\nharness = false\n```\n\n## 113.3 编写第一个基准测试\n\n创建 `benches/benchmarks.r",
+    "length": 2471
+  },
+  {
+    "path": "src\\01-阶段1-核心建模\\16-算子-与-错误传播.md",
+    "title": "第 16 章：? 算子与错误传播",
+    "preview": "# 第 16 章：? 算子与错误传播\n\n> **本章目标**：深入掌握 `?` 算子的语法、工作原理与适用边界，理解错误类型转换机制（`From` trait），掌握 `?` 在 `Result` 与 `Option` 中的不同行为，学习在 `main` 和测试函数中使用 `?` 的方式，能熟练地在函数间传递错误。\n\n`?` 算子是 Rust 中最常用的错误处理工具之一，它让错误传递变得简洁而安全。本章深入讲解 `?` 算子的工作原理、使用场景、局限性以及与 `From` trait 的配合。\n\n## 28.1 ? 算子的基本行为\n\n当你编写的函数可能返回错误，但不想在这里立即处理，而是将错误传递给调用者时，可以使用 `?` 算子。\n\n`?` 算子只能用于返回值为 `Result` 的函数中。其行为如下：\n\n- 如果结果是 `Ok`，则解包内部值并继续执行\n- 如果是 `Err`，则将错误提前返回，函数立即结束\n\n```rust,playable\nuse std::fs::File;\nuse std::io::{self, Read};\n\nfn read_username_from_f",
+    "length": 5904
+  },
+  {
+    "path": "src\\01-阶段1-核心建模\\30-cargo进阶.md",
+    "title": "第 30 章：发布 Crate 到 Crates.io",
+    "preview": "# 第 30 章：发布 Crate 到 Crates.io\n\n> **本章目标**：理解 Crates.io 的作用，掌握准备发布 crate 的步骤（Cargo.toml 元数据、README、许可证），掌握 `cargo login`、`cargo publish`、`cargo yank` 的使用，了解语义化版本与发布后的版本管理。\n\nCrates.io 是 Rust 社区的包注册中心，开发者可以将自己的 crate 发布到上面，供其他 Rust 程序员使用。本章介绍如何将自己的 crate 发布到 Crates.io。\n\n## 39.1 Crates.io 简介\n\nCrates.io 是 Rust 的官方包注册中心，类似于 Python 的 PyPI、Node.js 的 npm 或 Ruby 的 RubyGems。当你在 `Cargo.toml` 中添加依赖时，Cargo 会默认从 Crates.io 下载对应的 crate。\n\n## 39.2 准备发布 crate\n\n在发布 crate 之前，需要确保 `Cargo.toml` 中的元数据完整，并且包含必要的文件。\n\n### ",
+    "length": 3596
+  },
+  {
+    "path": "src\\01-阶段1-核心建模\\17-模块crate工作区.md",
+    "title": "第 17 章：包和 Crate",
+    "preview": "# 第 17 章：包和 Crate\n\n> **本章目标**：理解 Rust 中“包（Package）”与“Crate”的区别，掌握 Cargo.toml 中 package 与 crate 的定义方式，了解二进制 crate 与库 crate 的用途，能正确创建和组织包。\n\n在 Rust 的生态系统中，**包（Package）**和**Crate** 是两个容易混淆但含义不同的概念。本章详细讲解它们的区别、关系，以及如何通过 Cargo 定义和管理包。\n\n## 18.1 包 vs Crate\n\n- **Crate**：编译的最小单位。每次 `rustc` 编译一个输入文件，就会生成一个 crate。crate 可以是二进制的（可执行文件）或库的（可被其他项目依赖）。\n- **包（Package）**：提供一组功能的 Cargo 项目。一个包包含一个 `Cargo.toml` 清单文件，用于说明如何构建该包中的 crate。一个包最多包含一个**库 crate**，但可以包含任意数量的**二进制 crate**。\n\n## 18.2 包的结构\n\n一个典型的包目录结构如下：\n\n```\nmy_",
+    "length": 3182
+  },
+  {
+    "path": "src\\01-阶段1-核心建模\\12-if-let-与-while-let.md",
+    "title": "第 12 章：if let 与 while let",
+    "preview": "# 第 12 章：if let 与 while let\n\n> **本章目标**：掌握 `if let` 和 `while let` 语法，理解它们与 `match` 的关系，能在只关心单一模式时使用更简洁的语法编写代码。\n\n`if let` 和 `while let` 是 Rust 提供的语法糖，用于在只关心单一模式时简化 `match` 表达式。\n\n## 16.1 if let 语法\n\n`if let` 用于匹配单一模式，如果匹配成功则执行对应代码块，否则什么都不做：\n\n```rust,playable\nenum Coin {\n    Penny,\n    Nickel,\n    Dime,\n    Quarter(UsState),\n}\n\nenum UsState {\n    Alabama,\n    Alaska,\n}\n\nfn main() {\n    let coin = Coin::Quarter(UsState::Alabama);\n    \n    // 使用 match\n    match coin {\n        Coin::Quarter(state) => p",
+    "length": 2492
+  },
+  {
+    "path": "src\\01-阶段1-核心建模\\9-关联函数.md",
+    "title": "第 9 章：关联函数",
+    "preview": "# 第 9 章：关联函数\n\n> **本章目标**：理解关联函数与方法的区别，掌握关联函数的定义与调用方式，理解构造函数模式，能为自定义类型编写关联函数。\n\n关联函数（associated function）是定义在 `impl` 块中但不带有 `self` 参数的函数。与方法不同，关联函数不作用于特定的实例，而是通过结构体名称直接调用。\n\n## 13.1 关联函数的基本语法\n\n关联函数定义在 `impl` 块中，但第一个参数不是 `self`：\n\n```rust,playable\nstruct Rectangle {\n    width: u32,\n    height: u32,\n}\n\nimpl Rectangle {\n    // 关联函数：没有 self 参数\n    fn square(size: u32) -> Rectangle {\n        Rectangle {\n            width: size,\n            height: size,\n        }\n    }\n}\n\nfn main() {\n    // 通过结构体名调用关联函数\n",
+    "length": 2925
+  },
+  {
+    "path": "src\\01-阶段1-核心建模\\25-闭包与迭代器.md",
+    "title": "第 25 章：闭包与闭包捕获",
+    "preview": "# 第 25 章：闭包与闭包捕获\n\n> **本章目标**：理解闭包的概念与语法，掌握闭包的三种捕获方式（不可变借用、可变借用、所有权移动），理解 `Fn`、`FnMut`、`FnOnce` 三个 trait，能编写使用闭包作为参数的函数，并合理使用 `move` 关键字。\n\n闭包（closure）是可以捕获周围作用域中变量的匿名函数。闭包可以存储在变量中，也可以作为参数传递给其他函数。\n\n## 37.1 闭包的基本语法\n\n闭包使用 `|参数| 表达式` 语法，可以捕获周围作用域中的变量：\n\n```rust,playable\nfn main() {\n    let x = 4;\n    let equal_to_x = |z| z == x;\n    let y = 4;\n    println!(\"{}\", equal_to_x(y)); // true\n}\n```\n\n闭包可以有多个参数，也可以没有参数：\n\n```rust,playable\nfn main() {\n    let add_one = |x| x + 1;\n    println!(\"{}\", add_one(5)); ",
+    "length": 4158
+  },
+  {
+    "path": "src\\01-阶段1-核心建模\\18-定义模块控制作用域与私有性.md",
+    "title": "第 18 章：定义模块控制作用域与私有性",
+    "preview": "# 第 18 章：定义模块控制作用域与私有性\n\n> **本章目标**：理解 Rust 模块系统的作用，掌握 `mod` 关键字定义模块、模块树结构、私有性规则（`pub`），能将代码组织成清晰的模块层级并控制项的可见性。\n\n随着程序规模增长，将所有代码写在一个文件中难以维护。Rust 的模块系统允许将代码分组、嵌套，并精确控制哪些项是公开的，哪些是私有的。\n\n## 19.1 模块与模块树\n\n使用 `mod` 关键字定义模块：\n\n```rust,playable\nmod front_of_house {\n    mod hosting {\n        fn add_to_waitlist() {}\n\n        fn seat_at_table() {}\n    }\n\n    mod serving {\n        fn take_order() {}\n\n        fn serve_customer() {}\n\n        fn take_payment() {}\n    }\n}\n```\n\n这定义了一个模块树：\n\n```\ncrate root\n └── front_",
+    "length": 1951
+  },
+  {
+    "path": "src\\01-阶段1-核心建模\\19-路径用于引用模块树中的项.md",
+    "title": "第 19 章：路径用于引用模块树中的项",
+    "preview": "# 第 19 章：路径用于引用模块树中的项\n\n> **本章目标**：掌握 Rust 路径的两种形式（绝对路径与相对路径），理解 `crate`、`self`、`super` 关键字在路径中的作用，能准确地在模块树中定位并引用任意项。\n\n路径是指向模块树中某个项（如函数、结构体、枚举、模块）的方式。Rust 中路径分为两种形式，分别对应不同的起点。\n\n## 20.1 绝对路径\n\n绝对路径从 crate 根开始，使用 `crate` 关键字或外部包的名称开头：\n\n```rust,playable\nmod front_of_house {\n    pub mod hosting {\n        pub fn add_to_waitlist() {}\n    }\n}\n\nfn main() {\n    // 绝对路径\n    crate::front_of_house::hosting::add_to_waitlist();\n}\n```\n\n- `crate` 表示当前 crate 的根\n- 对于外部包，使用包名作为路径起点：`std::collections::HashMap`\n\n## 20",
+    "length": 2060
+  },
+  {
+    "path": "src\\01-阶段1-核心建模\\14-错误处理工程化.md",
+    "title": "第 14 章：panic! 与不可恢复错误",
+    "preview": "# 第 14 章：panic! 与不可恢复错误\n\n> **本章目标**：理解 Rust 中不可恢复错误与可恢复错误的区别，掌握 `panic!` 宏的使用场景与行为，了解 panic 时的栈展开与立即终止两种策略，并能在 Cargo.toml 中配置 panic 策略。\n\nRust 将错误分为两大类：**不可恢复错误（unrecoverable errors）**和**可恢复错误（recoverable errors）**。不可恢复错误意味着程序遇到了无法继续的情况，应该立即停止；可恢复错误则是操作失败的可能，程序可以选择重试、报错或使用默认值继续。第 27 章会详细讲解可恢复错误的 `Result<T, E>`，本章聚焦不可恢复错误的 `panic!`。\n\n## 26.1 panic! 宏\n\n当程序遇到无法继续的情况时，可以使用 `panic!` 宏。`panic!` 会打印错误信息，开始展开并清理栈上的数据，然后退出程序：\n\n```rust,playable\nfn main() {\n    // panic!(\"崩溃了！\"); // 取消注释会导致程序立即退出\n}\n```\n\n###",
+    "length": 2776
+  },
+  {
+    "path": "src\\01-阶段1-核心建模\\20-use-关键字将名称引入作用域.md",
+    "title": "第 20 章：use 关键字将名称引入作用域",
+    "preview": "# 第 20 章：use 关键字将名称引入作用域\n\n> **本章目标**：掌握 `use` 关键字的使用方式，理解如何将模块中的项引入当前作用域，掌握 `pub use` 的重导出机制，了解引入路径的惯用约定，避免名称冲突。\n\n`use` 关键字允许将模块中的项引入当前作用域，避免每次使用都写完整路径。配合 `pub` 可以重导出项，使其成为包的公共 API 一部分。\n\n## 21.1 基本用法\n\n```rust,playable\nuse std::collections::HashMap;\n\nfn main() {\n    let mut map = HashMap::new();\n    map.insert(1, 2);\n    println!(\"{:?}\", map);\n}\n```\n\n上面的代码将 `HashMap` 从 `std::collections` 模块引入当前作用域，之后可以直接使用 `HashMap` 而无需写全路径。\n\n## 21.2 引入路径的惯用约定\n\nRust 社区有明确的 `use` 路径引用惯例，遵循这些约定能让代码更易读：\n\n### 为函数调用使用",
+    "length": 2910
+  },
+  {
+    "path": "src\\01-阶段1-核心建模\\13-option-t-与-result-t-e.md",
+    "title": "第 13 章：Option<T> 与 Result<T, E>",
+    "preview": "# 第 13 章：Option<T> 与 Result<T, E>\n\n> **本章目标**：掌握 Option&lt;T> 和 Result&lt;T, E> 枚举的定义与用法，理解可选值与可恢复错误的处理方式，掌握 map、and_then、unwrap_or 等常用方法，能安全地处理可选值和错误。\n\nRust 没有空值（null），而是使用 `Option<T>` 和 `Result<T, E>` 枚举来表示可选值和可恢复错误。\n\n## 17.1 Option&lt;T>：可选值\n\n`Option<T>` 表示一个值可能存在也可能不存在：\n\n```rust\nenum Option<T> {\n    Some(T),\n    None,\n}\n```\n\n使用示例：\n\n```rust,playable\nfn main() {\n    let some_number = Some(5);\n    let some_string = Some(\"a string\");\n    let absent_number: Option<i32> = None;\n    \n    match some",
+    "length": 2844
+  },
+  {
+    "path": "src\\01-阶段1-核心建模\\22-集合实战.md",
+    "title": "第 22 章：用 Vector 存储列表",
+    "preview": "# 第 22 章：用 Vector 存储列表\n\n> **本章目标**：掌握 `Vec<T>` 的创建、元素访问、插入与删除、遍历方式，理解 `Vec` 的堆内存分配与动态扩容机制，能在实际程序中正确选择并使用向量。\n\n`Vec<T>`（向量）是 Rust 标准库中最常用的集合类型，它允许存储同一类型的多个值，且值在内存中连续排列。向量可以动态增长或缩小，数据存储在堆上。\n\n## 23.1 创建向量\n\n### 使用 `Vec::new()` 创建空向量\n\n```rust,playable\nfn main() {\n    let mut v: Vec<i32> = Vec::new();\n    v.push(5);\n    v.push(6);\n    v.push(7);\n    println!(\"{:?}\", v);\n}\n```\n\n输出：\n\n```\n[5, 6, 7]\n```\n\n> 注意：使用 `Vec::new()` 时，由于没有任何元素，编译器无法推断 `T` 是什么类型，必须添加类型标注 `Vec<i32>`，或者在后续 `push` 时让编译器推断。\n\n### 使用 `ve",
+    "length": 4261
+  },
+  {
+    "path": "src\\01-阶段1-核心建模\\23-用字符串存储-utf-8-编码文本.md",
+    "title": "第 23 章：用字符串存储 UTF-8 编码文本",
+    "preview": "# 第 23 章：用字符串存储 UTF-8 编码文本\n\n> **本章目标**：掌握 `String` 与 `&str` 的区别与转换，理解字符串的堆内存分配与 UTF-8 编码，掌握字符串的拼接、索引限制与切片操作，能正确选择字符串类型并处理文本数据。\n\nRust 的字符串系统比许多其他语言更复杂，因为它需要在内存安全、UTF-8 编码和性能之间取得平衡。核心是两种类型：**`String`**（可变、拥有权）和 **`&str`**（不可变、借用的字符串切片）。\n\n## 24.1 字符串类型概览\n\n| 类型 | 可变性 | 所有权 | 存储位置 | 常见用途 |\n|------|--------|--------|----------|----------|\n| `String` | 可变 | 拥有 | 堆 | 需要修改或拥有字符串数据 |\n| `&str` | 不可变 | 借用 | 栈或数据段 | 函数参数、字符串字面量、不需要修改的文本 |\n\n- `String` 是标准库提供的可变、可增长、拥有权的 UTF-8 编码字符串类型\n- `&str` 是字符串切片，是对另一个字符串数",
+    "length": 4916
+  },
+  {
+    "path": "src\\01-阶段1-核心建模\\21-将模块分割成多个文件.md",
+    "title": "第 21 章：将模块分割成多个文件",
+    "preview": "# 第 21 章：将模块分割成多个文件\n\n> **本章目标**：掌握将模块拆分到独立文件的方式，理解 `mod` 声明与文件路径的对应关系，掌握 `mod.rs` 与同名 `.rs` 文件的两种目录组织方式，能将大型项目的模块清晰地分布在多个文件中。\n\n当模块变得庞大时，将所有代码塞在一个文件中难以维护。Rust 允许将模块定义拆分到多个文件中，使项目结构更清晰。\n\n## 22.1 模块与文件的对应关系\n\n当使用 `mod front_of_house;` 声明一个模块时，编译器会寻找以下两种位置之一的文件：\n\n1. 与当前文件**同级目录**下的 `front_of_house.rs`\n2. 与当前文件**同级目录**下的 `front_of_house/mod.rs`\n\n### 示例：同级目录中的 `.rs` 文件\n\n假设 `src/lib.rs` 内容如下：\n\n```rust\nmod front_of_house;\n\npub use crate::front_of_house::hosting::add_to_waitlist;\n```\n\n然后在 `src/` 目录下创建 `fr",
+    "length": 3133
+  },
+  {
+    "path": "src\\01-阶段1-核心建模\\24-在-hash-map-中存储键值对.md",
+    "title": "第 24 章：在 Hash Map 中存储键值对",
+    "preview": "# 第 24 章：在 Hash Map 中存储键值对\n\n> **本章目标**：掌握 `HashMap<K, V>` 的创建、插入、查询、更新与删除，理解哈希映射的所有权与哈希函数，掌握 `Entry` API 的用法，能在实际程序中选择并使用哈希映射。\n\n`HashMap<K, V>` 是一种存储键值对（key-value pairs）的集合，通过哈希函数将键映射到值，支持高效的查找、插入和删除。键 `K` 和值 `V` 可以是任意类型，但所有键必须同类型，所有值也必须同类型。\n\n## 25.1 创建 Hash Map\n\n需要先导入 `std::collections::HashMap`：\n\n```rust,playable\nuse std::collections::HashMap;\n\nfn main() {\n    let mut scores = HashMap::new();\n\n    scores.insert(String::from(\"Blue\"), 10);\n    scores.insert(String::from(\"Yellow\"), 50);\n\n    prin",
+    "length": 4453
+  },
+  {
+    "path": "src\\01-阶段1-核心建模\\10-枚举模式匹配.md",
+    "title": "第 10 章：枚举定义",
+    "preview": "# 第 10 章：枚举定义\n\n> **本章目标**：理解枚举（enum）的概念，掌握枚举的定义与实例化，理解枚举可以包含不同类型的数据，掌握 Option&lt;T> 枚举的用法，能定义和使用自定义枚举。\n\n枚举（enumeration，enum）是一种自定义类型，表示一组相关的可能值。与结构体不同，枚举的一个实例只能是其定义的变体（variant）之一。\n\n## 14.1 定义枚举\n\n使用 `enum` 关键字定义枚举：\n\n```rust,playable\nenum WebEvent {\n    PageLoad,\n    PageUnload,\n    KeyPress(char),\n    Click { x: i32, y: i32 },\n    Scroll(i32, i32),\n}\n```\n\n枚举的每个变体可以：\n- 不携带任何数据（如 `PageLoad`）\n- 区分关联的匿名类型（如 `KeyPress(char)`）\n- 使用关联名称的结构体（如 `Click { x, y }`）\n\n## 14.2 枚举实例化\n\n创建枚举实例，使用枚举名称和双冒号 `::`：\n\n``",
+    "length": 3053
+  },
+  {
+    "path": "src\\01-阶段1-核心建模\\27-工作区.md",
+    "title": "第 27 章：工作区",
+    "preview": "# 第 27 章：工作区\n\n> **本章目标**：理解 Cargo 工作区（Workspace）的概念与作用，掌握工作区的目录结构与 `Cargo.toml` 配置，掌握在工作区中共享依赖、运行构建与测试的方法，能将多个相关 crate 组织为一个工作区。\n\n工作区是一组共享同一个 `Cargo.lock` 和同一个输出目录（`target/`）的 crate 集合。工作区适用于将一个大型项目拆分为多个相关的 crate，便于代码复用、依赖共享和统一构建。\n\n## 40.1 工作区的目录结构\n\n一个典型的工作区目录结构如下：\n\n```\nadd-workspace/\n├── Cargo.toml          # 工作区根清单（[workspace] 部分）\n├── Cargo.lock          # 锁定的依赖版本（整个工作区共享）\n├── target/             # 构建输出（整个工作区共享）\n├── adder/              # 成员 crate 1\n│   ├── Cargo.toml\n│   └── src/\n│       └── l",
+    "length": 3459
+  },
+  {
+    "path": "src\\01-阶段1-核心建模\\8-方法语法.md",
+    "title": "第 8 章：方法语法",
+    "preview": "# 第 8 章：方法语法\n\n> **本章目标**：理解方法（method）与函数的区别，掌握为结构体定义方法的语法，理解 `self`、`&self`、`&mut self` 的区别，理解关联函数，能为自定义结构体定义方法和关联函数。\n\n方法（method）是与特定结构体（或枚举、元组结构体）相关联的函数。方法的第一个参数总是 `self`，表示调用该方法的实例。\n\n## 12.1 定义方法\n\n使用 `impl`（implementation）块为结构体定义方法：\n\n```rust,playable\nstruct Rectangle {\n    width: u32,\n    height: u32,\n}\n\nimpl Rectangle {\n    fn area(&self) -> u32 {\n        self.width * self.height\n    }\n}\n\nfn main() {\n    let rect1 = Rectangle { width: 30, height: 50 };\n\n    println!(\n        \"矩形的面积是 {} 平方像素\",",
+    "length": 2844
+  },
+  {
+    "path": "src\\01-阶段1-核心建模\\26-迭代器与惰性求值.md",
+    "title": "第 26 章：迭代器与惰性求值",
+    "preview": "# 第 26 章：迭代器与惰性求值\n\n> **本章目标**：理解迭代器模式与惰性求值，掌握 `Iterator` trait 的核心方法（`next`、`map`、`filter`、`collect` 等），理解迭代器的消费适配器与迭代适配器区别，能编写函数式风格的、高性能的迭代器代码。\n\n迭代器是 Rust 函数式编程风格的核心。Rust 的迭代器是**惰性（lazy）**的：创建迭代器不会立即执行任何操作，只有在消费迭代器时才会真正运行。\n\n## 38.1 Iterator trait\n\n`Iterator` trait 定义在标准库中，核心方法是 `next`：\n\n```rust\npub trait Iterator {\n    type Item;\n    fn next(&mut self) -> Option<Self::Item>;\n    // ... 默认方法\n}\n```\n\n`next()` 返回迭代器中的下一个值，如果迭代结束则返回 `None`。实现了 `Iterator` trait 的类型就可以使用 `for` 循环和各种迭代器方法。\n\n## 38.2 创建迭",
+    "length": 4350
+  },
+  {
+    "path": "src\\01-阶段1-核心建模\\7-结构体与方法.md",
+    "title": "第 7 章：结构体定义与实例化",
+    "preview": "# 第 7 章：结构体定义与实例化\n\n> **本章目标**：理解结构体的概念，掌握结构体的定义与实例化语法，掌握元组结构体和单元结构体，理解结构体的所有权与借用，能定义和使用自定义结构体。\n\n结构体（structure，或称 struct）是一种自定义数据类型，允许你将多个相关的值打包在一起。结构体中的每个值都有一个名字和对应的类型，这些值被称为**字段（field）**。\n\n## 11.1 定义结构体\n\n使用 `struct` 关键字定义结构体，并为整个结构体命名：\n\n```rust,playable\nstruct User {\n    active: bool,\n    username: String,\n    email: String,\n    sign_in_count: u64,\n}\n```\n\n结构体定义后，可以使用 `let` 关键字创建其实例，并使用键值对语法为每个字段赋值：\n\n```rust,playable\nstruct User {\n    active: bool,\n    username: String,\n    email: String,\n    si",
+    "length": 3697
+  },
+  {
+    "path": "src\\01-阶段1-核心建模\\11-match-控制流.md",
+    "title": "第 11 章：match 控制流",
+    "preview": "# 第 11 章：match 控制流\n\n> **本章目标**：掌握 match 表达式的语法与用法，理解模式匹配的穷举性要求，掌握绑定变量与通配符模式，能使用 match 处理枚举和 Option 等类型。\n\n`match` 表达式是 Rust 中最强大的控制流运算符之一，它允许你将一个值与一系列模式进行比较，并根据匹配的模式执行对应的代码。\n\n## 15.1 match 基础语法\n\n`match` 表达式由一个表达式和若干分支组成，每个分支由模式和表达式构成：\n\n```rust,playable\nenum Coin {\n    Penny,\n    Nickel,\n    Dime,\n    Quarter,\n}\n\nfn value_in_cents(coin: Coin) -> u8 {\n    match coin {\n        Coin::Penny => 1,\n        Coin::Nickel => 5,\n        Coin::Dime => 10,\n        Coin::Quarter => 25,\n    }\n}\n\nfn main() {\n   ",
+    "length": 2370
+  },
+  {
+    "path": "src\\01-阶段1-核心建模\\15-result-与可恢复错误.md",
+    "title": "第 15 章：Result 与可恢复错误",
+    "preview": "# 第 15 章：Result 与可恢复错误\n\n> **本章目标**：掌握 `Result<T, E>` 枚举的定义与用法，理解 `Ok` 与 `Err` 的含义，掌握 `match` 处理、`unwrap()`/`expect()`、`?` 算子等多种错误处理方式，能在实际程序中正确选择错误处理策略。\n\n可恢复错误使用 `Result<T, E>` 枚举表示。`Result` 是标准库定义的枚举，有两个变体：`Ok(T)` 表示成功并包含返回值，`Err(E)` 表示失败并包含错误信息。\n\n## 27.1 Result 定义\n\n```rust\nenum Result<T, E> {\n    Ok(T),\n    Err(E),\n}\n```\n\n- `Ok(T)`：操作成功，包含返回值 `T`\n- `Err(E)`：操作失败，包含错误信息 `E`\n\n## 27.2 匹配 Result\n\n最基本的处理方式是使用 `match`：\n\n```rust,playable\nuse std::fs::File;\n\nfn main() {\n    let f = File::open(\"hello.t",
+    "length": 4588
+  },
+  {
+    "path": "src\\01-阶段1-核心建模\\6-阅读编译器错误与常见编译错误.md",
+    "title": "第 6 章：阅读编译器错误与常见编译错误",
+    "preview": "# 第 6 章：阅读编译器错误与常见编译错误\n\n> **本章目标**：理解 Rust 编译器的错误信息结构，掌握常见编译错误的含义与修复方法，能独立阅读并解决编译器报错，掌握 `cargo check` 和 `rustc --explain` 的使用。\n\nRust 的编译器以严格和友好的错误信息著称。学会“与编译器对抗”——即仔细阅读错误信息、理解其含义、有针对性地修复代码——是掌握 Rust 的关键。本章介绍常见编译错误及其解决思路。\n\n## 05.5.1 编译器错误信息的结构\n\nRust 编译器的错误信息通常包含以下几个部分：\n\n```\nerror[E0xxx]: 错误简短说明\n  --> 文件名:行号:列号\n   |\n行号 | 代码片段\n   |   ^^^ 错误位置\n   |\n   = help: 帮助信息\n   = note: 详细说明\n```\n\n### 示例\n\n```rust\nfn main() {\n    let x = 5;\n    x = 6; // 错误：不能给不可变变量赋值\n}\n```\n\n编译器输出：\n\n```\nerror[E0384]: cannot assig",
+    "length": 3421
+  },
+  {
+    "path": "src\\13-生命周期\\README.md",
+    "title": "生命周期模块",
+    "preview": "# 生命周期模块\n\n## 章节列表\n- 13. 生命周期：借用检查器的时间维度\n\n## 学习目标\n- 理解 NLL（非词法生命周期）\n- 掌握高阶生命周期（HRTB）\n- 理解异步生命周期关联",
+    "length": 96
+  },
+  {
+    "path": "src\\13-生命周期\\33-生命周期.md",
+    "title": "第 33 章：生命周期：借用检查器的时间维度",
+    "preview": "# 第 33 章：生命周期：借用检查器的时间维度\n\n> **本章深度**：L2 核心机制\n> **前置要求**：第 4 章 借用与引用规则（含 NLL）\n> **require**：Rust 1.0+ (生命周期稳定)、Rust 1.36+ (NLL)\n> **后续关联**：第 17 章 Pin/Unpin、第 23 章 Future/Waker、专题库/生命周期高级\n\n---\n\n## Problem：为什么需要生命周期？\n\n### 核心痛点：悬垂引用的编译期预防\n\n| 场景 | 如果没有生命周期 | 后果 |\n|------|------------------|------|\n| 返回局部变量引用 | 运行时崩溃或读取垃圾数据 | UAF (Use-After-Free) |\n| 结构体存储引用 | 引用可能指向已释放内存 | UAF、数据损坏 |\n| 多线程共享引用 | 引用可能指向已释放数据 | 数据竞争、UAF |\n\n### 如果没有生命周期会怎样？\n\n- 必须依赖运行时检查（GC、引用计数、运行时边界检查）\n- 无法在编译期消除整类内存安全错误\n- 无法实现\"无 GC、无数",
+    "length": 4846
+  },
+  {
+    "path": "src\\25-ffi-与-c-c-互操作进阶\\84-ffi安全抽象.md",
+    "title": "第 84 章：FFI 安全抽象：封装为安全的 Rust API",
+    "preview": "# 第 84 章：FFI 安全抽象：封装为安全的 Rust API\n\n> **本章深度**：L3 高级机制与工程实践\n> **前置要求**：第 110 章复杂数据结构互操作\n> **require**：Rust 1.0+ (FFI 稳定)\n> **后续关联**：专题库 FFI 安全边界\n\n---\n\nFFI 调用本质上是不安全的，但可以通过封装层为使用者提供安全的 API。\n\n---\n\n## 111.1 封装原则\n\n1. **所有不安全操作封装在内部**：外部用户不需要编写 `unsafe` 块\n2. **使用 RAII 管理资源**：利用 `Drop` trait 自动释放资源\n3. **提供安全的接口**：确保所有公有 API 都是安全的\n4. **在封装层验证前置条件**：将 UB 风险转换为 panic 或 Result 错误\n5. **为所有内部 unsafe 操作编写安全契约**\n\n---\n\n## 111.2 示例：封装 C 字符串\n\n```rust,playable\nuse std::ffi::CString;\nuse std::ffi::CStr;\nuse std::os",
+    "length": 4889
+  },
+  {
+    "path": "src\\25-ffi-与-c-c-互操作进阶\\82-build-rs.md",
+    "title": "第 82 章：build.rs 构建脚本基础",
+    "preview": "# 第 82 章：build.rs 构建脚本基础\n\n> **本章目标**：理解构建脚本（build.rs）的概念，掌握编写构建脚本的基本方法，了解构建脚本与 FFI 的关系，能编写简单的构建脚本来自动化构建过程。\n\n构建脚本（build.rs）是 Cargo 在编译 Rust 项目前执行的脚本，常用于自动化构建过程，如生成代码、编译 C/C++ 代码、设置环境变量等。\n\n## 109.1 构建脚本基础\n\n构建脚本放在项目根目录下的 `build.rs` 文件中：\n\n```rust\n// build.rs\nfn main() {\n    println!(\"cargo:rustc-link-lib=mylib\");\n    println!(\"cargo:rerun-if-changed=src/native.c\");\n}\n```\n\n## 109.2 构建脚本指令\n\n构建脚本通过向标准输出打印特定指令来与 Cargo 通信：\n\n| 指令 | 说明 |\n|------|------|\n| `cargo:rustc-link-lib=NAME` | 链接库名称 |\n| `cargo:rust",
+    "length": 1597
+  },
+  {
+    "path": "src\\25-ffi-与-c-c-互操作进阶\\80-bindgen.md",
+    "title": "第 80 章：bindgen：自动生成 Rust 绑定",
+    "preview": "# 第 80 章：bindgen：自动生成 Rust 绑定\n\n> **本章目标**：理解 bindgen 的概念和用法，掌握使用 bindgen 自动生成 Rust 绑定代码，能将 C/C++ 头文件转换为 Rust 绑定。\n\nbindgen 是 Rust 社区常用的工具，用于自动从 C/C++ 头文件生成 Rust FFI 绑定代码。\n\n## 107.1 安装 bindgen\n\n```bash\ncargo install bindgen-cli\n```\n\n还需要安装 libclang（bindgen 依赖 libclang 解析 C/C++ 头文件）。\n\n## 107.2 基本用法\n\n```bash\nbindgen header.h > bindings.rs\n```\n\n## 107.3 在构建脚本中使用\n\n```toml\n[build-dependencies]\nbindgen = \"0.60\"\n\n[dependencies]\nlibc = \"0.2\"\n```\n\n```rust\n// build.rs\nfn main() {\n    println!(\"cargo:rerun-if",
+    "length": 1344
+  },
+  {
+    "path": "src\\25-ffi-与-c-c-互操作进阶\\81-cc-crate.md",
+    "title": "第 81 章：cc crate：在 build.rs 中编译 C/C++ 代码",
+    "preview": "# 第 81 章：cc crate：在 build.rs 中编译 C/C++ 代码\n\n> **本章目标**：掌握使用 cc crate 在构建脚本中编译 C/C++ 代码，理解构建脚本与 FFI 的配合，能编写混合 Rust 和 C/C++ 的项目。\n\ncc crate 是 Rust 生态中常用的工具，用于在构建脚本（build.rs）中编译 C/C++ 代码，并将其链接到 Rust 程序中。\n\n## 108.1 安装 cc crate\n\n```toml\n[build-dependencies]\ncc = \"1.0\"\n```\n\n## 108.2 基本用法\n\n```rust\n// build.rs\nfn main() {\n    cc::Build::new()\n        .file(\"src/native.c\")\n        .compile(\"mylib\");\n}\n```\n\n然后在 Rust 代码中使用：\n\n```rust,playable\nextern \"C\" {\n    fn my_c_function() -> i32;\n}\n\nfn main() {\n    unsa",
+    "length": 1456
+  },
+  {
+    "path": "src\\25-ffi-与-c-c-互操作进阶\\83-复杂数据结构互操作.md",
+    "title": "第 83 章：复杂数据结构互操作：结构体、枚举、回调函数",
+    "preview": "# 第 83 章：复杂数据结构互操作：结构体、枚举、回调函数\n\n> **本章深度**：L2 核心机制\n> **前置要求**：第 106 章跨语言内存管理\n> **require**：Rust 1.0+ (FFI 稳定)\n> **后续关联**：第 111 章 FFI 安全抽象\n\n---\n\n## 110.1 结构体互操作\n\nRust 结构体与 C 结构体的内存布局可能不同，使用 `#[repr(C)]` 确保布局一致：\n\n```rust,playable\n#[repr(C)]\nstruct Point {\n    x: i32,\n    y: i32,\n}\n\nextern \"C\" {\n    fn print_point(p: Point);\n}\n\nfn main() {\n    let p = Point { x: 1, y: 2 };\n    // Safety: Point 使用 #[repr(C)] 保证与 C 布局一致\n    // 前置条件: C 端结构体定义完全匹配\n    // 不变量: 字段顺序、类型、对齐与 C 端完全匹配\n    // 后置条件: C 函数正确读取字段",
+    "length": 4270
+  },
+  {
+    "path": "src\\99-附录\\131-附录-d-实用开发工具.md",
+    "title": "第 131 章：附录 D：实用开发工具",
+    "preview": "# 第 131 章：附录 D：实用开发工具\n\n本附录列出了 Rust 开发中常用的工具。\n\n## 152.1 常用工具\n\n| 工具 | 说明 | 安装命令 |\n|------|------|----------|\n| `cargo` | Rust 包管理器和构建系统 | 随 rustup 安装 |\n| `rustc` | Rust 编译器 | 随 rustup 安装 |\n| `rustup` | Rust 工具链管理器 | 官方安装脚本 |\n| `rustfmt` | 代码格式化工具 | `rustup component add rustfmt` |\n| `clippy` | 代码检查工具 | `rustup component add clippy` |\n| `cargo-edit` | Cargo 依赖管理工具 | `cargo install cargo-edit` |\n| `cargo-watch` | 文件变化时自动运行 | `cargo install cargo-watch` |\n| `cargo-audit` | 依赖漏洞检查 | `cargo install car",
+    "length": 3219
+  },
+  {
+    "path": "src\\99-附录\\129-附录-b-运算符和符号.md",
+    "title": "第 129 章：附录 B：运算符和符号",
+    "preview": "# 第 129 章：附录 B：运算符和符号\n\n本附录列出了 Rust 语言中的运算符和常用符号。\n\n## 150.1 算术运算符\n\n| 运算符 | 说明 | 示例 |\n|--------|------|------|\n| `+` | 加法 | `a + b` |\n| `-` | 减法 | `a - b` |\n| `*` | 乘法 | `a * b` |\n| `/` | 除法 | `a / b` |\n| `%` | 取模 | `a % b` |\n\n## 150.2 关系运算符\n\n| 运算符 | 说明 | 示例 |\n|--------|------|------|\n| `==` | 等于 | `a == b` |\n| `!=` | 不等于 | `a != b` |\n| `>` | 大于 | `a > b` |\n| `<` | 小于 | `a < b` |\n| `>=` | 大于等于 | `a >= b` |\n| `<=` | 小于等于 | `a <= b` |\n\n## 150.3 逻辑运算符\n\n| 运算符 | 说明 | 示例 |\n|--------|------|------|\n| `&&",
+    "length": 1658
+  },
+  {
+    "path": "src\\99-附录\\132-附录-e-版本.md",
+    "title": "第 132 章：附录 E：版本",
+    "preview": "# 第 132 章：附录 E：版本\n\n本附录记录了 Rust 教程的版本历史。\n\n## 153.1 版本历史\n\n| 版本 | 日期 | 说明 |\n|------|------|------|\n| v1.0.0 | 2024 | 初始版本 |\n| v1.1.0 | 2024 | 增加异步编程章节 |\n| v1.2.0 | 2024 | 增加 FFI 和性能优化章节 |\n| v1.3.0 | 2024 | 增加宏编程和链表实战章节 |\n\n## 153.2 Rust 版本\n\n本书基于 Rust 1.99.1 stable 编写，建议使用最新稳定版 Rust。\n\n## 153.3 练习\n\n### 练习 1：查看 Rust 版本\n\n运行 `rustc --version` 查看当前安装的 Rust 版本。\n\n## 参考\n\n- [Rust 版本历史](https://doc.rust-lang.org/book/appendix-07-nightly-rust.html)\n",
+    "length": 437
+  },
+  {
+    "path": "src\\99-附录\\128-附录-a-关键字.md",
+    "title": "第 128 章：附录 A：关键字",
+    "preview": "# 第 128 章：附录 A：关键字\n\n本附录列出了 Rust 语言的所有关键字。\n\n## 149.1 关键字列表\n\n| 关键字 | 说明 |\n|--------|------|\n| `as` | 类型转换或重命名 |\n| `async` | 异步函数或块 |\n| `await` | 等待异步操作完成 |\n| `break` | 退出循环 |\n| `const` | 常量 |\n| `continue` | 继续下一次循环 |\n| `crate` | Crate 根或 crate 根目录 |\n| `else` | if 表达式的 else 分支 |\n| `enum` | 枚举 |\n| `extern` | 外部函数或模块 |\n| `false` | 布尔值假 |\n| `fn` | 函数 |\n| `for` | for 循环 |\n| `if` | if 条件表达式 |\n| `impl` | 实现 trait 或结构体方法 |\n| `in` | for 循环的 in |\n| `let` | 变量绑定 |\n| `loop` | 无限循环 |\n| `match` | 模式匹配 |\n| `mod`",
+    "length": 1226
+  },
+  {
+    "path": "src\\99-附录\\130-附录-c-可推导的-trait.md",
+    "title": "第 130 章：附录 C：可推导的 Trait",
+    "preview": "# 第 130 章：附录 C：可推导的 Trait\n\n本附录列出了 Rust 标准库中可以通过 `#[derive]` 自动推导的 Trait。\n\n## 151.1 可推导的 Trait 列表\n\n| Trait | 说明 |\n|-------|------|\n| `Debug` | 使用 `{:?}` 格式化输出 |\n| `Clone` | 可以克隆 |\n| `Copy` | 按位拷贝 |\n| `Default` | 默认值 |\n| `Eq` | 相等性（自反、对称、传递） |\n| `PartialEq` | 相等性（可能不自反，如浮点数） |\n| `Ord` | 排序 |\n| `PartialOrd` | 部分排序 |\n| `Hash` | 哈希 |\n| `Send` | 可跨线程发送 |\n| `Sync` | 可跨线程共享引用 |\n\n## 151.2 使用示例\n\n```rust,playable\n#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Ord, PartialOrd)]\nstruct Point {\n    x: i32,",
+    "length": 1030
+  },
+  {
+    "path": "src\\专题库\\114-编译错误诊断指南.md",
+    "title": "第 114 章：对抗编译检查",
+    "preview": "# 第 114 章：对抗编译检查\n\n> **本章目标**：理解 Rust 编译器的错误信息，掌握常见编译错误的含义与修复方法，理解所有权、借用、生命周期在编译期的检查机制，能独立阅读并解决编译器报错。\n\nRust 的编译器以严格和友好的错误信息著称。学会“与编译器对抗”——即仔细阅读错误信息、理解其含义、有针对性地修复代码——是掌握 Rust 的关键。本章介绍常见编译错误及其解决思路。\n\n## 125.1 编译器错误信息的结构\n\nRust 编译器的错误信息通常包含以下几个部分：\n\n```\nerror[E0xxx]: 错误简短说明\n  --> 文件名:行号:列号\n   |\n行号 | 代码片段\n   |   ^^^ 错误位置\n   |\n   = help: 帮助信息\n   = note: 详细说明\n```\n\n### 示例\n\n```rust\nfn main() {\n    let x = 5;\n    x = 6; // 错误：不能给不可变变量赋值\n}\n```\n\n编译器输出：\n\n```\nerror[E0384]: cannot assign twice to immutable variab",
+    "length": 3397
+  },
+  {
+    "path": "src\\专题库\\124-Pin投影与异步状态机.md",
+    "title": "第 124 章：Pin 投影与异步状态机",
+    "preview": "# 第 124 章：Pin 投影与异步状态机\n\n> **专题深度**：L3 高级机制与异步内幕\n> **前置要求**：第 17 章 Pin/Unpin、第 23 章 Future/Waker、第 24 章 Tokio\n> **require**：Rust 1.33+ (Pin)、1.77+ (pin! 宏)、pin-project crate\n> **后续关联**：自定义执行器、异步状态机手写、FFI 回调\n\n---\n\n# Pin 投影与异步状态机\n\n## 为什么需要字段级 Pin？\n\n异步状态机跨 `.await` 保存局部变量，编译器生成的状态机包含**自引用字段**：\n\n```rust\nasync fn example() {\n    let data = String::from(\"hello\");\n    let ptr = &data; // 跨 await 保存\n    do_something(ptr).await;\n}\n```\n\n编译器生成的状态机大致等价于：\n\n```rust\nstruct StateMachine {\n    data: String,\n    p",
+    "length": 2883
+  },
+  {
+    "path": "src\\专题库\\115-类型错误诊断.md",
+    "title": "第 115 章：类型未限制",
+    "preview": "# 第 115 章：类型未限制\n\n> **本章目标**：理解“类型未限制”错误的含义，掌握类型推断失败的常见场景，掌握显式类型标注的方法，理解 `turbofish`（`::<>`）语法，能独立解决编译器无法推断类型的问题。\n\nRust 是静态类型语言，编译器通常能根据上下文推断变量类型。但在某些情况下，编译器无法确定具体类型，会报“类型未限制”（type annotations needed）错误。本章详细讲解这类错误的成因与修复方法。\n\n## 128.1 什么是类型未限制\n\n当编译器无法从上下文中推断出某个表达式的具体类型时，会报错：\n\n```\nerror[E0282]: type annotations needed\n  --> src/main.rs:3:9\n   |\n3  |     let x = s.parse().unwrap();\n   |         ^ cannot infer type\n   |\nhelp: consider giving `x` a type: `let x: i32 = ...`\n```\n\n这意味着编译器不知道 `s.parse()` 应",
+    "length": 3704
+  },
+  {
+    "path": "src\\专题库\\121-NLL深度解析.md",
+    "title": "第 121 章：作用域、生命周期和 NLL",
+    "preview": "# 第 121 章：作用域、生命周期和 NLL\n\n> **本章目标**：理解变量作用域与生命周期的区别，掌握 NLL（非词法生命周期，Non-Lexical Lifetimes）的概念与行为，理解借用检查器如何跟踪引用的实际使用范围，能编写符合借用检查规则的代码，避免不必要的借用冲突。\n\n作用域、生命周期和 NLL 是 Rust 借用检查器的核心概念。理解它们能帮助你编写更自然、更少受借用检查器限制的代码。\n\n## 134.1 作用域（Scope）vs 生命周期（Lifetime）\n\n### 作用域\n\n作用域是指代码中某个名称有效的区域，由花括号 `{}` 决定：\n\n```rust,playable\nfn main() {\n    let x = 5;          // x 的作用域从这里开始\n    {\n        let y = 10;     // y 的作用域从这里开始\n        println!(\"{}\", y);\n    }                   // y 的作用域结束\n    // println!(\"{}\", y); // 错误：y 不在作",
+    "length": 4259
+  },
+  {
+    "path": "src\\专题库\\120-Move语义深度.md",
+    "title": "第 120 章：move、Copy 和 Clone",
+    "preview": "# 第 120 章：move、Copy 和 Clone\n\n> **本章目标**：理解 Rust 的 move 语义、Copy trait 和 Clone trait 的区别与关系，掌握何时发生所有权移动、何时发生位拷贝，掌握 `#[derive(Copy, Clone)]` 的使用条件，能正确选择和实现类型的复制语义。\n\nRust 的所有权系统决定了值在变量间如何转移。`move`、`Copy` 和 `Clone` 是三个核心概念，理解它们的区别对于编写正确的 Rust 代码至关重要。\n\n## 135.1 Move 语义：默认的所有权转移\n\nRust 中大多数类型默认使用**move 语义**：当你将一个变量赋值给另一个变量或传递给函数时，所有权会移动，原变量失效。\n\n```rust,playable\nfn main() {\n    let s1 = String::from(\"hello\");\n    let s2 = s1;  // 所有权移动，s1 失效\n    \n    // println!(\"{}\", s1); // 错误：s1 的值已被移动\n    println!(\"{",
+    "length": 4492
+  },
+  {
+    "path": "src\\专题库\\111-切片深度解析.md",
+    "title": "第 111 章：切片与切片引用",
+    "preview": "# 第 111 章：切片与切片引用\n\n> **本章目标**：理解切片（slice）的概念与作用，掌握字符串切片 `&str` 和数组切片 `&[T]` 的创建与用法，理解切片的借用规则与生命周期，掌握切片模式匹配，能正确使用切片避免不必要的数据拷贝。\n\n切片是 Rust 中引用集合中连续元素序列的一种方式，不拥有数据的所有权，只借用。切片让你能够引用数组或字符串的一部分，而无需复制数据。\n\n## 131.1 切片的基本概念\n\n切片是对另一种数据结构中连续元素序列的引用。切片的类型是 `&[T]`（数组切片）或 `&str`（字符串切片），其中 `T` 是元素类型。\n\n切片存储两个信息：\n1. 指向序列起始位置的引用\n2. 序列的长度\n\n## 131.2 字符串切片（&amp;str）\n\n字符串切片是对 `String` 或字符串字面量的一部分的引用：\n\n```rust,playable\nfn main() {\n    let s = String::from(\"hello world\");\n    let hello = &s[0..5];  // \"hello\"\n    let wo",
+    "length": 4365
+  },
+  {
+    "path": "src\\专题库\\50-内联汇编.md",
+    "title": "第 50 章：内联汇编",
+    "preview": "# 第 50 章：内联汇编\n\n> **本章深度**：L3 高级机制与工程实践\n> **前置要求**：第 58 章 Unsafe Rust\n> **require**：Rust 1.59+ (asm! 稳定)\n> **后续关联**：专题库内联汇编进阶\n\n---\n\n内联汇编允许在 Rust 代码中直接嵌入汇编指令，用于极致性能优化、硬件交互、特权指令等场景。\n\n---\n\n## 59.1 基本语法\n\n```rust,playable\nfn main() {\n    let a: i32 = 10;\n    let b: i32 = 20;\n    let mut c: i32;\n\n    // Safety: 汇编指令正确、寄存器约束满足、无副作用破坏 Rust 不变量\n    // 前置条件: 无\n    // 不变量: 汇编不修改除输出操作数外的状态\n    // 后置条件: c = a + b\n    // 调用者责任: 确保约束正确、无副作用\n    // 违反后果: UB - 寄存器破坏、栈损坏\n    // 验证方法: 单元测试、编译器检查\n    unsafe {\n      ",
+    "length": 3618
+  },
+  {
+    "path": "src\\专题库\\127-析构检查与Pin_Drop.md",
+    "title": "第 127 章：析构检查与 Pin Drop",
+    "preview": "# 第 127 章：析构检查与 Pin Drop\n\n> **专题深度**：L3 类型系统高级\n> **前置要求**：阶段 3 完成（Pin/智能指针/生命周期）、第 16/17/19 章\n> **require**：Rust 1.0+ (dropck 稳定)、1.33+ (Pin)\n> **后续关联**：Pin Drop 约束、自引用结构体、异步 Drop\n\n---\n\n# 析构检查与 Pin Drop\n\n## 什么是 Drop Check？\n\nRust 必须确保：带析构函数的类型在 Drop 时，所有被引用的数据仍然有效。\n\n### 核心规则（简化）\n\n对于 `struct S<'a, T> { field: &'a T }` 实现 `Drop`：\n\n- **无 `#[may_dangle]`**：`'a` 必须严格长于 `S` 的生命周期\n- **有 `#[may_dangle]`**：承诺 `Drop` 不访问 `'a` 数据，允许 `'a` 短于 `S`\n\n### 泛型析构函数的约束\n\n```rust\nstruct Wrapper<'a, T: 'a> {\n    ref: &'",
+    "length": 1727
+  },
+  {
+    "path": "src\\专题库\\117-高级类型系统.md",
+    "title": "第 117 章：高级类型：DST、newtype 模式、never 类型",
+    "preview": "# 第 117 章：高级类型：DST、newtype 模式、never 类型\n\n> **本章目标**：理解动态大小类型（DST）、newtype 模式和 never 类型，掌握它们的定义与用法，能在实际程序中灵活运用这些高级类型。\n\nRust 的类型系统包含一些高级特性，如动态大小类型、newtype 模式和 never 类型，这些在构建复杂系统时非常有用。\n\n## 61.1 动态大小类型（DST）\n\n动态大小类型（Dynamically Sized Types, DST）是指在编译时大小未知的类型。最常见的例子是 `str` 和 `[T]`。\n\n```rust,playable\nfn main() {\n    let s: &str = \"hello\"; // str 是 DST\n    let arr: &[i32] = &[1, 2, 3]; // [T] 是 DST\n}\n```\n\nDST 不能单独存在，必须通过指针（如 `&str`、`&[T]`、`Box<str>`、`Box<[T]>`）使用。\n\n### Fat Pointer\n\nDST 的指针是“胖指针”，包含两个字段：\n",
+    "length": 2333
+  },
+  {
+    "path": "src\\专题库\\122-Eq与PartialEq.md",
+    "title": "第 122 章：Eq 和 PartialEq",
+    "preview": "# 第 122 章：Eq 和 PartialEq\n\n> **本章目标**：理解 `Eq` 和 `PartialEq` trait 的区别与关系，掌握 `#[derive(PartialEq, Eq)]` 的使用，理解浮点数类型为什么不实现 `Eq`，能正确为自定义类型实现或推导相等性比较。\n\n`Eq` 和 `PartialEq` 是 Rust 中用于相等性比较的两个核心 trait。理解它们的区别对于正确地在自定义类型上实现相等比较非常重要。\n\n## 132.1 PartialEq：部分相等\n\n`PartialEq` trait 定义了 `eq` 和 `ne` 方法，用于判断两个值是否相等。它适用于**可能无法比较所有值的情况**，例如浮点数的 `NaN`（非数字）与任何值（包括它自己）都不相等。\n\n```rust\npub trait PartialEq<Rhs: ?Sized = Self> {\n    fn eq(&self, other: &Rhs) -> bool;\n    fn ne(&self, other: &Rhs) -> bool { !self.eq(other) ",
+    "length": 4155
+  },
+  {
+    "path": "src\\专题库\\125-别名模型与Miri实战.md",
+    "title": "第 125 章：别名模型与 Miri 实战",
+    "preview": "# 第 125 章：别名模型与 Miri 实战\n\n> **专题深度**：L3 安全模型与工具实战\n> **前置要求**：第 20 章 Unsafe、第 17 章 Pin、Miri 基础\n> **require**：Rust 1.0+、Miri\n> **后续关联**：Unsafe 队列、自引用、FFI、Miri 自定义脚本\n\n---\n\n# 别名模型与 Miri 实战\n\n## 核心别名规则\n\nRust 的根本安全假设：**任意时刻，要么唯一可变访问，要么共享不可变访问。**\n\n```rust\n// 允许\nlet x = &mut v;  // 唯一可变\nlet y = &v;      // 共享不可变（但不能同时存在）\n\n// 禁止\nlet x = &mut v;\nlet y = &mut v;  // 同时两个可变引用 → UB\nlet x = &mut v;\nlet y = &v;      // 可变与不可变共存 → UB\n```\n\n## Stacked Borrows 模型\n\n### 核心概念\n\n| 概念 | 说明 |\n|------|------|\n| **标签** | 每个指",
+    "length": 2214
+  },
+  {
+    "path": "src\\专题库\\113-生命周期错误诊断.md",
+    "title": "第 113 章：生命周期错误",
+    "preview": "# 第 113 章：生命周期错误\n\n> **本章目标**：理解生命周期错误的常见形式，掌握“返回引用但缺乏生命周期标注”、“悬垂引用”、“结构体包含引用缺少生命周期”等错误的修复方法，能正确为函数和结构体标注生命周期，消除编译器生命周期错误。\n\n生命周期错误是 Rust 初学者最常遇到的编译错误之一。本章详细讲解常见的生命周期错误及其修复方法。\n\n## 126.1 常见生命周期错误\n\n### 错误 1：返回引用但缺乏生命周期标注（E0106）\n\n```rust\nfn longest(x: &str, y: &str) -> &str {\n    if x.len() > y.len() {\n        x\n    } else {\n        y\n    }\n}\n```\n\n编译器错误：\n\n```\nerror[E0106]: missing lifetime specifier\n  --> src/main.rs:1:55\n   |\n1  | fn longest(x: &str, y: &str) -> &str {\n   |               ---- ----  ",
+    "length": 3450
+  },
+  {
+    "path": "src\\专题库\\116-借用错误诊断.md",
+    "title": "第 116 章：重复借用错误",
+    "preview": "# 第 116 章：重复借用错误\n\n> **本章目标**：理解 Rust 借用规则，掌握“不可变借用存在时不可变借用”、“可变借用与不可变借用冲突”、“可变借用后可变借用”等重复借用错误的修复方法，理解 `RefCell<T>` 内部可变性作为替代方案，能独立解决借用检查器报错。\n\nRust 的借用规则是编译器最核心的检查之一：同一时间，要么有多个不可变引用，要么有且只有一个可变引用。违反这一规则会导致重复借用错误。本章详细讲解常见的重复借用错误及其修复方法。\n\n## 127.1 借用规则回顾\n\nRust 的借用检查器在编译期强制执行以下规则：\n\n1. **同一时间，任意一个引用都必须满足以下两者之一：**\n   - 对同一数据的任意数量的不可变引用（`&T`）\n   - 对同一数据的**恰好一个**可变引用（`&mut T`）\n\n2. **引用必须始终有效**（生命周期检查，见第 126 章）\n\n违反规则 1 会导致**重复借用错误**（通常是 E0499、E0502、E0503 等）。\n\n## 127.2 常见重复借用错误\n\n### 错误 1：不可变借用存在时进行可变修改（E050",
+    "length": 4809
+  },
+  {
+    "path": "src\\专题库\\110-String与Str.md",
+    "title": "第 110 章：String、&str 和 str",
+    "preview": "# 第 110 章：String、&str 和 str\n\n> **本章目标**：理解 `String`、`&str` 和 `str` 三种类型的区别与关系，掌握它们之间的转换方法，掌握函数参数的选择建议，能正确处理字符串所有权和借用，避免不必要的克隆和分配。\n\nRust 的字符串系统是初学者最容易混淆的部分之一。`String`、`&str` 和 `str` 三种类型看似相似，但有本质区别。本章详细讲解它们的关系、转换和使用场景。\n\n## 133.1 三种类型概览\n\n| 类型 | 所有权 | 可变性 | 存储位置 | 大小 | 常见用途 |\n|------|--------|--------|----------|------|---------|\n| `String` | 拥有 | 可变 | 堆 | 动态 | 需要修改或拥有字符串数据 |\n| `&str` | 借用 | 不可变 | 栈（引用） | 固定（2 个 usize） | 函数参数、字符串字面量、不需要修改的文本 |\n| `str` | 不可直接使用 | 不可变 | 不固定 | 动态（DST） | 字符串切片的基础类型，总是通",
+    "length": 4850
+  },
+  {
+    "path": "src\\专题库\\126-变体与类型系统高级.md",
+    "title": "第 126 章：变体与类型系统高级",
+    "preview": "# 第 126 章：变体与类型系统高级\n\n> **专题深度**：L3 类型系统高级\n> **前置要求**：阶段 2 完成（泛型/Trait/生命周期）、第 11/12/13 章\n> **require**：Rust 1.0+ (variance 稳定)\n> **后续关联**：PhantomData 变体控制、Pin 投影、FFI 类型映射\n\n---\n\n## 为什么需要变体？\n\nRust 的类型系统需要回答：`&'a T` 能否用于 `&'b T` 的位置？`Box<T>` 能否用于 `Box<U>` 的位置？\n\n变体描述**类型构造器**如何传递子类型关系。\n\n### 核心定义\n\n| 变体类型 | 记号 | 含义 | 典型例子 |\n|----------|------|------|----------|\n| **协变** | `+` | `T <: U` ⇒ `F<T> <: F<U>` | `&'a T`、`Box<T>`、`Vec<T>`、`Option<T>` |\n| **逆变** | `-` | `T <: U` ⇒ `F<U> <: F<T>` | `fn(T) -> U`",
+    "length": 2080
+  },
+  {
+    "path": "src\\专题库\\118-高级Trait模式.md",
+    "title": "第 118 章：高级 Trait：关联类型、超 Trait、默认泛型参数",
+    "preview": "# 第 118 章：高级 Trait：关联类型、超 Trait、默认泛型参数\n\n> **本章目标**：掌握 Trait 的高级特性，包括关联类型、超 Trait（supertrait）、默认泛型参数，理解它们在实际设计中的应用场景，能编写复杂的 Trait 定义与实现。\n\nTrait 是 Rust 抽象能力的核心。除了基本的方法定义，Trait 还支持更高级的特性，如关联类型、超 Trait 约束和默认泛型参数，使抽象更加灵活和强大。\n\n## 60.1 关联类型（Associated Types）\n\n关联类型允许 Trait 定义一个占位符类型，由实现者在具体实现时确定。这比泛型参数更灵活，因为实现者只需指定一次，调用者无需关心具体类型。\n\n### 基本语法\n\n```rust,playable\npub trait Iterator {\n    type Item; // 关联类型\n    \n    fn next(&mut self) -> Option<Self::Item>;\n}\n```\n\n### 使用示例\n\n```rust,playable\nstruct Counter {\n  ",
+    "length": 4130
+  },
+  {
+    "path": "src\\专题库\\123-指针体系深度.md",
+    "title": "第 123 章：裸指针、引用和智能指针",
+    "preview": "# 第 123 章：裸指针、引用和智能指针\n\n> **本章目标**：理解裸指针、`&T`/`&mut T` 引用和智能指针（`Box<T>`、`Rc<T>`、`Arc<T>` 等）的区别与用法，理解裸指针的不安全性与解引用规则，掌握三者的选择场景，能在需要时正确使用裸指针进行底层操作。\n\nRust 提供了多种方式来引用和操作内存数据。从安全的引用到不安全的裸指针，再到功能丰富的智能指针，每种方式都有其适用场景。本章详细对比三者。\n\n## 136.1 三种引用方式概览\n\n| 类型 | 安全性 | 所有权 | 可空 | 自动清理 | 常见用途 |\n|------|--------|--------|------|----------|---------|\n| `&T` / `&mut T` | 安全（编译期检查） | 借用 | 否 | 否 | 函数参数、临时访问 |\n| `*const T` / `*mut T` | 不安全（运行期自行保证） | 借用 | 是 | 否 | FFI、底层数据结构 |\n| `Box<T>` | 安全 | 拥有 | 否 | 是（Drop） | 堆分配、递归类型 ",
+    "length": 3908
+  },
+  {
+    "path": "src\\专题库\\119-高级函数与闭包.md",
+    "title": "第 119 章：高级函数与闭包",
+    "preview": "# 第 119 章：高级函数与闭包\n\n> **本章目标**：掌握函数指针、闭包的三种捕获方式（Fn、FnMut、FnOnce），理解闭包作为参数和返回值，能编写使用闭包的高阶函数。\n\n函数和闭包是 Rust 函数式编程的基础。本章深入讲解高级函数特性和闭包的进阶用法。\n\n## 62.1 函数指针\n\n函数指针是指向函数的指针，类型为 `fn`（小写）：\n\n```rust,playable\nfn add_one(x: i32) -> i32 {\n    x + 1\n}\n\nfn do_twice(f: fn(i32) -> i32, arg: i32) -> i32 {\n    f(arg) + f(arg)\n}\n\nfn main() {\n    let answer = do_twice(add_one, 5);\n    println!(\"{}\", answer); // 输出：12\n}\n```\n\n函数指针实现了 `Fn` trait，因此可以传递给期望 `Fn` 参数的函数。\n\n## 62.2 闭包的三种捕获方式\n\n闭包可以以三种方式捕获周围变量，对应三个 trait：\n\n| 捕获方式",
+    "length": 2622
+  },
+  {
+    "path": "src\\专题库\\112-常见陷阱速查表.md",
+    "title": "第 112 章：Rust 常见陷阱",
+    "preview": "# 第 112 章：Rust 常见陷阱\n\n> **本章目标**：理解 Rust 初学者和中级开发者最常遇到的陷阱，掌握每个陷阱的成因、表现和解决办法，能独立避免和诊断这些问题，编写更地道、更安全的 Rust 代码。\n\nRust 的所有权、借用检查和类型系统虽然强大，但也带来了一些特有的陷阱。本章总结最常见的陷阱及其解决办法。\n\n## 130.1 陷阱 1：移动后使用（Use After Move）\n\n```rust\nlet s1 = String::from(\"hello\");\nlet s2 = s1;  // 所有权移动\nprintln!(\"{}\", s1);  // 错误：s1 的值已被移动\n```\n\n**解决**：使用克隆（`.clone()`）或引用（`&s1`）。\n\n## 130.2 陷阱 2：不可变借用存在时可变修改\n\n```rust\nlet mut s = String::from(\"hello\");\nlet r1 = &s;\ns.push_str(\" world\");  // 错误\nprintln!(\"{}\", r1);\n```\n\n**解决**：先完成不可变引用的使用，",
+    "length": 4039
+  },
+  {
+    "path": "src\\projects\\99-生产级-web-server.md",
+    "title": "第 99 章：构建单线程 Web 服务器",
+    "preview": "# 第 99 章：构建单线程 Web 服务器\n\n**阶段**：阶段 5 - 毕业工程实战\n**专精方向**：综合\n**前置知识**：全阶段知识\n**规模**：~3000 行\n**工期**：~1-2 周\n\n## 核心需求\n构建一个生产级 Web 服务器，包含完整的工程化要素。\n\n## 架构设计\n\n```\nprojects/29-生产级-web-server/\n├── src/\n│   ├── main.rs           # 入口、配置加载\n│   ├── config.rs         # 配置管理\n│   ├── server.rs         # 核心 Server、优雅关闭\n│   ├── middleware/       # 日志、CORS、压缩、限流\n│   ├── router/           # 路由、参数提取\n│   ├── handler/          # 业务处理\n│   ├── extractor/        # 请求解析\n│   ├── response/         # 响应构建\n│   └── error.rs      ",
+    "length": 2022
+  },
+  {
+    "path": "src\\projects\\cli参数解析器.md",
+    "title": "阶段性项目：CLI 参数解析器",
+    "preview": "# 阶段性项目：CLI 参数解析器\n\n**阶段**：阶段 0 - 入门基础\n**前置知识**：第 1-6 章\n**规模**：~300 行\n**工期**：~1 天\n\n## 核心需求\n1. 支持子命令：`add`、`list`、`done`、`remove`\n2. 参数验证、帮助信息\n3. JSON/Pretty 输出选项\n4. 配置文件支持 (`~/.config/todo.toml`)\n\n## 架构设计\n\n```mermaid\ngraph TD\n    A[输入] --> B[解析器]\n    B --> C[处理器]\n    C --> D[输出]\n```\n\n## 模块划分\n\n| 模块 | 职责 | 关键类型 |\n|------|------|----------|\n| `cli` | 参数解析 | `clap::Parser` |\n| `parser` | 配置解析 | `serde::Deserialize` |\n| `processor` | 核心逻辑 | 泛型 Trait |\n| `output` | 结果输出 | `serde::Serialize` |\n\n## 验收标准\n",
+    "length": 929
+  },
+  {
+    "path": "src\\projects\\多线程文件处理器.md",
+    "title": "项目：多线程文件处理器",
+    "preview": "# 项目：多线程文件处理器\n\n**阶段**：阶段 3 - 内存与并发\n**前置知识**：第 36-49 章\n**规模**：~500 行\n**工期**：~1-2 天\n\n## 核心需求\n1. 线程池：固定大小、工作窃取\n2. 任务分发：通道 `mpsc`、`crossbeam-channel`\n3. 共享状态：`Arc<Mutex<T>>` 进度、统计\n4. 优雅关闭：信号处理、任务完成等待\n5. 进度条、错误聚合、结果汇总\n\n## 架构设计\n\n```mermaid\ngraph TD\n    A[文件列表] --> B[任务队列]\n    B --> C[线程池]\n    C --> D[工作线程 1]\n    C --> E[工作线程 2]\n    C --> F[工作线程 N]\n    D --> G[结果收集]\n    E --> G\n    F --> G\n    G --> H[结果汇总]\n    G --> I[进度条]\n```\n\n## 模块划分\n\n| 模块 | 职责 | 关键类型 |\n|------|------|----------|\n| `pool` | 线程池管理 | ",
+    "length": 1104
+  },
+  {
+    "path": "src\\projects\\专精项目组.md",
+    "title": "🎯 专精项目组",
+    "preview": "# 🎯 专精项目组\n\n## 项目目标\n\n阶段 4 专精项目组包含多个高级系统编程项目，涵盖 Unsafe Rust、异步编程、宏、FFI、性能工程等领域。学习者可根据兴趣选择一个或多个项目进行深化实践，综合运用阶段 4 所学的全部高级知识。\n\n## 前置知识\n\n- 第 33 章：Pin 与 Unpin：固定内存与自引用类型\n- 第 34 章：Unsafe Rust：五种兵器与 unsafe 块（基础）\n- 第 35 章：Future/Waker/执行器\n- 第 36 章：async/await 入门\n- 第 37 章：异步编程简介（进阶）\n- 第 38 章：宏编程\n- 第 39 章：FFI 互操作\n- 第 40 章：性能工程\n\n## 可选项目\n\n### 项目 A：自定义异步执行器\n\n实现一个最小的异步执行器，支持 `spawn`、`poll`、多任务调度。重点掌握 `Future`、`Waker`、`Pin` 的协作。\n\n**验收标准**：\n- [ ] 能够 spawn 多个异步任务并并发执行\n- [ ] 执行器能正确驱动 Future 直到完成\n- [ ] 能解释 `Pin` 在异",
+    "length": 1222
+  },
+  {
+    "path": "src\\projects\\配置解析器.md",
+    "title": "项目：配置文件解析器",
+    "preview": "# 项目：配置文件解析器\n\n**阶段**：阶段 1 - 核心建模\n**前置知识**：第 7-30 章\n**规模**：~400 行\n**工期**：~1 天\n\n## 核心需求\n1. 支持 TOML/JSON 双格式\n2. 环境变量覆盖 (`config::Config` 模式)\n3. 类型安全的配置结构\n4. 错误链：文件不存在 → 解析失败 → 类型不匹配\n5. 单元测试覆盖所有错误分支\n\n## 架构设计\n\n```mermaid\ngraph TD\n    A[配置文件] --> B[解析器]\n    B --> C[验证器]\n    C --> D[配置对象]\n    E[环境变量] --> B\n```\n\n## 模块划分\n\n| 模块 | 职责 | 关键类型 |\n|------|------|----------|\n| `config` | 配置结构定义 | `serde::Deserialize` |\n| `parser` | 文件解析 | `toml`/`serde_json` |\n| `validator` | 验证逻辑 | `thiserror` |\n| `loader` | 加载",
+    "length": 963
+  },
+  {
+    "path": "src\\projects\\通用数据处理库.md",
+    "title": "项目：通用数据处理库",
+    "preview": "# 项目：通用数据处理库\n\n**阶段**：阶段 2 - 核心抽象\n**前置知识**：第 31-35 章\n**规模**：~500 行\n**工期**：~1-2 天\n\n## 核心需求\n1. `Processor<T>` Trait 定义处理接口\n2. 泛型管道 `Pipeline<I, O, P: Processor<I, O>>`\n3. 生命周期管理：零拷贝处理\n4. 组合器：`map`、`filter`、`fold`\n6. 单元测试：多种 Processor 实现\n\n## 架构设计\n\n```mermaid\ngraph TD\n    A[输入数据] --> B[Pipeline]\n    B --> C[Processor 1]\n    C --> D[Processor 2]\n    D --> E[输出结果]\n```\n\n## 模块划分\n\n| 模块 | 职责 | 关键类型 |\n|------|------|----------|\n| `trait` | Processor Trait 定义 | `Processor<I, O>` |\n| `pipeline` | 管道组合 | `Pipe",
+    "length": 1042
+  },
+  {
+    "path": "src\\projects\\98-链表实现.md",
+    "title": "第 98 章：我们到底需不需要链表",
+    "preview": "# 第 98 章：我们到底需不需要链表\n\n**阶段**：阶段 5 - 毕业工程实战\n**专精方向**：Unsafe\n**前置知识**：全阶段知识\n**规模**：~2000 行\n**工期**：~1-2 周\n\n## 核心需求\n从栈实现演进到生产级 Unsafe 双向队列，完整演示 Rust 链表实现的演进路径。\n\n## 演进路径\n\n```\nprojects/28-链表实现/\n├── v1-栈实现/           # 栈上链表、Box\n├── v2-Box实现/          # Box<T> 单向\n├── v3-Rc实现/           # Rc<RefCell> 共享\n├── v4-Unsafe实现/       # 裸指针、Miri\n├── v5-双向队列/         # 双向、Pin\n└── v6-生产级/           # 完整 API、基准\n```\n\n每版本：独立 Cargo 项目、完整测试、Miri 通过\n\n## v1 栈实现 - 栈上链表\n- 使用 `Option<Box<Node>>` 实现单向链表\n- 理解所有权和 Box 的基本用法\n\n## ",
+    "length": 1321
+  },
+  {
+    "path": "src\\24-ffi-与-c-c-互操作基础\\75-ffi-简介.md",
+    "title": "第 75 章：FFI 简介：为何需要与 C/C++ 互操作",
+    "preview": "# 第 75 章：FFI 简介：为何需要与 C/C++ 互操作\n\n> **本章深度**：L1 基础认知\n> **前置要求**：第 58 章 Unsafe Rust 基础\n> **require**：Rust 1.0+ (FFI 稳定)\n> **后续关联**：第 103 章 extern \"C\"、第 104 章基本类型互操作\n\n---\n\nFFI（Foreign Function Interface，外函数接口）是指一种编程语言调用另一种编程语言编写的函数的机制。Rust 通过 FFI 可以与 C/C++ 等语言编写的代码互操作。\n\n---\n\n## 102.1 为什么需要 FFI\n\n尽管 Rust 是一门功能完整的语言，但在实际开发中，仍然需要与其他语言的代码交互，主要原因包括：\n\n1. **现有代码库**：许多成熟的库是用 C/C++ 编写的，如 OpenSSL、libcurl、zlib 等\n2. **系统 API**：操作系统的系统调用和库函数通常是用 C 语言提供的\n3. **性能关键代码**：某些性能关键部分可能需要用 C/C++ 手动优化\n4. **生态兼容**：需要与其他语言编",
+    "length": 2840
+  },
+  {
+    "path": "src\\24-ffi-与-c-c-互操作基础\\79-跨语言内存管理.md",
+    "title": "第 79 章：跨语言内存管理基础：所有权转移与释放",
+    "preview": "# 第 79 章：跨语言内存管理基础：所有权转移与释放\n\n> **本章深度**：L2 核心机制\n> **前置要求**：第 104 章基本类型互操作、第 58 章 Unsafe Rust\n> **require**：Rust 1.0+ (FFI 稳定)\n> **后续关联**：第 110 章复杂数据结构、第 111 章 FFI 安全抽象\n\n---\n\n## 106.1 内存管理的挑战\n\n跨语言互操作时，内存管理是最关键的问题之一：\n\n1. **谁负责释放内存**：Rust 分配的内存，C 代码能否释放？反之亦然？\n2. **所有权转移**：跨语言传递指针时，谁拥有所有权？\n3. **生命周期**：跨语言共享数据时，如何确保数据在使用期间始终有效？\n\n---\n\n## 106.2 内存管理规则\n\n### 规则 1：谁分配谁释放\n\n```rust,playable\n// Rust 分配，Rust 释放\nlet s = String::from(\"hello\");\nlet ptr = s.as_ptr();\nlet len = s.len();\n// 注意：s 不能在这里释放，因为 ptr 还在使用",
+    "length": 2997
+  },
+  {
+    "path": "src\\24-ffi-与-c-c-互操作基础\\76-extern-c.md",
+    "title": "第 76 章：extern \"C\" 与基本函数调用",
+    "preview": "# 第 76 章：extern \"C\" 与基本函数调用\n\n> **本章深度**：L2 核心机制\n> **前置要求**：第 102 章 FFI 简介\n> **require**：Rust 1.0+ (FFI 稳定)\n> **后续关联**：第 104 章基本类型互操作、第 105 章unsafe 块\n\n---\n\n## 103.1 extern \"C\" 语法\n\n使用 `extern \"C\"` 块声明外部函数，指定使用 C 语言调用约定：\n\n```rust\nextern \"C\" {\n    fn abs(input: i32) -> i32;\n    fn sqrt(x: f64) -> f64;\n    fn puts(s: *const u8);\n}\n```\n\n### extern 块安全契约\n\n```rust\n/// # Safety\n/// ## 前置条件\n/// - 外部函数签名与 C 端完全匹配（参数类型、返回类型、调用约定）\n/// - 参数值满足 C 函数的前置条件（如非空指针、有效范围）\n/// - C 函数无副作用破坏 Rust 不变量（如不修改不可变数据）\n/// ## ",
+    "length": 2836
+  },
+  {
+    "path": "src\\24-ffi-与-c-c-互操作基础\\77-基本类型互操作.md",
+    "title": "第 77 章：基本类型互操作：整数、浮点数、布尔值、指针",
+    "preview": "# 第 77 章：基本类型互操作：整数、浮点数、布尔值、指针\n\n> **本章深度**：L2 核心机制\n> **前置要求**：第 105 章 FFI unsafe 块\n> **require**：Rust 1.0+ (FFI 稳定)\n> **后续关联**：第 106 章跨语言内存管理、第 110 章复杂数据结构\n\n---\n\n## 104.1 基本类型对应表\n\n| Rust 类型 | C 类型 | 说明 |\n|-----------|--------|------|\n| `i8` | `signed char` | 有符号 8 位整数 |\n| `u8` | `unsigned char` | 无符号 8 位整数 |\n| `i16` | `short` | 有符号 16 位整数 |\n| `u16` | `unsigned short` | 无符号 16 位整数 |\n| `i32` | `int` | 有符号 32 位整数 |\n| `u32` | `unsigned int` | 无符号 32 位整数 |\n| `i64` | `long long` | 有符号 64 位整数 |\n| `u64`",
+    "length": 3135
+  },
+  {
+    "path": "src\\24-ffi-与-c-c-互操作基础\\78-ffi-unsafe块.md",
+    "title": "第 78 章：不安全代码与 FFI：unsafe 块与 extern 函数",
+    "preview": "# 第 78 章：不安全代码与 FFI：unsafe 块与 extern 函数\n\n> **本章深度**：L2 核心机制\n> **前置要求**：第 58 章 Unsafe Rust、第 51 章 Pin\n> **require**：Rust 1.0+ (FFI 稳定)\n> **后续关联**：第 106 章跨语言内存管理、第 111 章 FFI 安全抽象\n\n---\n\n## 105.1 unsafe 块\n\n所有 FFI 调用都必须包裹在 `unsafe` 块中，因为编译器无法验证外部代码的安全性：\n\n```rust,playable\nextern \"C\" {\n    fn abs(input: i32) -> i32;\n}\n\nfn main() {\n    // Safety: abs 是 C 标准库函数，输入 -5 在有效范围内\n    // 前置条件: 输入在 i32 范围内，非 INT_MIN\n    // 不变量: C 库保证 abs 行为符合标准\n    // 后置条件: 返回非负 i32\n    // 调用者责任: 输入非 INT_MIN（避免溢出 UB）\n    // 违反后果",
+    "length": 3236
+  },
+  {
+    "path": "src\\00-阶段0-入门基础\\2-变量类型函数控制流.md",
+    "title": "第 2 章：变量、类型、函数、控制流",
+    "preview": "# 第 2 章：变量、类型、函数、控制流\n\n> **本章深度**：L1 基础语法\n> **前置要求**：第 1 章 安装 Rust 与工具链\n> **require**：Rust 1.0+\n> **后续关联**：第 3 章 所有权与移动语义\n\n---\n\n## Problem：为什么需要变量、类型、函数、控制流？\n\n### 核心痛点：程序的基本构建块\n\n| 概念 | 作用 | 缺失后果 |\n|------|------|----------|\n| 变量 | 存储数据、延迟绑定 | 无法保存中间结果 |\n| 类型系统 | 编译期约束、内存布局 | 运行时错误、内存不安全 |\n| 函数 | 代码复用、抽象边界 | 代码重复、难以维护 |\n| 控制流 | 程序逻辑分支、循环 | 只能写线性脚本 |\n\n### 如果没有这些基础设施会怎样？\n\n- 无法表达复杂业务逻辑\n- 代码无法复用，维护成本极高\n- 类型安全无从谈起，运行时崩溃频发\n\n---\n\n## Motivation：设计动机\n\n### 设计目标\n\n1. **类型安全**：编译期捕获尽可能多的错误\n2. **零成本抽象**：高级抽象不带来",
+    "length": 3521
+  },
+  {
+    "path": "src\\00-阶段0-入门基础\\5-slice与字符串视图.md",
+    "title": "第 5 章：Slice 与字符串视图",
+    "preview": "# 第 5 章：Slice 与字符串视图\n\n> **本章深度**：L1 语法与抽象\n> **前置要求**：第 4 章 借用与引用规则\n> **require**：Rust 1.0+\n> **后续关联**：第 16 章 Cell/RefCell、第 17 章 Pin/Unpin、第 25 章 宏编程\n\n---\n\n## Problem：为什么需要 Slice？\n\n### 核心痛点：避免拷贝的统一借用抽象\n\n| 场景 | 如果没有 Slice | 后果 |\n|------|----------------|------|\n| 截取字符串前 10 字符 | `s[..10].to_string()` 深拷贝 | 性能下降、内存分配 |\n| 处理数组/向量的一部分 | 手动传递指针+长度 | 易出错、不统一 |\n| 函数接受\"任意连续序列\" | 需要泛型或多个重载 | 代码重复、不灵活 |\n\n### 如果没有 Slice 会怎样？\n\n- 无法零成本地表示\"连续序列的一部分\"\n- 必须在拷贝、裸指针、复杂泛型间妥协\n- 无法统一处理 `String`、`&str`、`Vec<T>`、`&[T]`、",
+    "length": 3246
+  },
+  {
+    "path": "src\\00-阶段0-入门基础\\3-所有权与移动语义.md",
+    "title": "第 3 章：所有权与移动语义",
+    "preview": "# 第 3 章：所有权与移动语义\n\n> **本章深度**：L2 核心机制\n> **前置要求**：第 2 章 变量、类型、函数、控制流\n> **require**：Rust 1.0+\n> **后续关联**：第 4 章 借用与引用规则、第 15 章 Rc/Arc/Weak、第 17 章 Pin/Unpin\n\n---\n\n## Problem：为什么需要所有权？\n\n### 核心痛点：手动内存管理 vs GC 的两难\n\n| 方案 | 优势 | 致命缺陷 |\n|------|------|----------|\n| C/C++ 手动 malloc/free | 完全控制、零开销 | 易忘记释放(泄漏)、双重释放、释放后使用、数据竞争 |\n| Java/Go/Python GC | 内存安全、开发效率 | 停顿不可控、内存占用高、不适合实时/嵌入式 |\n\n### 如果没有所有权会怎样？\n\n- 编译器无法在编译期确定谁负责释放内存\n- 必须依赖运行时 GC 或程序员手动管理\n- 无法实现\"无 GC、无数据竞争、零成本抽象\"三大目标同时达成\n\n---\n\n## Motivation：所有权的设计动机\n\n#",
+    "length": 2710
+  },
+  {
+    "path": "src\\00-阶段0-入门基础\\4-借用与引用规则.md",
+    "title": "第 4 章：借用与引用规则",
+    "preview": "# 第 4 章：借用与引用规则\n\n> **本章深度**：L2 核心机制\n> **前置要求**：第 3 章 所有权与移动语义\n> **require**：Rust 1.0+ (NLL 自 1.36 稳定)\n> **后续关联**：第 5 章 Slice 与字符串视图、第 16 章 Cell/RefCell、第 17 章 Pin/Unpin\n\n---\n\n## Problem：为什么需要借用？\n\n### 核心痛点：所有权转移的代价\n\n| 场景 | 如果只能用所有权转移 | 后果 |\n|------|---------------------|------|\n| 函数读取数据 | 每次调用需所有权转移，返回时再转回 | 极其繁琐、性能开销大、代码啰嗦 |\n| 多处读取同一数据 | 需要 clone 深拷贝 | 性能下降、内存占用高 |\n| 临时修改数据 | 需要拿走所有权、修改完再归还 | 极其不便、易出错 |\n\n### 如果没有借用会怎样？\n\n- 每次函数调用都要转移所有权，再用元组返回 `(data, result)` — 极其繁琐\n- 无法实现\"只读访问\"，被迫深拷贝或所有权转移\n- 无法",
+    "length": 3612
+  },
+  {
+    "path": "src\\00-阶段0-入门基础\\1-安装-rust与工具链.md",
+    "title": "第 1 章：安装 Rust (rustup)",
+    "preview": "# 第 1 章：安装 Rust (rustup)\n\n> **本章目标**：在你的机器上安装 Rust 工具链，验证 `rustc` 和 `cargo` 可用，了解 `rustup` 管理多个工具链版本的基本方式，并能阅读本地标准库文档。\n\nRust 的编译器和包管理器是随 `rustup` 一起安装的。`rustup` 是 Rust 的官方工具链管理器，类似于其他语言中的版本管理工具（如 Node.js 的 nvm、Python 的 pyenv），它可以同时安装和切换多个 Rust 版本（稳定版、Beta、夜间），并方便地升级或卸载。\n\n## 1.1 为什么使用 rustup\n\nRust 语言本身在快速演进，新特性会先在夜间 版本中推出，经过一段时间的测试后进入稳定版。直接下载单一的 `rustc` 二进制文件会导致你难以及时跟进更新，也无法在不同项目之间切换工具链。`rustup` 解决了这个问题：\n\n- 可一次安装多个工具链（如 `stable`、`beta`、`nightly`），并随时切换\n- 可为不同的项目指定不同的默认工具链\n- 可一键更新所有已安装的工具链\n- 自带标准库",
+    "length": 2693
+  },
+  {
+    "path": "src\\27-性能分析与优化进阶\\95-内存分配器.md",
+    "title": "第 95 章：内存分配器",
+    "preview": "# 第 95 章：内存分配器\n\n> **本章目标**：理解 Rust 内存分配器的工作原理，掌握 jemalloc、mimalloc 等替代分配器的使用，理解内存分配的开销，能在需要时替换默认分配器以提升性能。\n\n内存分配是程序性能的重要组成部分。Rust 默认使用系统分配器，但在某些场景下，替换为更高效的分配器可以提升性能。\n\n## 122.1 默认分配器\n\nRust 默认使用操作系统提供的内存分配器（Linux 上通常是 glibc 的 malloc，Windows 上是 HeapAlloc）。\n\n默认分配器的特点：\n- 通用性好，适合大多数场景\n- 在多线程场景下可能存在锁竞争\n- 分配和释放开销相对较高\n\n## 122.2 jemalloc\n\njemalloc 是 Facebook 开发的高性能内存分配器，专为多线程场景优化。\n\n### 使用 jemalloc\n\n在 `Cargo.toml` 中添加：\n\n```toml\n[dependencies]\njemallocator = \"0.5\"\n```\n\n在 `src/main.rs` 或 `src/lib.rs` 中添加：\n\n``",
+    "length": 1505
+  },
+  {
+    "path": "src\\27-性能分析与优化进阶\\97-编译速度提升.md",
+    "title": "第 97 章：编译速度提升",
+    "preview": "# 第 97 章：编译速度提升\n\n> **本章目标**：理解 Rust 编译缓慢的原因，掌握加快编译速度的方法，掌握增量编译、代码生成单元等配置，能优化大型 Rust 项目的编译速度。\n\nRust 编译速度慢是开发者常见的抱怨。本章介绍加快 Rust 编译速度的方法和技巧。\n\n## 124.1 为什么 Rust 编译慢\n\nRust 编译慢的主要原因：\n\n1. **强类型系统**：编译器需要进行大量类型推断和检查\n2. **泛型单态化**：每个泛型类型组合都要生成专门的代码\n3. **宏展开**：过程宏在编译期执行，开销较大\n4. **LLVM 优化**：LLVM 后端优化耗时较长\n5. **依赖树深**：依赖库越多，编译时间越长\n\n## 124.2 加快编译的方法\n\n### 1. 增量编译\n\n增量编译只重新编译发生变化的模块：\n\n```toml\n[profile.dev]\nincremental = true\n```\n\n### 2. 减少代码生成单元\n\n```toml\n[profile.dev]\ncodegen-units = 1\n```\n\n### 3. 使用 thinner LTO\n",
+    "length": 1533
+  },
+  {
+    "path": "src\\27-性能分析与优化进阶\\94-堆与栈.md",
+    "title": "第 94 章：堆与栈",
+    "preview": "# 第 94 章：堆与栈\n\n> **本章目标**：理解 Rust 中栈和堆的区别，掌握各种数据类型的存储位置，理解所有权与栈/堆的关系，能做出明智的内存布局决策。\n\nRust 程序的数据存储在栈（Stack）或堆（Heap）上。理解两者的区别对于编写高性能 Rust 代码至关重要。\n\n## 121.1 栈（Stack）\n\n栈是后进先出（LIFO）的数据结构，存储在内存的栈区域。\n\n### 特点\n\n- 分配和释放极快（只需移动栈指针）\n- 大小固定，编译时确定\n- 自动管理，变量超出作用域自动释放\n- 适合存储固定大小的数据\n\n### 适合存储的数据\n\n- 基本类型（i32、f64、bool、char 等）\n- 引用（&T、&mut T）\n- 元组（所有元素都在栈上）\n- 结构体（所有字段都在栈上）\n\n```rust,playable\nfn main() {\n    let x = 5;           // 栈上\n    let y = &x;          // 引用，栈上\n    let t = (1, 2.0);    // 元组，栈上\n}\n```\n\n## 121.2 堆",
+    "length": 1904
+  },
+  {
+    "path": "src\\27-性能分析与优化进阶\\93-cpu缓存.md",
+    "title": "第 93 章：CPU 缓存性能优化",
+    "preview": "# 第 93 章：CPU 缓存性能优化\n\n> **本章目标**：理解 CPU 缓存层级，掌握缓存行、缓存命中率概念，理解缓存友好的数据布局，能编写缓存友好的代码提升性能。\n\nCPU 缓存是弥补 CPU 与内存速度差异的关键。理解缓存工作原理并编写缓存友好的代码，可以显著提升程序性能。\n\n## 120.1 缓存层级\n\n现代 CPU 通常有多级缓存：\n\n| 缓存级别 | 容量 | 访问延迟 | 说明 |\n|---------|------|---------|------|\n| L1 | 32-64 KB | ~1 ns | 每个核心独享，最快 |\n| L2 | 256 KB - 1 MB | ~3-10 ns | 每个核心独享 |\n| L3 | 8-64 MB | ~10-40 ns | 多个核心共享 |\n| 内存 | GB 级 | ~60-100 ns | 主内存，最慢 |\n\n## 120.2 缓存命中率\n\n缓存命中率（Cache Hit Rate）是指从缓存中获取数据的次数占总访问次数的比例。命中率越高，性能越好。\n\n## 120.3 缓存友好的数据布局\n\n### 数组 vs 链表\n",
+    "length": 1754
+  },
+  {
+    "path": "src\\27-性能分析与优化进阶\\92-clone-copy.md",
+    "title": "第 92 章：Clone 与 Copy",
+    "preview": "# 第 92 章：Clone 与 Copy\n\n> **本章目标**：理解 Clone 与 Copy trait 的区别与用法，掌握何时使用 Clone、何时使用 Copy，能正确为自定义类型实现这两个 trait，避免不必要的克隆开销。\n\nRust 中值的复制主要通过两种机制实现：`Clone` trait 和 `Copy` trait。理解它们的区别对于编写高性能代码至关重要。\n\n## 119.1 Copy trait\n\n`Copy` 标记类型的值在赋值或作为函数参数时会被按位拷贝，原变量仍然可用：\n\n```rust,playable\nfn main() {\n    let x = 5;\n    let y = x; // i32 实现 Copy，x 仍然有效\n    println!(\"{} {}\", x, y); // 5 5\n}\n```\n\n实现 `Copy` 的类型：所有标量类型（整数、浮点数、布尔值、字符）、元组（所有元素都实现 `Copy`）、不可变引用 `&T`。\n\n### 条件\n\n实现 `Copy` 的类型必须先实现 `Clone`，且所有字段都必须实现 `Copy`：",
+    "length": 2073
+  },
+  {
+    "path": "src\\27-性能分析与优化进阶\\96-编译优化-llvm-lto-pgo.md",
+    "title": "第 96 章：编译优化：LLVM、LTO、PGO",
+    "preview": "# 第 96 章：编译优化：LLVM、LTO、PGO\n\n> **本章目标**：理解 Rust 编译过程，掌握 LLVM 优化级别，掌握 LTO（链接时优化）和 PGO（性能导向优化）的使用，能为发布版本配置优化选项以提升运行性能。\n\nRust 使用 LLVM 作为后端编译器，编译过程涉及多个阶段。理解编译优化选项可以帮助生成更高效的二进制文件。\n\n## 123.1 Rust 编译流程\n\nRust 源码 → MIR（中间表示）→ LLVM IR → 机器码 → 可执行文件\n\n每个阶段都有优化机会，其中 LLVM 阶段是最关键的。\n\n## 123.2 优化级别\n\nRust 通过 `Cargo.toml` 的 `[profile]` 部分配置优化级别：\n\n```toml\n[profile.release]\nopt-level = 3  # 最高优化级别\n```\n\n### 优化级别说明\n\n| 级别 | 说明 | 适用场景 |\n|------|------|---------|\n| 0 | 无优化 | 调试构建 |\n| 1 | 基础优化 | 平衡编译速度和性能 |\n| 2 | 标准优化 | 默认",
+    "length": 1805
+  },
+  {
+    "path": "src\\27-性能分析与优化进阶\\91-move语义.md",
+    "title": "第 91 章：move 语义深入",
+    "preview": "# 第 91 章：move 语义深入\n\n> **本章目标**：深入理解 Rust 的 move 语义，掌握移动与拷贝的区别，理解什么时候发生移动，能编写避免不必要克隆的代码。\n\nRust 的所有权系统基于 move 语义：当变量的所有权转移给另一个变量时，原变量失效。理解 move 语义对于编写高效 Rust 代码至关重要。\n\n## 118.1 Move 语义基础\n\n```rust,playable\nfn main() {\n    let s1 = String::from(\"hello\");\n    let s2 = s1; // 所有权移动到 s2\n    \n    // println!(\"{}\", s1); // 错误：s1 已被移动\n    println!(\"{}\", s2); // 正确\n}\n```\n\n## 118.2 什么会发生移动\n\n1. 变量赋值：`let y = x;`\n2. 函数参数传递：`func(x);`\n3. 函数返回值：返回值的所有权移动给调用者\n\n## 118.3 Copy trait\n\n实现 `Copy` trait 的类型会发生按位拷贝而不是移动：",
+    "length": 1186
+  },
+  {
+    "path": "src\\27-性能分析与优化进阶\\90-字符串性能.md",
+    "title": "第 90 章：字符串操作性能",
+    "preview": "# 第 90 章：字符串操作性能\n\n> **本章目标**：理解 Rust 字符串类型的性能差异，掌握字符串拼接、搜索、分割等操作的性能特点，能编写高效的字符串处理代码。\n\n字符串处理是许多程序的常见操作，但不当的字符串处理会导致性能问题。本章讲解 Rust 字符串类型的性能特点及优化方法。\n\n## 117.1 String vs &str\n\n| 操作 | String | &str |\n|------|--------|------|\n| 创建 | 堆分配 | 零分配（指向现有数据）|\n| 修改 | 可变 | 不可变 |\n| 传递 | 移动所有权 | 借用，零开销 |\n\n### 建议\n\n函数参数优先接受 `&str`，避免不必要的 `String` 分配：\n\n```rust,playable\n// 不推荐\nfn process(s: String) {}\n\n//推荐\nfn process(s: &str) {}\n```\n\n## 117.2 字符串拼接\n\n### `+` 运算符\n\n`+` 运算符会移动左操作数的所有权：\n\n```rust,playable\nlet s1 = String:",
+    "length": 1605
+  },
+  {
+    "path": "src\\27-性能分析与优化进阶\\89-内存布局.md",
+    "title": "第 89 章：内存布局与数据局部性：结构体排列、缓存行",
+    "preview": "# 第 89 章：内存布局与数据局部性：结构体排列、缓存行\n\n> **本章目标**：理解内存布局对性能的影响，掌握结构体字段排列对缓存命中率的影响，了解缓存行（Cache Line）概念，能编写缓存友好的代码。\n\n内存布局直接影响程序的缓存命中率，从而对性能产生重大影响。本章讲解结构体内存布局、缓存行概念，以及如何编写缓存友好的代码。\n\n## 116.1 缓存行（Cache Line）\n\n现代 CPU 从内存加载数据时，不是按字节加载，而是按缓存行（Cache Line）加载。典型的缓存行大小是 64 字节。\n\n```rust,playable\nfn main() {\n    // 假设缓存行大小为 64 字节\n    let arr = [0i32; 16]; // 16 * 4 = 64 字节，正好一个缓存行\n}\n```\n\n当访问数组的第一个元素时，整个缓存行（64 字节）都会被加载到缓存中。如果随后访问同一缓存行内的其他元素，可以直接从缓存中读取，速度极快。\n\n## 116.2 结构体内存布局\n\n结构体字段的排列顺序会影响缓存利用率。Rust 编译器会自动对结构体字段进行排列以减",
+    "length": 2116
+  },
+  {
+    "path": "src\\04-阶段4-高级系统编程\\62-帧解析.md",
+    "title": "第 62 章：解析数据帧",
+    "preview": "# 第 62 章：解析数据帧\n\n> **本章目标**：理解网络协议中数据帧的概念，掌握基于长度前缀和分隔符的帧解析方法，掌握使用 `tokio::io::BytesMut` 和 `tokio::util::codec` 处理字节流，能编写能正确处理 TCP 粘包/半包的帧解析器。\n\n在 TCP 网络编程中，数据是以字节流形式传输的，没有天然的消息边界。可能出现**粘包**（多个消息粘在一起）和**半包**（一个消息被拆分到多个 TCP 段）问题。需要通过帧解析（Framing）从字节流中恢复完整的消息边界。\n\n## 96.1 帧解析的两种常见方式\n\n### 方式 1：长度前缀（Length-delimited）\n\n每个消息前加一个固定长度的长度字段，表示消息体的字节数。接收方先读取长度字段，再根据长度读取完整消息体。\n\n```\n[长度: 4字节][消息体: N字节][长度: 4字节][消息体: M字节]...\n```\n\n### 方式 2：分隔符（Delimiter-based）\n\n每个消息后加一个特殊分隔符（如换行符 `\\n` 或空字节 `\\0`）。接收方读取直到遇到分隔符为止。\n\n`",
+    "length": 3757
+  },
+  {
+    "path": "src\\04-阶段4-高级系统编程\\63-select多路复用.md",
+    "title": "第 63 章：select",
+    "preview": "# 第 63 章：select\n\n> **本章目标**：掌握 `tokio::select!` 宏的使用，理解等待多个 Future 中最先完成一个的机制，掌握 `select!` 中的分支模式、超时处理、取消处理，能编写使用 `select!` 实现并发竞态和超时控制的程序。\n\n`tokio::select!` 宏用于等待多个异步操作中**最先完成**的一个，处理其结果，其余操作被取消。它是实现超时控制、竞态处理和事件驱动编程的重要工具。\n\n## 98.1 select! 基本语法\n\n```rust,playable\nuse tokio::select;\n\nasync fn task_a() -> i32 {\n    tokio::time::sleep(tokio::time::Duration::from_millis(100)).await;\n    1\n}\n\nasync fn task_b() -> i32 {\n    tokio::time::sleep(tokio::time::Duration::from_millis(200)).await;\n    2\n}\n\n#[t",
+    "length": 4983
+  },
+  {
+    "path": "src\\04-阶段4-高级系统编程\\61-优雅关闭.md",
+    "title": "第 61 章：优雅的关闭",
+    "preview": "# 第 61 章：优雅的关闭\n\n> **本章目标**：理解异步程序中优雅关闭的概念，掌握使用 `tokio::signal` 捕获 Ctrl-C 信号，掌握 `tokio::select!` 结合信号处理实现任务取消，理解资源清理时机，能编写支持优雅关闭的异步服务器程序。\n\n优雅关闭（Graceful Shutdown）是指异步程序在收到终止信号后，不立即强制退出，而是先停止接受新任务、等待正在处理的任务完成、释放资源，然后再退出。\n\n## 100.1 捕获信号：tokio::signal\n\nTokio 提供 `tokio::signal` 模块用于捕获操作系统信号：\n\n```rust,playable\nuse tokio::signal;\n\nasync fn wait_for_shutdown() {\n    let ctrl_c = async {\n        signal::ctrl_c().await.expect(\"failed to listen for ctrl_c\");\n        println!(\"收到 Ctrl-C\");\n    };\n\n    #[cfg",
+    "length": 4721
+  },
+  {
+    "path": "src\\04-阶段4-高级系统编程\\53-async-await入门.md",
+    "title": "第 53 章：async/await 入门",
+    "preview": "# 第 53 章：async/await 入门\n\n> **本章目标**：理解异步编程的概念与必要性，掌握同步阻塞与异步非阻塞的区别，掌握 async/await 语法的基本用法，理解 Future 基本概念，掌握 Tokio 运行时的使用，能编写简单的异步 Rust 程序。\n\n异步编程是 Rust 处理高并发 I/O 密集型任务的重要方式。本章介绍为什么需要异步编程，以及 async/await 语法的基本使用。\n\n---\n\n## 24.1 同步阻塞模型的局限\n\n在传统的同步阻塞模型中，每个线程处理一个任务，当任务需要等待 I/O（如网络请求、文件读取、数据库查询）时，线程会被阻塞，CPU 无法执行其他工作。\n\n```rust\n// 同步阻塞示例：每个请求占用一个线程，等待 I/O 时线程空闲\nfn handle_request(request: Request) {\n    let data = read_from_database(&request); // 阻塞，线程等待\n    let response = process(data);\n    send_response(re",
+    "length": 3486
+  },
+  {
+    "path": "src\\04-阶段4-高级系统编程\\64-tokio实战.md",
+    "title": "第 64 章：Tokio 概览",
+    "preview": "# 第 64 章：Tokio 概览\n\n> **本章目标**：理解 Redis 场景下使用 Tokio 异步运行时的方式，掌握在 Redis 客户端实现中如何使用 `#[tokio::main]`、`tokio::spawn`、`tokio::net::TcpStream` 等基础原语，能编写基于 Tokio 的 Redis 客户端程序。\n\nTokio 的基础概念已在第 80 章（Tokio 运行时概览）详细介绍。本章侧重于在 Redis 客户端实战场景中使用 Tokio 的方式。\n\n## 90.1 Redis 场景下的 Tokio 使用\n\nRedis 客户端是一个典型的异步网络应用：需要建立 TCP 连接、异步读写 RESP 协议数据、处理多个并发命令。Tokio 提供了构建这类客户端所需的全部基础设施。\n\n本章复用第 80 章介绍的 Tokio 基础知识：\n- `#[tokio::main]`：标记异步 main 函数（第 80.2 节）\n- `tokio::spawn`：创建独立异步任务（第 80.4 节）\n- `tokio::net::TcpStream`：异步 TCP 连接（第",
+    "length": 2770
+  },
+  {
+    "path": "src\\04-阶段4-高级系统编程\\59-消息传递.md",
+    "title": "第 59 章：消息传递",
+    "preview": "# 第 59 章：消息传递\n\n> **本章目标**：理解异步环境下基于消息传递的并发模型，掌握 `tokio::sync::mpsc` 通道的创建、`send` 与 `recv` 方法，理解多生产者单消费者模式，能编写使用通道进行异步任务间通信的程序。\n\n消息传递是异步并发编程中“通过通信来共享内存，而不是通过共享内存来通信”的核心模式。Tokio 提供了异步版本的多生产者单消费者（mpsc）通道，适合在异步任务间传递数据。\n\n## 94.1 tokio::sync::mpsc 通道\n\n`tokio::sync::mpsc` 提供异步通道，发送端（`Sender`）可克隆以支持多生产者，接收端（`Receiver`）只能有一个。\n\n```rust,playable\nuse tokio::sync::mpsc;\nuse tokio::task;\n\n#[tokio::main]\nasync fn main() {\n    let (tx, mut rx) = mpsc::channel::<String>(32);\n\n    // 克隆发送端用于多生产者\n    let tx1 = tx.",
+    "length": 3595
+  },
+  {
+    "path": "src\\04-阶段4-高级系统编程\\57-任务创建.md",
+    "title": "第 57 章：创建异步任务",
+    "preview": "# 第 57 章：创建异步任务\n\n> **本章目标**：理解 Tokio 异步任务的创建与生命周期，掌握 `tokio::spawn`、`JoinHandle` 的使用，理解异步任务与线程的区别，掌握任务间的数据共享与所有权转移，能编写使用多个异步任务并发处理请求的程序。\n\nTokio 的异步任务是轻量级的并发执行单元，比操作系统线程更轻（只占用几百字节内存）。本章详细讲解如何创建和管理异步任务。\n\n## 92.1 什么是异步任务\n\n异步任务（Task）是 Tokio 运行时调度的基本单位。一个任务是一个 `Future`，被执行器驱动反复调用 `poll()` 直到完成。\n\n与操作系统线程相比：\n- 任务更轻量（几百字节 vs 几 MB 栈内存）\n- 可在单个线程上运行成千上万个任务\n- 任务切换不需要内核介入，开销更低\n- 任务可以在多个线程间迁移（多线程运行时）\n\n## 92.2 tokio::spawn 创建任务\n\n`tokio::spawn` 在 Tokio 运行时上创建一个独立的异步任务：\n\n```rust,playable\nuse tokio::task::JoinHan",
+    "length": 3263
+  },
+  {
+    "path": "src\\04-阶段4-高级系统编程\\58-共享状态.md",
+    "title": "第 58 章：共享状态",
+    "preview": "# 第 58 章：共享状态\n\n> **本章目标**：理解异步环境下多任务共享可变状态的挑战，掌握 `Arc<Mutex<T>>` 和 `Arc<RwLock<T>>` 的使用，理解异步锁与同步锁的区别，能编写多个异步任务安全共享和修改数据的程序。\n\n在异步程序中，多个任务可能需要共享和修改同一数据。由于异步任务可能在不同线程间移动，共享数据必须满足 `Send + Sync`。本章介绍如何使用 `Arc<Mutex<T>>` 和 `Arc<RwLock<T>>` 实现线程安全的共享状态。\n\n## 93.1 共享状态的挑战\n\n异步任务之间共享数据面临两个问题：\n\n1. **所有权**：多个任务需要共享同一数据，需要 `Arc`（原子引用计数）实现多所有权\n2. **可变访问**：多个任务需要修改数据，需要 `Mutex` 或 `RwLock` 实现互斥访问\n\n组合使用 `Arc<Mutex<T>>` 或 `Arc<RwLock<T>>` 即可实现多任务共享可变数据。\n\n## 93.2 Arc&lt;Mutex&lt;T>>\n\n`Arc<T>` 提供多所有权，`Mutex<T>` 提供互斥",
+    "length": 4289
+  },
+  {
+    "path": "src\\04-阶段4-高级系统编程\\60-异步同步共存.md",
+    "title": "第 60 章：异步与同步共存",
+    "preview": "# 第 60 章：异步与同步共存\n\n> **本章目标**：理解异步代码与同步代码共存的挑战，掌握 `tokio::task::spawn_blocking` 将阻塞操作移至线程池，掌握 `std::sync::Mutex` 与 `tokio::sync::Mutex` 的选择，理解阻塞异步执行器的后果，能编写混合异步和同步代码的程序。\n\n在实际项目中，异步代码往往需要与同步代码共存（如调用同步数据库驱动、同步文件 I/O、同步加密库）。本章介绍如何安全地将同步代码集成到异步程序中。\n\n## 101.1 阻塞异步执行器的后果\n\n在 `async fn` 中直接调用同步阻塞操作（如 `std::thread::sleep`、同步文件读取、同步数据库查询），会阻塞整个 Tokio 执行器线程，导致其他异步任务无法运行：\n\n```rust\n// ❌ 错误示例：阻塞异步执行器\nasync fn bad() {\n    std::thread::sleep(std::time::Duration::from_secs(1)); // 阻塞线程！\n    let data = std::fs::re",
+    "length": 3824
+  },
+  {
+    "path": "src\\04-阶段4-高级系统编程\\52-future-waker执行器.md",
+    "title": "第 52 章：Future/Waker/执行器",
+    "preview": "# 第 52 章：Future/Waker/执行器\n\n> **本章深度**：L3 高级机制与工程实践\n> **前置要求**：第 13 章生命周期、第 51 章 Pin/Unpin、第 24 章 async/await入门\n> **require**：Rust 1.36+ (Future 稳定)\n> **后续关联**：第 24 章 Tokio 实战、第 25 章 Stream、专题库/Waker 实现\n\n---\n\n## Problem：为什么需要 Future/Waker/执行器？\n\n### 核心痛点：阻塞 I/O 的资源浪费\n\n| 模式 | 优势 | 致命缺陷 |\n|------|------|----------|\n| 同步阻塞 I/O | 简单直观 | 线程阻塞、上下文切换开销大、无法支撑高并发 |\n| 回调地狱 | 非阻塞 | 代码碎片化、错误处理困难、控制流倒置 |\n| 多线程 | 并行 | 线程开销大、同步复杂、难以扩展到万级连接 |\n\n### 如果没有 Future/Waker/执行器会怎样？\n\n- 无法实现零成本的异步编程\n- 无法在单线程支撑万级并发连接\n- 无法统一处",
+    "length": 4785
+  },
+  {
+    "path": "src\\04-阶段4-高级系统编程\\54-异步编程简介.md",
+    "title": "第 54 章：异步编程简介：为何需要异步",
+    "preview": "# 第 54 章：异步编程简介：为何需要异步\n\n> **本章目标**：理解异步编程的概念与必要性，掌握同步阻塞与异步非阻塞的区别，理解 Future 的基本概念，掌握 async/await 语法的基本用法，能判断何时使用异步编程。\n\n异步编程是 Rust 处理高并发 I/O 密集型任务的重要方式。本章介绍为什么需要异步编程，以及异步模型的基本概念。\n\n## 73.1 同步阻塞模型的局限\n\n在传统的同步阻塞模型中，每个线程处理一个任务，当任务需要等待 I/O（如网络请求、文件读取、数据库查询）时，线程会被阻塞，CPU 无法执行其他工作。\n\n```rust\n// 同步阻塞示例：每个请求占用一个线程，等待 I/O 时线程空闲\nfn handle_request(request: Request) {\n    let data = read_from_database(&request); // 阻塞，线程等待\n    let response = process(data);\n    send_response(response);\n}\n```\n\n### 问题\n\n1. **线程资源昂贵**",
+    "length": 3320
+  },
+  {
+    "path": "src\\04-阶段4-高级系统编程\\56-异步IO.md",
+    "title": "第 56 章：异步 I/O",
+    "preview": "# 第 56 章：异步 I/O\n\n> **本章目标**：理解 Tokio 异步 I/O 的基本概念，掌握 `tokio::net::TcpListener` 和 `tokio::net::TcpStream` 的使用，理解异步读写与阻塞 I/O 的区别，能编写基于 Tokio 的异步网络程序。\n\nTokio 提供了异步网络 I/O 原语，基于操作系统的多路复用机制（epoll/kqueue/IOCP），单个线程可高效处理成千上万个并发连接。\n\n## 95.1 TcpListener：异步监听连接\n\n`tokio::net::TcpListener` 是异步 TCP 监听器，`accept()` 方法异步等待新连接：\n\n```rust,playable\nuse tokio::net::TcpListener;\nuse tokio::io::{AsyncReadExt, AsyncWriteExt};\n\n#[tokio::main]\nasync fn main() -> Result<(), Box<dyn std::error::Error>> {\n    let listener = ",
+    "length": 3213
+  },
+  {
+    "path": "src\\04-阶段4-高级系统编程\\51-unsafe-rust.md",
+    "title": "第 51 章：不安全 Rust：五种兵器与 unsafe 块",
+    "preview": "# 第 51 章：不安全 Rust：五种兵器与 unsafe 块\n\n> **本章深度**：L3 高级机制与工程实践\n> **前置要求**：第 3 章所有权、第 4 章借用、第 33 章生命周期、第 46 章 Pin 与 Unpin\n> **require**：Rust 1.0+ (unsafe 稳定)\n> **后续关联**：第 84 章 FFI 安全抽象、第 104 章不错的 unsafe 队列、第 125 章别名模型与 Miri 实战\n\n---\n\n## 为什么需要 Unsafe Rust\n\nRust 的核心承诺是内存安全与类型安全，这通过借用检查器在编译期强制执行。但有些操作编译器无法静态验证，Rust 提供了**不安全 Rust（Unsafe Rust）**作为逃生舱，允许程序员在明确知道自己在做什么时绕过某些安全检查。\n\n### Problem：为什么需要 Unsafe Rust？\n\nRust 的安全保证建立在编译期借用检查之上。但某些操作编译器无法静态验证：\n- 与 C/C++ 互操作（FFI）\n- 实现借用检查器无法理解的数据结构（如自引用、无锁队列）\n- 性能关键路径的手动",
+    "length": 10244
+  },
+  {
+    "path": "src\\04-阶段4-高级系统编程\\55-深入async.md",
+    "title": "第 55 章：深入 async",
+    "preview": "# 第 55 章：深入 async\n\n> **本章目标**：深入理解 `async`/`await` 的编译期转换机制，理解状态机的生成过程，理解 `Future` 的 `pin` 要求，掌握 `async` 块与 `async fn` 的区别，能理解异步代码的底层运行原理。\n\n`async`/`await` 是 Rust 异步编程的核心语法，但其背后的编译期转换机制对理解异步程序的行为至关重要。本章深入讲解 `async`/`await` 的工作原理。\n\n## 97.1 async fn 的编译期转换\n\n当你定义一个 `async fn` 时，编译器会将其转换为一个返回 `impl Future<Output = T>` 的普通函数。函数体被转换为一个状态机（状态机结构体），每个 `.await` 点都是一个状态。\n\n### 转换示例\n\n原始代码：\n\n```rust\nasync fn my_async() -> i32 {\n    let a = task_a().await;\n    let b = task_b().await;\n    a + b\n}\n```\n\n编译器大致转换为",
+    "length": 4403
+  },
+  {
+    "path": "src\\02-阶段2-核心抽象\\34-测试工程化.md",
+    "title": "第 34 章：编写测试",
+    "preview": "# 第 34 章：编写测试\n\n> **本章目标**：掌握 Rust 内置测试框架的使用，理解 `#[test]` 属性、`#[cfg(test)]` 模块、常用断言宏、`#[should_panic]` 属性，能编写单元测试并验证代码正确性。\n\n测试是确保代码正确性的重要手段。Rust 内置了测试支持，你可以使用 `cargo test` 命令运行所有测试，无需额外安装测试框架。\n\n## 32.1 测试函数的结构\n\nRust 的测试函数使用 `#[test]` 属性标记。测试函数应该放在 `#[cfg(test)]` 模块中，这样它们只会在运行 `cargo test` 时被编译和执行，不会影响生产代码。\n\n```rust,playable\n#[cfg(test)]\nmod tests {\n    use super::*;\n\n    #[test]\n    fn it_works() {\n        assert_eq!(2 + 2, 4);\n    }\n}\n```\n\n- `#[cfg(test)]`：表示这个模块只在测试时编译\n- `use super::*`：导入父模块（即你",
+    "length": 3143
+  },
+  {
+    "path": "src\\02-阶段2-核心抽象\\35-测试的组织.md",
+    "title": "第 35 章：测试的组织",
+    "preview": "# 第 35 章：测试的组织\n\n> **本章目标**：理解单元测试与集成测试的区别、存放位置与作用，掌握测试模块与子模块的组织方式，了解 `cargo test` 的常用参数，能根据代码规模合理组织测试代码。\n\nRust 中的测试分为两种：**单元测试**和**集成测试**。单元测试放在与被测代码同一文件中，可以测试私有项；集成测试放在 `tests/` 目录中，只能使用被测 crate 的公有 API，就像外部用户使用你的库一样。\n\n## 33.1 单元测试\n\n单元测试放在与被测代码同一文件中的 `#[cfg(test)] mod tests` 模块中。它们可以测试私有函数和私有结构体，因为它们与被测代码在同一个 crate 内。\n\n典型结构：\n\n```rust,playable\npub fn add(a: i32, b: i32) -> i32 {\n    a + b\n}\n\n#[cfg(test)]\nmod tests {\n    use super::*;\n\n    #[test]\n    fn it_adds_two() {\n        assert_eq!(add(2, ",
+    "length": 3647
+  },
+  {
+    "path": "src\\03-阶段3-内存与并发\\40-cell-refcell.md",
+    "title": "第 40 章：Cell<T> 与 RefCell<T> 内部可变性",
+    "preview": "# 第 40 章：Cell<T> 与 RefCell<T> 内部可变性\n\n> **本章目标**：理解内部可变性（Interior Mutability）的概念，掌握 `Cell<T>` 和 `RefCell<T>` 的用法与区别，理解 `Cell` 适用于 `Copy` 类型、`RefCell` 适用于非 `Copy` 类型，掌握 `RefCell` 的运行时借用检查与 `borrow()`/`borrow_mut()` 方法，能在需要通过不可变引用修改数据时使用内部可变性。\n\nRust 的借用规则规定：在任意给定时间，要么有多个不可变引用，要么有且只有一个可变引用。但在某些场景下，需要通过不可变引用修改数据（例如修改一个缓存、修改一个计数器），这就需要**内部可变性**。\n\n`Cell<T>` 和 `RefCell<T>` 是 Rust 标准库提供的内部可变性类型，它们允许在不可变引用下修改数据，但将借用检查从编译期推迟到运行期。\n\n## 47.1 内部可变性概述\n\n内部可变性是指：即使持有不可变引用，也可以修改数据。这在编译期无法通过借用检查的情况下，通过运行时检查来保证安全。\n\n",
+    "length": 4731
+  },
+  {
+    "path": "src\\03-阶段3-内存与并发\\36-box-deref-drop.md",
+    "title": "第 36 章：Box<T> 指向堆上数据",
+    "preview": "# 第 36 章：Box<T> 指向堆上数据\n\n> **本章目标**：理解 Box&lt;T> 智能指针的概念与作用，掌握 Box 的创建、解引用、在堆上存储数据的场景，理解 Box 与递归类型（如 Cons 列表）的配合，能在需要堆分配或所有权转移时使用 Box。\n\n`Box<T>` 是 Rust 最简单的智能指针之一，它将数据存储在**堆（Heap）**上，栈上只保存一个指向堆数据的指针。`Box<T>` 实现了 `Deref` trait，可以像引用一样使用，也实现了 `Drop` trait，在离开作用域时自动清理堆数据。\n\n### 堆与栈基础\n\nRust 程序的数据存储在**栈（Stack）**或**堆（Heap）**上：\n\n- **栈**：后进先出（LIFO）的数据结构，分配和释放极快，大小固定（编译时确定），自动管理（变量超出作用域自动释放），适合存储固定大小的数据（如基本类型、引用、元组、结构体）。\n- **堆**：内存池区域，用于存储大小不确定或运行时决定的数据，分配和释放较慢，大小可动态变化，适合存储大小不确定或生命周期复杂的数据（如 `String`、`Vec<T",
+    "length": 3217
+  },
+  {
+    "path": "src\\03-阶段3-内存与并发\\48-原子操作内存顺序.md",
+    "title": "第 48 章：Atomic 原子操作与内存顺序",
+    "preview": "# 第 48 章：Atomic 原子操作与内存顺序\n\n> **本章目标**：理解原子操作的概念与作用，掌握 `std::sync::atomic` 中常见原子类型（`AtomicBool`、`AtomicIsize`、`AtomicUsize` 等）的用法，理解内存顺序（`Relaxed`、`Release`、`Acquire`、`AcqRel`、`SeqCst`），能编写无锁的线程安全计数器和标志位。\n\n原子操作（Atomic）是一种无锁的同步机制，操作在硬件层面保证不可分割，适用于简单的共享状态（如计数器、布尔标志）。Rust 标准库在 `std::sync::atomic` 模块中提供了原子类型。\n\n## 55.1 原子类型概览\n\n常见原子类型：\n\n| 类型 | 存储值 | 常用方法 |\n|------|--------|----------|\n| `AtomicBool` | `bool` | `load`, `store`, `swap`, `compare_exchange` |\n| `AtomicIsize` | `isize` | `fetch_add`, `fetch",
+    "length": 4491
+  },
+  {
+    "path": "src\\03-阶段3-内存与并发\\49-phantomdata所有权标记.md",
+    "title": "第 49 章：PhantomData 所有权标记",
+    "preview": "# 第 49 章：PhantomData 所有权标记\n\n> **本章深度**：L2 核心机制\n> **前置要求**：第 11 章 泛型、第 15 章 Rc/Arc/Weak、第 17 章 Pin/Unpin\n> **require**：Rust 1.0+\n> **后续关联**：第 22 章 Unsafe Rust、专题库/变体与类型系统高级\n\n---\n\n在智能指针和自引用结构体中，`PhantomData<T>` 常用于**标记所有权关系**，告诉编译器：\"这个结构体在逻辑上拥有 `T` 类型的数据\"。\n\n---\n\n## 为什么需要标记所有权？\n\n### 核心问题：Drop Check\n\n当结构体包含裸指针（`*mut T`、`*const T`）或仅包含 `PhantomData` 时，编译器无法自动推断该结构体是否\"拥有\" `T` 类型的数据。这会影响：\n\n1. **Drop Check**：析构函数运行时，是否需要先 drop 被引用的数据\n2. **Send/Sync 推导**：是否自动实现 `Send`/`Sync`\n3. **变体推导**：协变/逆变/不变性推导\n\n---\n",
+    "length": 4226
+  },
+  {
+    "path": "src\\03-阶段3-内存与并发\\46-pin与unpin.md",
+    "title": "第 46 章：Pin 与 Unpin：固定内存与自引用类型",
+    "preview": "# 第 46 章：Pin 与 Unpin：固定内存与自引用类型\n\n> **本章目标**：理解 Pin 与 Unpin 的概念与作用，掌握 `Pin<P>` 的使用方式，理解 `Unpin` trait 与 `!Unpin` 类型，掌握 `Box::pin()` 固定堆上数据，理解 Pin 在自引用结构体和异步编程中的作用，能正确使用 Pin 固定不会被移动的数据。\n\n> **本章深度**：L2 核心机制\n> **前置要求**：第 3 章所有权、第 4 章借用、第 13 章生命周期\n> **require**：Rust 1.33+ (Pin 稳定)\n> **后续关联**：第 52 章 Pin 投影、第 73 章异步编程中的 Pin\n\n---\n\n## 51.1 为什么需要 Pin\n\nRust 的值默认可以自由移动（move）。当一个值被移动时，其内存地址会改变。如果某个结构体内部有一个字段引用另一个字段（自引用），移动结构体会导致引用指向旧地址，产生悬垂引用。\n\n`Pin` 通过承诺“被固定的数据不会被移动”来解决这个问题，使自引用结构体成为可能。\n\n---\n\n## 51.2 Unpin ",
+    "length": 7054
+  },
+  {
+    "path": "src\\03-阶段3-内存与并发\\38-drop-trait-运行清理代码.md",
+    "title": "第 38 章：Drop trait 运行清理代码",
+    "preview": "# 第 38 章：Drop trait 运行清理代码\n\n> **本章目标**：理解 Drop trait 的概念与作用，掌握实现 Drop trait 的方法，理解 Drop 的调用时机（变量离开作用域），掌握 `std::mem::drop` 主动释放资源，理解 Drop 顺序（字段逆序、结构体字段顺序），能在需要清理资源时正确实现 Drop。\n\n`Drop` trait 允许在值离开作用域时运行自定义的清理代码。这是 Rust 资源管理（RAII）模式的核心，常用于关闭文件、释放网络连接、清理临时文件等场景。\n\n## 45.1 Drop trait 的定义\n\n```rust\npub trait Drop {\n    fn drop(&mut self);\n}\n```\n\n当实现了 `Drop` 的类型实例离开作用域时，Rust 会自动调用 `drop()` 方法，无需手动调用。\n\n## 45.2 实现 Drop 的示例\n\n```rust,playable\nstruct CustomSmartPointer {\n    data: String,\n}\n\nimpl Drop for Cu",
+    "length": 3868
+  },
+  {
+    "path": "src\\03-阶段3-内存与并发\\43-线程同步-锁-condvar-和信号量.md",
+    "title": "第 43 章：线程同步：锁、Condvar 和信号量",
+    "preview": "# 第 43 章：线程同步：锁、Condvar 和信号量\n\n> **本章目标**：理解线程同步的概念，掌握 `Mutex<T>` 互斥锁的使用，理解 `Arc<Mutex<T>>` 实现多线程共享可变数据，掌握 `Condvar` 条件变量用于线程间协作，了解信号量的基本概念，能编写线程安全的共享数据访问代码。\n\n当多个线程需要共享可变数据时，需要同步机制防止数据竞争。Rust 标准库提供 `Mutex<T>`（互斥锁）和 `Condvar`（条件变量）等同步原语。\n\n## 54.1 Mutex&lt;T> 互斥锁\n\n`Mutex<T>`（mutual exclusion，互斥）确保同一时间只有一个线程可以访问内部数据。访问数据需要先调用 `lock()` 获取锁，返回 `MutexGuard<T>` 智能指针，自动解引用访问数据，离开作用域时自动释放锁。\n\n```rust,playable\nuse std::sync::Mutex;\n\nfn main() {\n    let m = Mutex::new(5);\n\n    {\n        let mut num = m.lock(",
+    "length": 4909
+  },
+  {
+    "path": "src\\03-阶段3-内存与并发\\47-自引用结构体实战.md",
+    "title": "第 47 章：结构体中的自引用",
+    "preview": "# 第 47 章：结构体中的自引用\n\n> **本章目标**：理解自引用结构体的核心难点，掌握 `PhantomPinned` + `Box::pin` + `get_unchecked_mut` 正确模式，理解为什么必须使用 `Pin` 固定内存位置，能编写安全的自引用结构体并编写完整的安全契约。\n\n> **本章深度**：L2 核心机制\n> **前置要求**：第 51 章 Pin/Unpin\n> **require**：Rust 1.33+ (Pin 稳定)\n> **后续关联**：第 51 章 Pin 投影、第 76 章异步编程中的 Pin\n\n---\n\n## Problem：为什么自引用结构体危险？\n\n在 Rust 中，值默认可以自由移动（move）。当一个结构体被移动时，其内存地址会改变。如果结构体内部有一个字段存储指向自身另一个字段的指针（即**自引用**），移动结构体会导致指针指向旧地址，产生**悬垂引用**，访问时会导致**未定义行为（UB）**。\n\n```rust\n// 错误模式：不使用 Pin 的自引用结构体（会导致未定义行为）\n#[allow(dead_code)]\nst",
+    "length": 5118
+  },
+  {
+    "path": "src\\03-阶段3-内存与并发\\39-rc-arc.md",
+    "title": "第 39 章：Rc<T> 与 Arc<T> 实现 1vN 所有权机制",
+    "preview": "# 第 39 章：Rc<T> 与 Arc<T> 实现 1vN 所有权机制\n\n> **本章目标**：理解 Rc&lt;T> 与 Arc&lt;T> 的概念与区别，掌握多所有者场景下的共享所有权，理解 Rc 仅适用于单线程、Arc 适用于多线程，掌握 `Rc::clone` 增加引用计数、`Rc::strong_count` 查看引用数，能在需要多个所有者时正确选择 Rc 或 Arc。\n\nRust 的所有权系统默认是每个值只有一个所有者。但在某些场景下，需要多个所有者共享同一个数据。此时可以使用引用计数智能指针 `Rc<T>`（单线程）和 `Arc<T>`（多线程）。\n\n## 46.1 Rc&lt;T>：引用计数智能指针\n\n`Rc<T>`（Reference Counted）通过引用计数实现多所有权。每当克隆一个 `Rc<T>`，引用计数加 1；每当一个 `Rc<T>` 离开作用域，引用计数减 1。当引用计数归零时，数据被释放。\n\n```rust,playable\nuse std::rc::Rc;\n\nfn main() {\n    let a = Rc::new(String::from(",
+    "length": 3621
+  },
+  {
+    "path": "src\\03-阶段3-内存与并发\\37-通过-deref-trait-将智能指针当作常规引用处理.md",
+    "title": "第 37 章：通过 Deref trait 将智能指针当作常规引用处理",
+    "preview": "# 第 37 章：通过 Deref trait 将智能指针当作常规引用处理\n\n> **本章目标**：理解 Deref trait 的概念与作用，掌握智能指针如何通过 Deref 实现自动解引用，理解 Deref 强制转换（deref coercion），能将 Box&lt;T>、Rc&lt;T>、String 等智能指针像普通引用一样使用。\n\n`Deref` trait 允许智能指针被当作引用来处理，通过自动解引用访问内部数据的方法和属性。这是 Rust 智能指针的核心设计之一，让使用智能指针的体验与使用普通引用几乎一致。\n\n## 44.1 Deref trait 的定义\n\n`Deref` trait 定义在标准库中：\n\n```rust\npub trait Deref {\n    type Target: ?Sized;\n    fn deref(&self) -> &Self::Target;\n}\n```\n\n实现 `Deref` 的类型可以通过 `*` 解引用运算符访问 `Target` 类型的值。`Target` 是解引用后的目标类型。\n\n### Box&lt;T> 的 Deref",
+    "length": 3476
+  },
+  {
+    "path": "src\\03-阶段3-内存与并发\\45-全局变量.md",
+    "title": "第 45 章：全局变量",
+    "preview": "# 第 45 章：全局变量\n\n> **本章目标**：理解 Rust 全局变量的概念与限制，掌握 `static` 声明和 `const` 的区别，理解 `static mut` 的不安全性与 `unsafe` 块，掌握使用原子类型或 `Mutex` 实现线程安全的全局可变状态，能正确声明和使用全局常量与全局可变变量。\n\nRust 中的全局变量分为两种：**常量（constant）**和**静态变量（static variable）**。常量在编译时内联，静态变量有固定的内存地址，程序生命周期内始终存在。\n\n## 57.1 常量（const）\n\n常量使用 `const` 关键字声明，必须标注类型，值必须是常量表达式：\n\n```rust,playable\nconst MAX_POINTS: u32 = 100_000;\n\nfn main() {\n    println!(\"最大分数：{}\", MAX_POINTS);\n}\n```\n\n常量的特点：\n- 必须标注类型\n- 值必须是常量表达式（编译时可求值）\n- 在使用处直接内联，没有固定内存地址\n- 可以在任何作用域声明（包括全局）\n- 命名惯",
+    "length": 3271
+  },
+  {
+    "path": "src\\03-阶段3-内存与并发\\41-线程通道锁.md",
+    "title": "第 41 章：线程与并行",
+    "preview": "# 第 41 章：线程与并行\n\n> **本章目标**：理解 Rust 线程的创建与生命周期，掌握 `std::thread::spawn`、`join`、`move` 闭包的使用，理解线程间的所有权转移与数据共享，能编写多线程程序并正确处理线程结果。\n\n线程是操作系统并发执行的基本单位。Rust 标准库提供 `std::thread` 模块来创建和管理操作系统线程。Rust 的所有权和类型系统确保多线程程序在编译期就消除数据竞争。\n\n## 52.1 创建线程\n\n使用 `std::thread::spawn` 创建一个新线程，它接收一个闭包并在新线程中执行，返回一个 `JoinHandle<T>`，可用于等待线程结束并获取返回值。\n\n```rust,playable\nuse std::thread;\nuse std::time::Duration;\n\nfn main() {\n    let handle = thread::spawn(|| {\n        for i in 1..10 {\n            println!(\"在生成的线程中打印：{}\", i);\n      ",
+    "length": 2600
+  },
+  {
+    "path": "src\\03-阶段3-内存与并发\\44-send-sync.md",
+    "title": "第 44 章：Send 与 Sync 与线程安全",
+    "preview": "# 第 44 章：Send 与 Sync 与线程安全\n\n> **本章目标**：理解 `Send` 和 `Sync` 两个自动 trait 的概念与作用，理解哪些类型是 `Send`/`Sync`、哪些不是，掌握 `Rc<T>` 不是 `Send`、`Arc<T>` 是 `Send`+`Sync` 的原因，理解线程安全的编程原则，能判断一个类型是否可以安全地在线程间共享和转移。\n\n`Send` 和 `Sync` 是 Rust 并发编程的两个核心自动 trait（auto trait），它们在编译期决定哪些类型可以安全地在线程间传递和共享。\n\n## 56.1 Send trait\n\n`Send` 表示一个类型的值可以安全地**转移到另一个线程**的所有权。如果类型 `T` 是 `Send` 的，那么 `T` 可以被 `thread::spawn` 的 `move` 闭包捕获并移入新线程。\n\n大多数类型都实现了 `Send`，但有些例外：\n- `Rc<T>`：**不是** `Send`，因为 `Rc` 的引用计数操作不是线程安全的，多个线程同时修改引用计数会导致数据竞争\n- `*const ",
+    "length": 4643
+  },
+  {
+    "path": "src\\03-阶段3-内存与并发\\42-消息传递通道.md",
+    "title": "第 42 章：消息传递通道",
+    "preview": "# 第 42 章：消息传递通道\n\n> **本章目标**：理解 Rust 消息传递并发模型，掌握 `std::sync::mpsc` 通道的创建、`send` 与 `recv` 方法，理解发送端与接收端的分离、通道的所有权转移，理解 `Sender` 与 `Receiver` 的克隆行为，能编写使用通道进行线程间通信的程序。\n\nRust 提供了基于消息传递的并发模型，其核心理念是“通过通信来共享内存，而不是通过共享内存来通信”。标准库中的 `std::sync::mpsc` 模块提供了多生产者、单消费者（multiple producer, single consumer）的通道。\n\n## 53.1 通道基础\n\n通道由两个部分组成：**发送端（Sender）**和**接收端（Receiver）**。使用 `mpsc::channel()` 创建：\n\n```rust,playable\nuse std::sync::mpsc;\nuse std::thread;\n\nfn main() {\n    let (tx, rx) = mpsc::channel();\n\n    thread::spaw",
+    "length": 3741
+  },
+  {
+    "path": "src\\SUMMARY.md",
+    "title": "目录",
+    "preview": "# 目录\n\n## [简介](00-阶段0-入门基础/1-安装-rust与工具链.md)\n\n## [阶段 0：入门基础](00-阶段0-入门基础/)\n\n- [1 第 1 章：安装 Rust (rustup)](00-阶段0-入门基础/1-安装-rust与工具链.md)\n- [2 第 2 章：变量、类型、函数、控制流](00-阶段0-入门基础/2-变量类型函数控制流.md)\n- [3 第 3 章：所有权与移动语义](00-阶段0-入门基础/3-所有权与移动语义.md)\n- [4 第 4 章：借用与引用规则](00-阶段0-入门基础/4-借用与引用规则.md)\n- [5 第 5 章：Slice 与字符串视图](00-阶段0-入门基础/5-slice与字符串视图.md)\n- [6 第 6 章：阅读编译器错误与常见编译错误](01-阶段1-核心建模/6-阅读编译器错误与常见编译错误.md)\n\n- [🎯 阶段性项目：CLI 参数解析器](projects/cli参数解析器.md)\n\n## [阶段 1：核心建模](01-阶段1-核心建模/)\n\n- [7 第 7 章：结构体定义与实例化](01-阶段",
+    "length": 8082
+  },
+  {
+    "path": "src\\12-trait\\README.md",
+    "title": "Trait 模块",
+    "preview": "# Trait 模块\n\n## 章节列表\n- 12. Trait：共享行为与动态分发\n\n## 学习目标\n- 理解静态 vs 动态分发\n- 掌握 Trait 对象安全性\n- 权衡静态 vs 动态分发性能",
+    "length": 99
+  },
+  {
+    "path": "src\\12-trait\\32-trait.md",
+    "title": "第 32 章：Trait：共享行为与动态分发",
+    "preview": "# 第 32 章：Trait：共享行为与动态分发\n\n> **本章深度**：L2 核心机制\n> **前置要求**：第 11 章 泛型\n> **require**：Rust 1.0+ (Trait 稳定)\n> **后续关联**：第 13 章 生命周期、第 17 章 Pin/Unpin、第 25 章 宏编程、专题库/高级 Trait 模式\n\n---\n\n## Problem：为什么需要 Trait？\n\n### 核心痛点：继承 vs 组合的两难\n\n| 方案 | 优势 | 致命缺陷 |\n|------|------|----------|\n| 单继承 | 代码复用、多态 | 单一继承链、菱形问题、脆弱基类 |\n| 多重继承 | 灵活组合 | 菱形问题、命名冲突、复杂性爆炸 |\n| 接口/抽象类 | 契约导向 | 无实现复用、运行时开销 |\n\n### 如果没有 Trait 会怎样？\n\n- 无法在编译期约束\"某类型必须实现某行为\"\n- 无法实现零成本的动态分发（`dyn Trait`）\n- 无法在编译期约束泛型类型必须实现特定行为\n- 无法实现零成本的运算符重载（`Add`、`Deref` 等）\n\n-",
+    "length": 4433
+  },
+  {
+    "path": "src\\19-过程宏进阶\\74-过程宏的-crate-组织与发布.md",
+    "title": "第 74 章：过程宏的 crate 组织与发布",
+    "preview": "# 第 74 章：过程宏的 crate 组织与发布\n\n> **本章目标**：理解过程宏 crate 的组织结构，掌握三crate 拆分模式（trait 定义 crate、derive 宏 crate、internals crate），掌握 `proc-macro = true` 的配置与依赖限制，了解过程宏 crate 的发布与使用方式。\n\n过程宏必须定义在声明了 `proc-macro = true` 的独立 crate 中。由于过程宏 crate 有一些限制（如不能包含普通代码、依赖受限等），实际项目中通常采用三crate 拆分模式来组织代码。\n\n## 72.1 过程宏 crate 的限制\n\n声明了 `proc-macro = true` 的 crate 有以下限制：\n\n1. **不能包含普通代码**：该 crate 只能导出过程宏，不能有普通的库代码供其他 crate 直接使用\n2. **依赖受限**：只能依赖少数几个 crate（如 `proc-macro2`、`quote`、`syn`），且这些依赖也需要支持 proc-macro 环境\n3. **编译期执行**：过程宏代码在",
+    "length": 5343
+  },
+  {
+    "path": "src\\19-过程宏进阶\\73-过程宏内部原理与调试.md",
+    "title": "第 73 章：过程宏内部原理与调试",
+    "preview": "# 第 73 章：过程宏内部原理与调试\n\n> **本章目标**：理解过程宏的编译期执行机制，掌握 `syn` 解析 AST 的流程，理解 `quote!` 生成代码的原理，掌握过程宏调试方法（`cargo expand`、`eprintln!`、`panic!`），能排查常见的过程宏编译错误。\n\n过程宏在编译期执行，接收 `TokenStream` 输入并输出转换后的 `TokenStream`。本章深入讲解其内部原理和调试技巧。\n\n## 71.1 过程宏的编译期执行流程\n\n过程宏的编译期执行流程如下：\n\n```\n源代码 → 词法分析 → TokenStream → 过程宏函数 → 转换后的 TokenStream → 语法分析 → AST → 代码生成\n```\n\n1. **编译器调用过程宏**：当遇到 `#[proc_macro]`、`#[proc_macro_derive]` 或 `#[proc_macro_attribute]` 时，编译器将相关的 `TokenStream` 传递给过程宏函数\n2. **过程宏执行**：过程宏函数是一个普通的 Rust 函数，在编译期运行，可以执",
+    "length": 4434
+  },
+  {
+    "path": "src\\19-过程宏进阶\\71-类属性宏-attribute-like-macro.md",
+    "title": "第 71 章：类属性宏（Attribute-like macro）",
+    "preview": "# 第 71 章：类属性宏（Attribute-like macro）\n\n> **本章目标**：理解类属性宏的概念与用法，掌握 `#[proc_macro_attribute]` 的定义方式，理解属性宏接收两个参数（属性参数和被标记项）的机制，能编写类属性宏来修改函数、结构体等项的行为。\n\n类属性宏（Attribute-like macro）使用 `#[proc_macro_attribute]` 标记，语法形式为 `#[attr_name]`，可以附加在函数、结构体、枚举等项上。它接收两个 `TokenStream` 参数：第一个是属性本身的参数（括号内的内容），第二个是被标记项的完整定义。\n\n## 69.1 类属性宏的基本结构\n\n```rust,playable\nuse proc_macro::TokenStream;\nuse quote::quote;\nuse syn::{parse_macro_input, ItemFn, AttributeArgs, NestedMeta, Meta};\n\n#[proc_macro_attribute]\npub fn log_calls(ar",
+    "length": 4209
+  },
+  {
+    "path": "src\\19-过程宏进阶\\72-类函数宏-function-like-macro.md",
+    "title": "第 72 章：类函数宏（Function-like macro）",
+    "preview": "# 第 72 章：类函数宏（Function-like macro）\n\n> **本章目标**：理解类函数过程宏的概念与用法，掌握 `#[proc_macro]` 的定义方式，理解类函数宏接收单个 `TokenStream` 参数并返回 `TokenStream` 的机制，能编写类函数过程宏生成任意代码。\n\n类函数过程宏（Function-like procedural macro）使用 `#[proc_macro]` 标记，语法形式为 `macro_name!(...)`，可以在表达式、语句、项等位置调用。它接收一个 `TokenStream` 参数（宏调用括号内的内容），返回转换后的 `TokenStream`。\n\n## 70.1 类函数过程宏的基本结构\n\n```rust,playable\nuse proc_macro::TokenStream;\nuse quote::quote;\n\n#[proc_macro]\npub fn sql(input: TokenStream) -> TokenStream {\n    // input 是宏调用括号内的内容，例如 \"SELECT * FR",
+    "length": 4085
+  }
+]

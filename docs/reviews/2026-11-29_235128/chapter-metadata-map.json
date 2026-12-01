@@ -1,0 +1,842 @@
+{
+  "100": {
+    "depth": "L2",
+    "prereq": "098",
+    "require": "Rust 1.75+",
+    "subsequent": "101",
+    "phase": "阶段5 毕业工程实战"
+  },
+  "101": {
+    "depth": "L2",
+    "prereq": "100",
+    "require": "Rust 1.75+",
+    "subsequent": "102",
+    "phase": "阶段5 毕业工程实战"
+  },
+  "102": {
+    "depth": "L2",
+    "prereq": "100",
+    "require": "Rust 1.75+",
+    "subsequent": "103",
+    "phase": "阶段5 毕业工程实战"
+  },
+  "103": {
+    "depth": "L3",
+    "prereq": "101",
+    "require": "Rust 1.75+",
+    "subsequent": "104",
+    "phase": "阶段5 毕业工程实战"
+  },
+  "104": {
+    "depth": "L3",
+    "prereq": "102,051",
+    "require": "Rust 1.75+",
+    "subsequent": "105",
+    "phase": "阶段5 毕业工程实战"
+  },
+  "105": {
+    "depth": "L3",
+    "prereq": "104,051",
+    "require": "Rust 1.75+",
+    "subsequent": "106",
+    "phase": "阶段5 毕业工程实战"
+  },
+  "106": {
+    "depth": "L3",
+    "prereq": "105,051",
+    "require": "Rust 1.75+",
+    "subsequent": "107",
+    "phase": "阶段5 毕业工程实战"
+  },
+  "107": {
+    "depth": "L2",
+    "prereq": "099,041",
+    "require": "Rust 1.75+",
+    "subsequent": "108",
+    "phase": "阶段5 毕业工程实战"
+  },
+  "108": {
+    "depth": "L3",
+    "prereq": "099,053,064",
+    "require": "Rust 1.75+",
+    "subsequent": "109",
+    "phase": "阶段5 毕业工程实战"
+  },
+  "109": {
+    "depth": "L2",
+    "prereq": "106,108,061",
+    "require": "Rust 1.75+",
+    "subsequent": "毕业验收",
+    "phase": "阶段5 毕业工程实战"
+  },
+  "001": {
+    "depth": "L1",
+    "prereq": "无",
+    "require": "Rust 1.75+",
+    "subsequent": "002",
+    "phase": "阶段0 入门基础"
+  },
+  "002": {
+    "depth": "L1",
+    "prereq": "001",
+    "require": "Rust 1.75+",
+    "subsequent": "003",
+    "phase": "阶段0 入门基础"
+  },
+  "003": {
+    "depth": "L2",
+    "prereq": "002",
+    "require": "Rust 1.75+",
+    "subsequent": "004",
+    "phase": "阶段0 入门基础"
+  },
+  "004": {
+    "depth": "L2",
+    "prereq": "003",
+    "require": "Rust 1.75+",
+    "subsequent": "005",
+    "phase": "阶段0 入门基础"
+  },
+  "005": {
+    "depth": "L1",
+    "prereq": "004",
+    "require": "Rust 1.75+",
+    "subsequent": "006",
+    "phase": "阶段0 入门基础"
+  },
+  "006": {
+    "depth": "L1",
+    "prereq": "005",
+    "require": "Rust 1.75+",
+    "subsequent": "007",
+    "phase": "阶段1 核心建模"
+  },
+  "007": {
+    "depth": "L1",
+    "prereq": "005",
+    "require": "Rust 1.75+",
+    "subsequent": "008",
+    "phase": "阶段1 核心建模"
+  },
+  "008": {
+    "depth": "L1",
+    "prereq": "007",
+    "require": "Rust 1.75+",
+    "subsequent": "009",
+    "phase": "阶段1 核心建模"
+  },
+  "009": {
+    "depth": "L1",
+    "prereq": "007",
+    "require": "Rust 1.75+",
+    "subsequent": "010",
+    "phase": "阶段1 核心建模"
+  },
+  "010": {
+    "depth": "L1",
+    "prereq": "007",
+    "require": "Rust 1.75+",
+    "subsequent": "011",
+    "phase": "阶段1 核心建模"
+  },
+  "011": {
+    "depth": "L1",
+    "prereq": "010",
+    "require": "Rust 1.75+",
+    "subsequent": "012",
+    "phase": "阶段1 核心建模"
+  },
+  "012": {
+    "depth": "L1",
+    "prereq": "010",
+    "require": "Rust 1.75+",
+    "subsequent": "013",
+    "phase": "阶段1 核心建模"
+  },
+  "013": {
+    "depth": "L2",
+    "prereq": "010",
+    "require": "Rust 1.75+",
+    "subsequent": "014",
+    "phase": "阶段1 核心建模"
+  },
+  "014": {
+    "depth": "L2",
+    "prereq": "013",
+    "require": "Rust 1.75+",
+    "subsequent": "015",
+    "phase": "阶段1 核心建模"
+  },
+  "015": {
+    "depth": "L2",
+    "prereq": "013",
+    "require": "Rust 1.75+",
+    "subsequent": "016",
+    "phase": "阶段1 核心建模"
+  },
+  "016": {
+    "depth": "L2",
+    "prereq": "015",
+    "require": "Rust 1.75+",
+    "subsequent": "017",
+    "phase": "阶段1 核心建模"
+  },
+  "017": {
+    "depth": "L1",
+    "prereq": "016",
+    "require": "Rust 1.75+",
+    "subsequent": "018",
+    "phase": "阶段1 核心建模"
+  },
+  "018": {
+    "depth": "L1",
+    "prereq": "017",
+    "require": "Rust 1.75+",
+    "subsequent": "019",
+    "phase": "阶段1 核心建模"
+  },
+  "019": {
+    "depth": "L1",
+    "prereq": "017",
+    "require": "Rust 1.75+",
+    "subsequent": "020",
+    "phase": "阶段1 核心建模"
+  },
+  "020": {
+    "depth": "L1",
+    "prereq": "017",
+    "require": "Rust 1.75+",
+    "subsequent": "021",
+    "phase": "阶段1 核心建模"
+  },
+  "021": {
+    "depth": "L1",
+    "prereq": "017",
+    "require": "Rust 1.75+",
+    "subsequent": "022",
+    "phase": "阶段1 核心建模"
+  },
+  "022": {
+    "depth": "L1",
+    "prereq": "021",
+    "require": "Rust 1.75+",
+    "subsequent": "023",
+    "phase": "阶段1 核心建模"
+  },
+  "023": {
+    "depth": "L1",
+    "prereq": "021",
+    "require": "Rust 1.75+",
+    "subsequent": "024",
+    "phase": "阶段1 核心建模"
+  },
+  "024": {
+    "depth": "L1",
+    "prereq": "021",
+    "require": "Rust 1.75+",
+    "subsequent": "025",
+    "phase": "阶段1 核心建模"
+  },
+  "025": {
+    "depth": "L2",
+    "prereq": "024",
+    "require": "Rust 1.75+",
+    "subsequent": "026",
+    "phase": "阶段1 核心建模"
+  },
+  "026": {
+    "depth": "L2",
+    "prereq": "025",
+    "require": "Rust 1.75+",
+    "subsequent": "027",
+    "phase": "阶段1 核心建模"
+  },
+  "027": {
+    "depth": "L1",
+    "prereq": "017",
+    "require": "Rust 1.75+",
+    "subsequent": "030",
+    "phase": "阶段1 核心建模"
+  },
+  "030": {
+    "depth": "L1",
+    "prereq": "027",
+    "require": "Rust 1.75+",
+    "subsequent": "031",
+    "phase": "阶段1 核心建模"
+  },
+  "031": {
+    "depth": "L2",
+    "prereq": "014",
+    "require": "Rust 1.75+",
+    "subsequent": "032",
+    "phase": "阶段2 核心抽象"
+  },
+  "032": {
+    "depth": "L2",
+    "prereq": "031",
+    "require": "Rust 1.75+",
+    "subsequent": "033",
+    "phase": "阶段2 核心抽象"
+  },
+  "033": {
+    "depth": "L2",
+    "prereq": "004",
+    "require": "Rust 1.75+",
+    "subsequent": "034",
+    "phase": "阶段2 核心抽象"
+  },
+  "034": {
+    "depth": "L1",
+    "prereq": "033",
+    "require": "Rust 1.75+",
+    "subsequent": "035",
+    "phase": "阶段2 核心抽象"
+  },
+  "035": {
+    "depth": "L1",
+    "prereq": "034",
+    "require": "Rust 1.75+",
+    "subsequent": "036",
+    "phase": "阶段2 核心抽象"
+  },
+  "036": {
+    "depth": "L2",
+    "prereq": "003",
+    "require": "Rust 1.75+",
+    "subsequent": "037",
+    "phase": "阶段3 内存与并发"
+  },
+  "037": {
+    "depth": "L2",
+    "prereq": "036",
+    "require": "Rust 1.75+",
+    "subsequent": "038",
+    "phase": "阶段3 内存与并发"
+  },
+  "038": {
+    "depth": "L2",
+    "prereq": "036",
+    "require": "Rust 1.75+",
+    "subsequent": "039",
+    "phase": "阶段3 内存与并发"
+  },
+  "039": {
+    "depth": "L2",
+    "prereq": "036",
+    "require": "Rust 1.75+",
+    "subsequent": "040",
+    "phase": "阶段3 内存与并发"
+  },
+  "040": {
+    "depth": "L2",
+    "prereq": "039",
+    "require": "Rust 1.75+",
+    "subsequent": "041",
+    "phase": "阶段3 内存与并发"
+  },
+  "041": {
+    "depth": "L2",
+    "prereq": "003",
+    "require": "Rust 1.75+",
+    "subsequent": "042",
+    "phase": "阶段3 内存与并发"
+  },
+  "042": {
+    "depth": "L2",
+    "prereq": "041",
+    "require": "Rust 1.75+",
+    "subsequent": "043",
+    "phase": "阶段3 内存与并发"
+  },
+  "043": {
+    "depth": "L2",
+    "prereq": "041",
+    "require": "Rust 1.75+",
+    "subsequent": "044",
+    "phase": "阶段3 内存与并发"
+  },
+  "044": {
+    "depth": "L2",
+    "prereq": "043",
+    "require": "Rust 1.75+",
+    "subsequent": "045",
+    "phase": "阶段3 内存与并发"
+  },
+  "045": {
+    "depth": "L2",
+    "prereq": "044",
+    "require": "Rust 1.75+",
+    "subsequent": "046",
+    "phase": "阶段3 内存与并发"
+  },
+  "046": {
+    "depth": "L2",
+    "prereq": "003,004,033",
+    "require": "Rust 1.33+",
+    "subsequent": "047",
+    "phase": "阶段3 内存与并发"
+  },
+  "047": {
+    "depth": "L2",
+    "prereq": "046",
+    "require": "Rust 1.75+",
+    "subsequent": "048",
+    "phase": "阶段3 内存与并发"
+  },
+  "048": {
+    "depth": "L2",
+    "prereq": "044",
+    "require": "Rust 1.75+",
+    "subsequent": "049",
+    "phase": "阶段3 内存与并发"
+  },
+  "049": {
+    "depth": "L2",
+    "prereq": "039",
+    "require": "Rust 1.75+",
+    "subsequent": "051",
+    "phase": "阶段3 内存与并发"
+  },
+  "051": {
+    "depth": "L3",
+    "prereq": "003,004,033,046",
+    "require": "Rust 1.75+",
+    "subsequent": "052",
+    "phase": "阶段4 高级系统编程"
+  },
+  "052": {
+    "depth": "L2",
+    "prereq": "051",
+    "require": "Rust 1.75+",
+    "subsequent": "053",
+    "phase": "阶段4 高级系统编程"
+  },
+  "053": {
+    "depth": "L2",
+    "prereq": "052",
+    "require": "Rust 1.75+",
+    "subsequent": "054",
+    "phase": "阶段4 高级系统编程"
+  },
+  "054": {
+    "depth": "L2",
+    "prereq": "052",
+    "require": "Rust 1.75+",
+    "subsequent": "055",
+    "phase": "阶段4 高级系统编程"
+  },
+  "055": {
+    "depth": "L3",
+    "prereq": "053",
+    "require": "Rust 1.75+",
+    "subsequent": "056",
+    "phase": "阶段4 高级系统编程"
+  },
+  "056": {
+    "depth": "L2",
+    "prereq": "053",
+    "require": "Rust 1.75+",
+    "subsequent": "057",
+    "phase": "阶段4 高级系统编程"
+  },
+  "057": {
+    "depth": "L2",
+    "prereq": "053",
+    "require": "Rust 1.75+",
+    "subsequent": "058",
+    "phase": "阶段4 高级系统编程"
+  },
+  "058": {
+    "depth": "L3",
+    "prereq": "053",
+    "require": "Rust 1.75+",
+    "subsequent": "059",
+    "phase": "阶段4 高级系统编程"
+  },
+  "059": {
+    "depth": "L2",
+    "prereq": "053",
+    "require": "Rust 1.75+",
+    "subsequent": "060",
+    "phase": "阶段4 高级系统编程"
+  },
+  "060": {
+    "depth": "L2",
+    "prereq": "058,059",
+    "require": "Rust 1.75+",
+    "subsequent": "061",
+    "phase": "阶段4 高级系统编程"
+  },
+  "061": {
+    "depth": "L2",
+    "prereq": "053",
+    "require": "Rust 1.75+",
+    "subsequent": "062",
+    "phase": "阶段4 高级系统编程"
+  },
+  "062": {
+    "depth": "L2",
+    "prereq": "056",
+    "require": "Rust 1.75+",
+    "subsequent": "063",
+    "phase": "阶段4 高级系统编程"
+  },
+  "063": {
+    "depth": "L2",
+    "prereq": "053",
+    "require": "Rust 1.75+",
+    "subsequent": "064",
+    "phase": "阶段4 高级系统编程"
+  },
+  "064": {
+    "depth": "L2",
+    "prereq": "063",
+    "require": "Rust 1.75+",
+    "subsequent": "065",
+    "phase": "阶段4 高级系统编程"
+  },
+  "065": {
+    "depth": "L2",
+    "prereq": "025",
+    "require": "Rust 1.75+",
+    "subsequent": "066",
+    "phase": "阶段4 高级系统编程"
+  },
+  "066": {
+    "depth": "L2",
+    "prereq": "065",
+    "require": "Rust 1.75+",
+    "subsequent": "067",
+    "phase": "阶段4 高级系统编程"
+  },
+  "067": {
+    "depth": "L2",
+    "prereq": "065",
+    "require": "Rust 1.75+",
+    "subsequent": "068",
+    "phase": "阶段4 高级系统编程"
+  },
+  "068": {
+    "depth": "L2",
+    "prereq": "067",
+    "require": "Rust 1.75+",
+    "subsequent": "069",
+    "phase": "阶段4 高级系统编程"
+  },
+  "069": {
+    "depth": "L2",
+    "prereq": "067",
+    "require": "Rust 1.75+",
+    "subsequent": "070",
+    "phase": "阶段4 高级系统编程"
+  },
+  "070": {
+    "depth": "L2",
+    "prereq": "069",
+    "require": "Rust 1.75+",
+    "subsequent": "071",
+    "phase": "阶段4 高级系统编程"
+  },
+  "071": {
+    "depth": "L2",
+    "prereq": "067",
+    "require": "Rust 1.75+",
+    "subsequent": "072",
+    "phase": "阶段4 高级系统编程"
+  },
+  "072": {
+    "depth": "L2",
+    "prereq": "067",
+    "require": "Rust 1.75+",
+    "subsequent": "073",
+    "phase": "阶段4 高级系统编程"
+  },
+  "073": {
+    "depth": "L3",
+    "prereq": "072",
+    "require": "Rust 1.75+",
+    "subsequent": "074",
+    "phase": "阶段4 高级系统编程"
+  },
+  "074": {
+    "depth": "L2",
+    "prereq": "073",
+    "require": "Rust 1.75+",
+    "subsequent": "075",
+    "phase": "阶段4 高级系统编程"
+  },
+  "075": {
+    "depth": "L1",
+    "prereq": "051",
+    "require": "Rust 1.75+",
+    "subsequent": "076",
+    "phase": "阶段4 高级系统编程"
+  },
+  "076": {
+    "depth": "L2",
+    "prereq": "075",
+    "require": "Rust 1.75+",
+    "subsequent": "077",
+    "phase": "阶段4 高级系统编程"
+  },
+  "077": {
+    "depth": "L2",
+    "prereq": "076",
+    "require": "Rust 1.75+",
+    "subsequent": "078",
+    "phase": "阶段4 高级系统编程"
+  },
+  "078": {
+    "depth": "L2",
+    "prereq": "075",
+    "require": "Rust 1.75+",
+    "subsequent": "079",
+    "phase": "阶段4 高级系统编程"
+  },
+  "079": {
+    "depth": "L2",
+    "prereq": "078",
+    "require": "Rust 1.75+",
+    "subsequent": "080",
+    "phase": "阶段4 高级系统编程"
+  },
+  "080": {
+    "depth": "L2",
+    "prereq": "079",
+    "require": "Rust 1.75+",
+    "subsequent": "081",
+    "phase": "阶段4 高级系统编程"
+  },
+  "081": {
+    "depth": "L2",
+    "prereq": "079",
+    "require": "Rust 1.75+",
+    "subsequent": "082",
+    "phase": "阶段4 高级系统编程"
+  },
+  "082": {
+    "depth": "L2",
+    "prereq": "079",
+    "require": "Rust 1.75+",
+    "subsequent": "083",
+    "phase": "阶段4 高级系统编程"
+  },
+  "083": {
+    "depth": "L3",
+    "prereq": "082",
+    "require": "Rust 1.75+",
+    "subsequent": "084",
+    "phase": "阶段4 高级系统编程"
+  },
+  "084": {
+    "depth": "L3",
+    "prereq": "051,083",
+    "require": "Rust 1.75+",
+    "subsequent": "085",
+    "phase": "阶段4 高级系统编程"
+  },
+  "085": {
+    "depth": "L1",
+    "prereq": "003,025",
+    "require": "Rust 1.75+",
+    "subsequent": "086",
+    "phase": "阶段4 高级系统编程"
+  },
+  "086": {
+    "depth": "L2",
+    "prereq": "085",
+    "require": "Rust 1.75+",
+    "subsequent": "087",
+    "phase": "阶段4 高级系统编程"
+  },
+  "087": {
+    "depth": "L2",
+    "prereq": "086",
+    "require": "Rust 1.75+",
+    "subsequent": "088",
+    "phase": "阶段4 高级系统编程"
+  },
+  "088": {
+    "depth": "L2",
+    "prereq": "086",
+    "require": "Rust 1.75+",
+    "subsequent": "089",
+    "phase": "阶段4 高级系统编程"
+  },
+  "089": {
+    "depth": "L2",
+    "prereq": "036,039",
+    "require": "Rust 1.75+",
+    "subsequent": "090",
+    "phase": "阶段4 高级系统编程"
+  },
+  "090": {
+    "depth": "L2",
+    "prereq": "005,023",
+    "require": "Rust 1.75+",
+    "subsequent": "091",
+    "phase": "阶段4 高级系统编程"
+  },
+  "091": {
+    "depth": "L2",
+    "prereq": "003",
+    "require": "Rust 1.75+",
+    "subsequent": "092",
+    "phase": "阶段4 高级系统编程"
+  },
+  "092": {
+    "depth": "L2",
+    "prereq": "003",
+    "require": "Rust 1.75+",
+    "subsequent": "093",
+    "phase": "阶段4 高级系统编程"
+  },
+  "093": {
+    "depth": "L2",
+    "prereq": "036,089",
+    "require": "Rust 1.75+",
+    "subsequent": "094",
+    "phase": "阶段4 高级系统编程"
+  },
+  "094": {
+    "depth": "L2",
+    "prereq": "036",
+    "require": "Rust 1.75+",
+    "subsequent": "095",
+    "phase": "阶段4 高级系统编程"
+  },
+  "095": {
+    "depth": "L3",
+    "prereq": "036",
+    "require": "Rust 1.75+",
+    "subsequent": "096",
+    "phase": "阶段4 高级系统编程"
+  },
+  "096": {
+    "depth": "L3",
+    "prereq": "095",
+    "require": "Rust 1.75+",
+    "subsequent": "097",
+    "phase": "阶段4 高级系统编程"
+  },
+  "097": {
+    "depth": "L2",
+    "prereq": "096",
+    "require": "Rust 1.75+",
+    "subsequent": "098",
+    "phase": "阶段4 高级系统编程"
+  },
+  "098": {
+    "depth": "L3",
+    "prereq": "003,036,051",
+    "require": "Rust 1.75+",
+    "subsequent": "099",
+    "phase": "阶段5 毕业工程实战"
+  },
+  "099": {
+    "depth": "L3",
+    "prereq": "053,061",
+    "require": "Rust 1.75+",
+    "subsequent": "100",
+    "phase": "阶段5 毕业工程实战"
+  },
+  "A": {
+    "depth": "参考",
+    "prereq": "无",
+    "require": "Rust 1.75+",
+    "subsequent": "B",
+    "phase": "附录"
+  },
+  "B": {
+    "depth": "参考",
+    "prereq": "无",
+    "require": "Rust 1.75+",
+    "subsequent": "C",
+    "phase": "附录"
+  },
+  "C": {
+    "depth": "参考",
+    "prereq": "032",
+    "require": "Rust 1.75+",
+    "subsequent": "D",
+    "phase": "附录"
+  },
+  "D": {
+    "depth": "参考",
+    "prereq": "030",
+    "require": "Rust 1.75+",
+    "subsequent": "E",
+    "phase": "附录"
+  },
+  "E": {
+    "depth": "参考",
+    "prereq": "无",
+    "require": "Rust 1.75+",
+    "subsequent": "无",
+    "phase": "附录"
+  },
+  "ADV-A": {
+    "depth": "L3 进阶",
+    "prereq": "032,033",
+    "require": "Rust 1.75+",
+    "subsequent": "ADV-B",
+    "phase": "进阶专题"
+  },
+  "ADV-B": {
+    "depth": "L3 进阶",
+    "prereq": "032,031",
+    "require": "Rust 1.75+",
+    "subsequent": "ADV-C",
+    "phase": "进阶专题"
+  },
+  "ADV-C": {
+    "depth": "L3 进阶",
+    "prereq": "025,026",
+    "require": "Rust 1.75+",
+    "subsequent": "ADV-D",
+    "phase": "进阶专题"
+  },
+  "ADV-D": {
+    "depth": "L3 进阶",
+    "prereq": "036,039,046",
+    "require": "Rust 1.75+",
+    "subsequent": "ADV-E",
+    "phase": "进阶专题"
+  },
+  "ADV-E": {
+    "depth": "L3 进阶",
+    "prereq": "046,052",
+    "require": "Rust 1.75+",
+    "subsequent": "ADV-F",
+    "phase": "进阶专题"
+  },
+  "ADV-F": {
+    "depth": "L3 进阶",
+    "prereq": "051,046",
+    "require": "Rust 1.75+",
+    "subsequent": "ADV-G",
+    "phase": "进阶专题"
+  },
+  "ADV-G": {
+    "depth": "L3 进阶",
+    "prereq": "033,031",
+    "require": "Rust 1.75+",
+    "subsequent": "ADV-H",
+    "phase": "进阶专题"
+  },
+  "ADV-H": {
+    "depth": "L3 进阶",
+    "prereq": "038,046",
+    "require": "Rust 1.75+",
+    "subsequent": "ADV-I",
+    "phase": "进阶专题"
+  },
+  "ADV-I": {
+    "depth": "L3 进阶",
+    "prereq": "051",
+    "require": "Rust 1.75+",
+    "subsequent": "无",
+    "phase": "进阶专题"
+  }
+}
