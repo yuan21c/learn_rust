@@ -146,7 +146,7 @@ assert_eq!(result, Err("缺少用户名"));
 
 反方向可以使用 `Result::ok`，但它会丢弃错误信息：
 
-```rust,playable
+```rust
 let parsed: Result<i32, _> = "42".parse();
 let optional_number = parsed.ok();
 
