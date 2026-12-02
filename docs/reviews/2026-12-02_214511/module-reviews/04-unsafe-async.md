@@ -37,3 +37,29 @@
 Unsafe 的安全契约和 Future/Waker 基础教学总体方向正确；异步章节覆盖了大部分实际工程主题。主要问题在于并发示例的生命周期和关闭语义：Sender 释放时机必须与接收循环配合，spawn 必须满足 Send + 'static，优雅关闭必须真实追踪并等待任务，而不能用固定延时替代。
 
 本轮未运行 Miri、Tokio 或任何 Rust 工具链验证，所有代码结论均为静态判断。
+
+
+## 5. 独立 Rust 测试源码审查
+
+### 5.1 Unsafe Queue 测试源码
+
+文件：src/05-阶段4-高级系统编程/51-unsafe-rust/unsafe_queue_test.rs
+
+- Queue 使用 Box::into_raw 创建节点，并在 pop 中通过 Box::from_raw 重新接管所有权；在 head/tail 始终指向有效队列节点、每个节点只被接管一次的前提下，基本所有权路径成立。
+- pop 在取出最后一个节点时同时将 head 和 tail 置空；Drop 通过重复 pop 清空队列，整体结构合理。
+- 但原始指针不变量没有在结构体或 unsafe 块附近明确记录，作为 Unsafe 教学示例，缺少可审查的安全契约。
+- test_drop 仅创建队列、插入两个元素并在作用域结束时丢弃；没有 DropCounter、计数器或其他可观察断言。即使 Drop 实现未释放节点，该测试仍可能通过，因此不能证明资源已释放。登记为 FR-045。
+
+### 5.2 TimerFuture 独立测试源码
+
+文件：src/05-阶段4-高级系统编程/52-future-waker执行器/timer_future_test.rs
+
+- TimerFuture::poll 在尚未到期时每次调用都会 thread::spawn；没有 started 状态或共享状态来保证只创建一个计时线程。
+- 如果执行器在 Future 到期前多次 poll，会创建多个线程并重复唤醒同一任务。
+- 每个线程都 sleep 完整 duration，而不是剩余时间；如果首次 poll 发生在 start_time 之后，唤醒时间会晚于目标时刻。
+- 唯一测试只验证构造后的 duration，没有轮询 Future、检查 Pending/Ready 或验证 Waker 唤醒行为。
+- 这与第 051 章中通过 started 标志和共享状态避免重复创建线程的 TimerFuture 实现不一致。登记为 FR-044。
+
+## 6. 独立源码结论
+
+这两个文件属于课程纳入范围，不能因其位于章节子目录而遗漏。TimerFuture 测试源码包含真实的 Future 实现缺陷；Unsafe Queue 的 Drop 测试则没有验证其声称的资源释放结果。上述代码均未实际运行或经 Miri 检查。

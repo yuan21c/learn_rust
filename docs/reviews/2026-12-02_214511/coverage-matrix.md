@@ -114,8 +114,8 @@
 | `src/05-阶段4-高级系统编程/094-内存分配器.md` | 课程章节 | Completed | 阶段 4 静态内容审查完成 |
 | `src/05-阶段4-高级系统编程/095-编译优化LLVM-LTO-PGO.md` | 课程章节 | Completed | 阶段 4 静态内容审查完成 |
 | `src/05-阶段4-高级系统编程/096-编译速度提升.md` | 课程章节 | Completed | 阶段 4 静态内容审查完成 |
-| `src/05-阶段4-高级系统编程/51-unsafe-rust/unsafe_queue_test.rs` | 课程章节 | Not Started | 待后续阶段审查 |
-| `src/05-阶段4-高级系统编程/52-future-waker执行器/timer_future_test.rs` | 课程章节 | Not Started | 待后续阶段审查 |
+| `src/05-阶段4-高级系统编程/51-unsafe-rust/unsafe_queue_test.rs` | 课程章节 | Completed | 阶段 4 独立 Rust 源码静态审查完成 |
+| `src/05-阶段4-高级系统编程/52-future-waker执行器/timer_future_test.rs` | 课程章节 | Completed | 阶段 4 独立 Rust 源码静态审查完成 |
 | `src/06-阶段5-毕业工程实战/097-我们到底需不需要链表.md` | 课程章节 | Not Started | 待后续阶段审查 |
 | `src/06-阶段5-毕业工程实战/098-构建单线程Web服务器.md` | 课程章节 | Not Started | 待后续阶段审查 |
 | `src/06-阶段5-毕业工程实战/099-不太优秀的单向链表栈.md` | 课程章节 | Not Started | 待后续阶段审查 |
@@ -327,21 +327,21 @@
 | 附录 | `src/附录/`（5 个 Markdown 文件） | Not Started | 待检查辅助学习价值和正文引用 |
 | 练习体系 | `src/exercises/`（31 个练习目录及集合级文件） | In Progress | 已初读练习总览和模板；逐项内容、代码和先修关系待审查 |
 | 项目体系 | `src/projects/`（15 个 Cargo 工程、7 个项目说明文件） | In Progress | 已初读 7 份项目说明；工程源码和 Cargo 配置待审查 |
-| 独立 Rust 源码 | 阶段 4 下 2 个独立测试源码文件 | Not Started | 待确认与章节正文及独立工程的关系 |
+| 独立 Rust 源码 | 阶段 4 下 2 个独立测试源码文件 | Completed | 已审查 unsafe_queue_test.rs 与 timer_future_test.rs；FR-044、FR-045 |
 | 图书与工程配置 | 根 Cargo、mdBook、工具链、格式/静态分析、CI、CSS | In Progress | 已初读主要入口配置；完整一致性检查待完成 |
 
 ## 三、状态统计
 
 - 文件级纳入对象：281
 - In Progress：16
-- Not Started：171
-- Completed：94
+- Not Started：169
+- Completed：96
 - Limited：0
 - Not Applicable：0
 - 内容级对象：32
 - 内容级 In Progress：4
-- 内容级 Not Started：4
-- 内容级 Completed：24
+- 内容级 Not Started：3
+- 内容级 Completed：25
 
 ## 四、更新规则
 

@@ -693,3 +693,34 @@ tokio::spawn 要求 Future 满足 Send + 'static，输出也必须 Send + 'stati
 ### 问题说明
 
 完整服务器示例通过 tokio::spawn 启动连接任务，但没有保存 JoinHandle、使用 JoinSet 或其他任务跟踪机制；收到 shutdown 信号后仅 sleep 固定时长。固定延时不能证明所有连接任务已经完成，也不能保证任务中的资源已清理。虽然正文注明示例为简化实现，但“优雅关闭”目标需要明确指出真正的关闭协议必须停止接收、通知任务、等待任务完成并处理超时/强制终止。
+
+
+## FR-044：TimerFuture 每次 poll 都创建新线程且没有测试唤醒行为
+
+- **优先级：** P1
+- **状态：** Open
+- **类别：** Future 实现 / 并发资源管理 / 测试覆盖
+- **证据文件：** src/05-阶段4-高级系统编程/52-future-waker执行器/timer_future_test.rs
+
+### 证据
+
+poll 在未到期时无条件 thread::spawn，线程 sleep 完整 duration 后 wake；结构体没有 started 标志或共享状态。唯一测试只断言 TimerFuture::new 保存了 duration。
+
+### 问题说明
+
+Future 可以在 Pending 后被多次 poll。当前实现每次 poll 都会创建一个新线程，造成重复线程和多次唤醒；若首次 poll 晚于创建时刻，线程仍睡完整 duration，导致唤醒延迟。测试没有覆盖 poll、Pending/Ready 转换或 Waker 行为，无法发现这些缺陷。该实现也与第 051 章更完整的 TimerFuture 设计不一致。
+
+## FR-045：Unsafe Queue 的 test_drop 没有验证节点是否真正释放
+
+- **优先级：** P2
+- **状态：** Open
+- **类别：** Unsafe 测试 / 资源释放 / 验收质量
+- **证据文件：** src/05-阶段4-高级系统编程/51-unsafe-rust/unsafe_queue_test.rs
+
+### 证据
+
+test_drop 只创建 Queue、push 两个元素，然后在函数结束时让 Queue 离开作用域；没有断言、DropCounter 或其他资源释放观测机制。
+
+### 问题说明
+
+该测试即使 Queue::drop 未正确释放节点也可能通过，因此测试名称和注释所声称的“所有元素已释放”没有被验证。Unsafe Queue 示例还应明确记录 head/tail、节点唯一所有权和 Box::from_raw 接管次数等安全不变量。
