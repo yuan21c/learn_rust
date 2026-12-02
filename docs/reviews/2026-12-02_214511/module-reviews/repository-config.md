@@ -10,7 +10,7 @@
 
 README 的目录树和快速开始命令仍引用根目录 examples/、projects/、tests/ 等路径，例如 examples/unsafe_queue 和 projects/cli-args-parser。当前仓库没有这些根目录；实际工程位于 src/projects/，练习位于 src/exercises/。
 
-因此 README 中的目录结构、快速开始路径和部分项目入口不能按原样执行。根 Cargo.toml 也使用相同的旧路径，形成文档和 workspace 配置的系统性路径偏差，关联 FR-048。
+因此 README 中的目录结构、快速开始路径和部分项目入口不能按原样执行。根 Cargo.toml 也使用相同的旧路径，形成文档和 workspace 配置的系统性路径偏差，关联 FR-001。
 
 ## 2. Cargo Workspace
 

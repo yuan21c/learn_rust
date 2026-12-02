@@ -5,7 +5,8 @@
 - 固定内容审查基线：2388a40339d5f390c3219a2096821a7770d43d90
 - 固定基线 tree：a58477f3237256f055fc9e9bfab554022e573d52
 - 审查完成时项目源状态：d5e7f42a110ee9cb156a60595975b5b2eabf07d5
-- 审查归档最后已知提交：38fe8c8e72292a49fa57a35271400a2e93f61c21
+- 审查归档主体提交：092fedabe2f9f3d3c0d50882f3997a1af86a5c2b
+- 最后一次元数据一致性校正：本次提交（仅更新审查归档，不修改教程内容）
 - Findings：FR-001–FR-077
 - 覆盖：277 Completed、4 Limited；内容级 38 项 Completed
 - 验证：静态审查；未执行 Cargo、Clippy、Miri、mdBook、Playground 或 CI。

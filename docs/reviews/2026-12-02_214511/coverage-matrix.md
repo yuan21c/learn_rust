@@ -250,10 +250,10 @@
 | `src/exercises/Cargo.toml` | 练习工程与说明 | Completed | 练习工程静态审查完成 |
 | `src/exercises/README.md` | 练习工程与说明 | Completed | 配置/导航/资源静态审查完成 |
 | `src/exercises/template.md` | 练习工程与说明 | Completed | 配置/导航/资源静态审查完成 |
-| `src/fonts/FZSSK.TTF` | 图书字体资源 | Completed | 配置/导航/资源静态审查完成 |
-| `src/fonts/FZXBS_GBK.ttf` | 图书字体资源 | Completed | 配置/导航/资源静态审查完成 |
-| `src/fonts/MesloLGS NF Regular.ttf` | 图书字体资源 | Completed | 配置/导航/资源静态审查完成 |
-| `src/fonts/MesloLGS-LXGW-WenKai-Regular.ttf` | 图书字体资源 | Completed | 配置/导航/资源静态审查完成 |
+| `src/fonts/FZSSK.TTF` | 图书字体资源 | Limited | 仅核对文件存在和引用路径；未检查字形覆盖、授权及实际渲染 |
+| `src/fonts/FZXBS_GBK.ttf` | 图书字体资源 | Limited | 仅核对文件存在和引用路径；未检查字形覆盖、授权及实际渲染 |
+| `src/fonts/MesloLGS NF Regular.ttf` | 图书字体资源 | Limited | 仅核对文件存在和引用路径；未检查字形覆盖、授权及实际渲染 |
+| `src/fonts/MesloLGS-LXGW-WenKai-Regular.ttf` | 图书字体资源 | Limited | 仅核对文件存在和引用路径；未检查字形覆盖、授权及实际渲染 |
 | `src/projects/专精项目组.md` | 项目工程与说明 | Completed | 项目说明、Cargo 配置和源码已审查 |
 | `src/projects/cli-args-parser.md` | 项目工程与说明 | Completed | 项目说明、Cargo 配置和源码已审查 |
 | `src/projects/cli-args-parser/Cargo.toml` | 项目工程与说明 | Completed | 独立项目工程静态审查完成 |
@@ -334,6 +334,7 @@
 | 独立 Rust 源码 | 阶段 4 下 2 个独立测试源码文件 | Completed | 已审查 unsafe_queue_test.rs 与 timer_future_test.rs；FR-044、FR-045 |
 | 图书与工程配置 | 根 Cargo、mdBook、工具链、格式/静态分析、CI、CSS | Completed | 根配置、README、SUMMARY、CI 和字体资源已静态审查；FR-073–FR-076，并关联 FR-001、FR-002、FR-071 |
 
+
 | 跨模块交叉审查 | 全部知识模块、练习、项目、专题、附录和配置 | Completed | 已完成概念一致性、先修关系、难度和实践迁移交叉审查；见 cross-module-review.md |
 | 综合评估与最终报告 | findings.md、design-recommendations.md、final-report.md | Completed | 77 项 Findings、12 项架构建议及最终报告已完成 |
 
@@ -342,10 +343,10 @@
 - 文件级纳入对象：281
 - In Progress：0
 - Not Started：0
-- Completed：281
-- Limited：0
+- Completed：277
+- Limited：4
 - Not Applicable：0
-- 内容级对象：36
+- 内容级对象：38
 - 内容级 In Progress：0
 - 内容级 Not Started：0
 - 内容级 Completed：38
