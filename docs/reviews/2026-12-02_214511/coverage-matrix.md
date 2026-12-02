@@ -53,20 +53,20 @@
 | `src/03-阶段2-核心抽象/033-生命周期借用检查器的时间维度.md` | 课程章节 | Completed | 阶段 2 静态内容审查完成 |
 | `src/03-阶段2-核心抽象/034-编写测试.md` | 课程章节 | Completed | 阶段 2 静态内容审查完成 |
 | `src/03-阶段2-核心抽象/035-测试的组织.md` | 课程章节 | Completed | 阶段 2 静态内容审查完成 |
-| `src/04-阶段3-内存与并发/036-BoxT指向堆上数据.md` | 课程章节 | Not Started | 待后续阶段审查 |
-| `src/04-阶段3-内存与并发/037-通过DerefTrait将智能指针当作常规引用处理.md` | 课程章节 | Not Started | 待后续阶段审查 |
-| `src/04-阶段3-内存与并发/038-DropTrait运行清理代码.md` | 课程章节 | Not Started | 待后续阶段审查 |
-| `src/04-阶段3-内存与并发/039-RcTArcT实现1vN所有权机制.md` | 课程章节 | Not Started | 待后续阶段审查 |
-| `src/04-阶段3-内存与并发/040-CellT与RefCellT内部可变性.md` | 课程章节 | Not Started | 待后续阶段审查 |
-| `src/04-阶段3-内存与并发/041-线程与并行.md` | 课程章节 | Not Started | 待后续阶段审查 |
-| `src/04-阶段3-内存与并发/042-消息传递通道.md` | 课程章节 | Not Started | 待后续阶段审查 |
-| `src/04-阶段3-内存与并发/043-线程同步锁Condvar和信号量.md` | 课程章节 | Not Started | 待后续阶段审查 |
-| `src/04-阶段3-内存与并发/044-Send与Sync与线程安全.md` | 课程章节 | Not Started | 待后续阶段审查 |
-| `src/04-阶段3-内存与并发/045-全局变量.md` | 课程章节 | Not Started | 待后续阶段审查 |
-| `src/04-阶段3-内存与并发/046-Pin与Unpin固定内存与自引用类型.md` | 课程章节 | Not Started | 待后续阶段审查 |
-| `src/04-阶段3-内存与并发/047-结构体中的自引用.md` | 课程章节 | Not Started | 待后续阶段审查 |
-| `src/04-阶段3-内存与并发/048-Atomic原子操作与内存顺序.md` | 课程章节 | Not Started | 待后续阶段审查 |
-| `src/04-阶段3-内存与并发/049-PhantomData所有权标记.md` | 课程章节 | Not Started | 待后续阶段审查 |
+| `src/04-阶段3-内存与并发/036-BoxT指向堆上数据.md` | 课程章节 | Completed | 阶段 3 静态内容审查完成 |
+| `src/04-阶段3-内存与并发/037-通过DerefTrait将智能指针当作常规引用处理.md` | 课程章节 | Completed | 阶段 3 静态内容审查完成 |
+| `src/04-阶段3-内存与并发/038-DropTrait运行清理代码.md` | 课程章节 | Completed | 阶段 3 静态内容审查完成 |
+| `src/04-阶段3-内存与并发/039-RcTArcT实现1vN所有权机制.md` | 课程章节 | Completed | 阶段 3 静态内容审查完成 |
+| `src/04-阶段3-内存与并发/040-CellT与RefCellT内部可变性.md` | 课程章节 | Completed | 阶段 3 静态内容审查完成 |
+| `src/04-阶段3-内存与并发/041-线程与并行.md` | 课程章节 | Completed | 阶段 3 静态内容审查完成 |
+| `src/04-阶段3-内存与并发/042-消息传递通道.md` | 课程章节 | Completed | 阶段 3 静态内容审查完成 |
+| `src/04-阶段3-内存与并发/043-线程同步锁Condvar和信号量.md` | 课程章节 | Completed | 阶段 3 静态内容审查完成 |
+| `src/04-阶段3-内存与并发/044-Send与Sync与线程安全.md` | 课程章节 | Completed | 阶段 3 静态内容审查完成 |
+| `src/04-阶段3-内存与并发/045-全局变量.md` | 课程章节 | Completed | 阶段 3 静态内容审查完成 |
+| `src/04-阶段3-内存与并发/046-Pin与Unpin固定内存与自引用类型.md` | 课程章节 | Completed | 阶段 3 静态内容审查完成 |
+| `src/04-阶段3-内存与并发/047-结构体中的自引用.md` | 课程章节 | Completed | 阶段 3 静态内容审查完成 |
+| `src/04-阶段3-内存与并发/048-Atomic原子操作与内存顺序.md` | 课程章节 | Completed | 阶段 3 静态内容审查完成 |
+| `src/04-阶段3-内存与并发/049-PhantomData所有权标记.md` | 课程章节 | Completed | 阶段 3 静态内容审查完成 |
 | `src/05-阶段4-高级系统编程/050-不安全Rust五种兵器与unsafe块.md` | 课程章节 | Not Started | 待后续阶段审查 |
 | `src/05-阶段4-高级系统编程/051-FutureWaker执行器.md` | 课程章节 | Not Started | 待后续阶段审查 |
 | `src/05-阶段4-高级系统编程/052-asyncawait入门.md` | 课程章节 | Not Started | 待后续阶段审查 |
@@ -311,7 +311,12 @@
 | Trait 与动态分发 | `src/03-阶段2-核心抽象/032` | Completed | 静态内容审查完成 |
 | 生命周期与借用检查 | `src/03-阶段2-核心抽象/033` | Completed | 静态内容审查完成 |
 | 测试体系 | `src/03-阶段2-核心抽象/034-035` | Completed | 静态内容审查完成；FR-015、FR-016 |
-| 阶段 3：内存与并发 | `src/04-阶段3-内存与并发/`（14 个章节） | Not Started | 待阶段二按知识模块深入审查 |
+| 阶段 3：内存与并发 | `src/04-阶段3-内存与并发/`（14 个章节） | Completed | 14 章已逐章静态审查；见 module-reviews/03-memory-concurrency.md |
+| 智能指针与内部可变性 | `src/04-阶段3-内存与并发/036-040` | Completed | 静态内容审查完成；FR-002、FR-017、FR-022、FR-024 |
+| 线程、消息传递与同步 | `src/04-阶段3-内存与并发/041-044` | Completed | 静态内容审查完成；FR-021、FR-026 |
+| 全局状态 | `src/04-阶段3-内存与并发/045` | Completed | 静态内容审查完成；FR-023 |
+| Pin 与自引用 | `src/04-阶段3-内存与并发/046-047` | Completed | 静态内容审查完成；FR-019、FR-020、FR-025 |
+| Atomic 与 PhantomData | `src/04-阶段3-内存与并发/048-049` | Completed | 静态内容审查完成；Atomic/PhantomData 已审查 |
 | 阶段 4：高级系统编程 | `src/05-阶段4-高级系统编程/`（47 个章节） | Not Started | 待阶段二按知识模块深入审查 |
 | 阶段 5：毕业工程实战 | `src/06-阶段5-毕业工程实战/`（13 个章节） | Not Started | 待阶段二按知识模块深入审查 |
 | 深度专题 | `src/专题库/`（19 个 Markdown 文件） | Not Started | 待与主线知识模块交叉核对 |
@@ -325,14 +330,14 @@
 
 - 文件级纳入对象：281
 - In Progress：16
-- Not Started：232
-- Completed：33
+- Not Started：218
+- Completed：47
 - Limited：0
 - Not Applicable：0
-- 内容级对象：23
+- 内容级对象：28
 - 内容级 In Progress：4
 - 内容级 Not Started：6
-- 内容级 Completed：13
+- 内容级 Completed：19
 
 ## 四、更新规则
 

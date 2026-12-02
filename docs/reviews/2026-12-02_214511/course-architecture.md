@@ -132,3 +132,18 @@ README 的项目结构和运行命令也使用根目录 `examples/`、`projects/
 - 测试练习仍保留旧章节编号引用，已纳入 FR-006。
 
 阶段 2 的主要风险不是知识架构，而是示例一致性和跨章引用维护。后续需要检查这些抽象知识是否在阶段 3 并发/智能指针和阶段 4 Unsafe/异步内容中得到准确应用。
+
+
+## 11. 阶段 3 深度审查结果
+
+阶段 3 的 14 个章节已逐章完成静态审查，详见 module-reviews/03-memory-concurrency.md。
+
+初步结论：
+- 智能指针 → 并发共享 → Pin/自引用/Atomic/PhantomData 的总体顺序有逻辑。
+- Cell/RefCell、Condvar、Send/Sync、Atomic 和 PhantomData 的核心机制解释总体较好。
+- Drop 字段析构顺序、Arc 引用计数内存序、Pin API 示例和 mpsc 通道关闭条件存在重要错误。
+- static 初始化和 Sync 条件说明不准确。
+- Pin 章节的相关阅读和安全模板链接无法解析；Rc/Arc 章节有 Markdown 围栏错误。
+- 本轮没有运行 Miri，Unsafe 代码和自引用示例仅经过静态审查。
+
+阶段 3 的知识主题不宜仅因内容复杂就整体后移；更需要在修正关键语义错误的同时，检查阶段 2 的生命周期/Trait 教学是否足以支撑这些主题，以及阶段 4 的 Unsafe/异步内容是否准确复用 Pin、Send/Sync 和内存顺序模型。
