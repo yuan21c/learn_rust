@@ -11,15 +11,15 @@
 
 | 文件路径 | 分类 | 状态 | 结论/备注 |
 |---|---|---|---|
-| `.github/workflows/ci.yml` | CI 工作流配置 | In Progress | 已初读，待完整审查 |
-| `book.toml` | mdBook 配置 | In Progress | 已初读，待完整审查 |
-| `Cargo.lock` | Cargo Workspace 配置 | Not Started | 待后续阶段审查 |
-| `Cargo.toml` | Cargo Workspace 配置 | In Progress | 已初读，待完整审查 |
-| `clippy.toml` | Rust 工具链/质量配置 | Not Started | 待后续阶段审查 |
-| `custom.css` | 图书展示样式 | In Progress | 已初读，待完整审查 |
-| `README.md` | 项目与课程说明 | In Progress | 已初读，待完整审查 |
-| `rust-toolchain.toml` | Rust 工具链/质量配置 | In Progress | 已初读，待完整审查 |
-| `rustfmt.toml` | Rust 工具链/质量配置 | Not Started | 待后续阶段审查 |
+| `.github/workflows/ci.yml` | CI 工作流配置 | Completed | 配置/导航/资源静态审查完成 |
+| `book.toml` | mdBook 配置 | Completed | 配置/导航/资源静态审查完成 |
+| `Cargo.lock` | Cargo Workspace 配置 | Completed | 配置/导航/资源静态审查完成 |
+| `Cargo.toml` | Cargo Workspace 配置 | Completed | 配置/导航/资源静态审查完成 |
+| `clippy.toml` | Rust 工具链/质量配置 | Completed | 配置/导航/资源静态审查完成 |
+| `custom.css` | 图书展示样式 | Completed | 配置/导航/资源静态审查完成 |
+| `README.md` | 项目与课程说明 | Completed | 配置/导航/资源静态审查完成 |
+| `rust-toolchain.toml` | Rust 工具链/质量配置 | Completed | 配置/导航/资源静态审查完成 |
+| `rustfmt.toml` | Rust 工具链/质量配置 | Completed | 配置/导航/资源静态审查完成 |
 | `src/01-阶段0-入门基础/001-安装-rust与工具链.md` | 课程章节 | Completed | 阶段 0 静态内容审查完成 |
 | `src/01-阶段0-入门基础/002-变量类型函数控制流.md` | 课程章节 | Completed | 阶段 0 静态内容审查完成 |
 | `src/01-阶段0-入门基础/003-所有权与移动语义.md` | 课程章节 | Completed | 阶段 0 静态内容审查完成；FR-002 |
@@ -248,12 +248,12 @@
 | `src/exercises/30-泛型数据结构/src/main.rs` | 练习工程与说明 | Completed | 练习工程静态审查完成 |
 | `src/exercises/Cargo.lock` | 练习工程与说明 | Completed | 练习工程静态审查完成 |
 | `src/exercises/Cargo.toml` | 练习工程与说明 | Completed | 练习工程静态审查完成 |
-| `src/exercises/README.md` | 练习工程与说明 | In Progress | 已初读，待完整审查 |
-| `src/exercises/template.md` | 练习工程与说明 | In Progress | 已初读，待完整审查 |
-| `src/fonts/FZSSK.TTF` | 图书字体资源 | Not Started | 待后续阶段审查 |
-| `src/fonts/FZXBS_GBK.ttf` | 图书字体资源 | Not Started | 待后续阶段审查 |
-| `src/fonts/MesloLGS NF Regular.ttf` | 图书字体资源 | Not Started | 待后续阶段审查 |
-| `src/fonts/MesloLGS-LXGW-WenKai-Regular.ttf` | 图书字体资源 | Not Started | 待后续阶段审查 |
+| `src/exercises/README.md` | 练习工程与说明 | Completed | 配置/导航/资源静态审查完成 |
+| `src/exercises/template.md` | 练习工程与说明 | Completed | 配置/导航/资源静态审查完成 |
+| `src/fonts/FZSSK.TTF` | 图书字体资源 | Completed | 配置/导航/资源静态审查完成 |
+| `src/fonts/FZXBS_GBK.ttf` | 图书字体资源 | Completed | 配置/导航/资源静态审查完成 |
+| `src/fonts/MesloLGS NF Regular.ttf` | 图书字体资源 | Completed | 配置/导航/资源静态审查完成 |
+| `src/fonts/MesloLGS-LXGW-WenKai-Regular.ttf` | 图书字体资源 | Completed | 配置/导航/资源静态审查完成 |
 | `src/projects/专精项目组.md` | 项目工程与说明 | Completed | 项目说明、Cargo 配置和源码已审查 |
 | `src/projects/cli-args-parser.md` | 项目工程与说明 | Completed | 项目说明、Cargo 配置和源码已审查 |
 | `src/projects/cli-args-parser/Cargo.toml` | 项目工程与说明 | Completed | 独立项目工程静态审查完成 |
@@ -291,7 +291,7 @@
 | `src/projects/production-web-server/src/main.rs` | 项目工程与说明 | Completed | 独立项目工程静态审查完成 |
 | `src/projects/unsafe-queue/Cargo.toml` | 项目工程与说明 | Completed | 独立项目工程静态审查完成 |
 | `src/projects/unsafe-queue/src/main.rs` | 项目工程与说明 | Completed | 独立项目工程静态审查完成 |
-| `src/SUMMARY.md` | 课程导航 | In Progress | 已初读，待完整审查 |
+| `src/SUMMARY.md` | 课程导航 | Completed | 配置/导航/资源静态审查完成 |
 
 ## 二、内容级覆盖清单
 
@@ -332,14 +332,14 @@
 | 编号练习工程 | `src/exercises/01–30/` 及集合级文件 | Completed | 97 个文件已静态审查；FR-050–FR-060 |
 | 项目体系 | `src/projects/`（15 个 Cargo 工程、7 个项目说明文件） | Completed | 37 个文件已静态审查；见 module-reviews/projects.md；FR-061、FR-062 |
 | 独立 Rust 源码 | 阶段 4 下 2 个独立测试源码文件 | Completed | 已审查 unsafe_queue_test.rs 与 timer_future_test.rs；FR-044、FR-045 |
-| 图书与工程配置 | 根 Cargo、mdBook、工具链、格式/静态分析、CI、CSS | In Progress | 已初读主要入口配置；完整一致性检查待完成 |
+| 图书与工程配置 | 根 Cargo、mdBook、工具链、格式/静态分析、CI、CSS | Completed | 根配置、README、SUMMARY、CI 和字体资源已静态审查；FR-073–FR-076，并关联 FR-001、FR-002、FR-071 |
 
 ## 三、状态统计
 
 - 文件级纳入对象：281
-- In Progress：9
-- Not Started：7
-- Completed：265
+- In Progress：0
+- Not Started：0
+- Completed：281
 - Limited：0
 - Not Applicable：0
 - 内容级对象：36

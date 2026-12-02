@@ -176,3 +176,12 @@ README 的项目结构和运行命令也使用根目录 `examples/`、`projects/
 - 毕业验收要求覆盖面广，但项目级验收标准仍较抽象，缺少可验证的差异化 rubric。
 
 六个课程阶段的章节正文审查已完成；独立练习、项目工程、专题库和附录尚未完成专项审查，因此不能据此宣称整个课程体系已完成全量审查。
+
+
+## 14. 仓库布局与课程导航审查
+
+根 Cargo workspace 和 README 仍引用根目录 examples/、projects/ 路径，而实际项目位于 src/projects/；练习位于独立的 src/exercises/ workspace。根 CI 没有安装 mdBook/playground 预处理器，也没有单独检查练习 workspace。
+
+SUMMARY 的 137 个本地链接均可解析，但实际编号章节文件为 107 个，缺少 028、029，且 109 毕业验收重复列出。练习 README 未纳入 SUMMARY，降低了练习库的可发现性。
+
+详细证据见 module-reviews/repository-config.md；相关 Findings：FR-002、FR-001、FR-073–FR-076。

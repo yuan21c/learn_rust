@@ -770,7 +770,7 @@ test_drop 只创建 Queue、push 两个元素，然后在函数结束时让 Queu
 
 ### 问题说明
 
-Miri 不是静态证明器，也不是编译期 UB 分析器。它只能检查实际执行路径上被触发的操作，未报告错误不能证明未执行路径或所有可能输入均无 UB。安装命令应明确选择 nightly 工具链，并把 Miri 结果表述为动态检测证据，而不是正确性证明。专题 Q 还把 -Zmiri-disable-isolation 放在 cargo miri test -- 后，未明确区分传给测试二进制的参数与 Miri 参数。
+Miri 不是静态证明器，也不是编译期 UB 分析器。它只能检查实际执行路径上被触发的操作，未报告错误不能证明未执行路径或所有可能输入均无 UB。安装命令应明确选择 nightly 工具链，并把 Miri 结果表述为动态检测证据，而不是正确性证明。仓库 rust-toolchain.toml 与 CI 也在 stable 1.75/stable 环境中请求 Miri，无法满足其 nightly 工具链要求。专题 Q 还把 -Zmiri-disable-isolation 放在 cargo miri test -- 后，未明确区分传给测试二进制的参数与 Miri 参数。
 
 ## FR-049：多线程 Web 服务器示例缺少 TcpStream 导入并遗漏 move 捕获
 
@@ -1101,3 +1101,54 @@ rustfmt.toml 中 imports_granularity 和 group_imports 属于 nightly-only 配�
 “当前稳定版本”是时间敏感信息，应标注更新时间并持续更新。当前版本表已落后于官方稳定版本。
 
 参考：https://blog.rust-lang.org/2026/11/27/Rust-1.100.1/
+
+
+## FR-073：课程编号缺口、章节总数和 SUMMARY 导航重复不一致
+
+- **优先级：** P2
+- **状态：** Open
+- **类别：** 课程导航 / 编号 / 信息架构
+- **证据文件：** README.md、src/SUMMARY.md、src/projects/config-parser.md
+
+### 证据
+
+1. 当前编号章节文件共 107 个，编号范围 001–109，缺少 028 和 029；README 声称有 109 章。
+2. config-parser 项目先修要求写为 027–030，包含不存在的 028、029。
+3. SUMMARY 中 109 毕业验收重复出现两次。
+
+### 问题说明
+
+章节编号、实际文件数量、先修引用和导航结构不一致。若 028/029 是预留编号，应明确标注；否则应修复章节编号与引用。重复的毕业验收导航项应消除。
+
+## FR-074：CI 调用 mdBook 构建但没有安装 mdBook 和 playground 预处理器
+
+- **优先级：** P1
+- **状态：** Open
+- **类别：** CI / mdBook / 构建配置
+- **证据文件：** .github/workflows/ci.yml、book.toml
+
+### 问题说明
+
+工作流直接调用 mdbook build，却没有安装 mdBook；book.toml 还声明 playground preprocessor，工作流也没有安装对应预处理器。当前 CI 没有完整构建依赖准备步骤，不能保证文档构建任务可执行。
+
+## FR-075：根 CI 未覆盖独立练习 Cargo Workspace
+
+- **优先级：** P2
+- **状态：** Open
+- **类别：** CI / 测试覆盖 / 练习工程
+- **证据文件：** .github/workflows/ci.yml、src/exercises/Cargo.toml
+
+### 问题说明
+
+src/exercises/Cargo.toml 定义独立 workspace，但根 CI 只对根 workspace 执行 cargo test/clippy，没有单独调用练习 workspace。练习代码因此不在当前 CI 自动检查范围内。
+
+## FR-076：练习库未进入 mdBook 导航，README 又指向不存在的 examples 目录
+
+- **优先级：** P2
+- **状态：** Open
+- **类别：** 学习路径 / 可发现性 / 导航
+- **证据文件：** src/SUMMARY.md、src/exercises/README.md、README.md
+
+### 问题说明
+
+src/exercises/README.md 未纳入 SUMMARY，mdBook 导航无法直接发现练习库；根 README 指向不存在的根目录 examples/，也没有提供 src/exercises 的正确入口。练习体系虽存在于仓库，但缺少可靠的课程导航入口。
