@@ -135,7 +135,7 @@ fn dangling() -> &str {
 - 第 007 章使用 11.x；第 010–012 章使用 14.x–16.x。
 - 第 017–024 章使用 18.x–25.x；第 025–027 章使用 37.x、38.x、40.x；第 030 章却使用 39.x。
 - 第 019 章重复使用 20.4。
-- 第 014 章仍将可恢复错误指向第 27 章；第 017 章提到当前章节体系中不存在的第 2 章 Hello World；第 022 章引用第 28、60 章，其中 028 没有对应文件且 060 实际为优雅关闭；第 025 章把线程章节指向第 52 章，而当前第 052 章是 async/await；第 039 章把 Weak 详细内容指向第 49 章，而当前第 049 章是 PhantomData；第 106 章仍把线程池基础指向第 88 章（当前为内存布局），第 107 章把异步 I/O 指向第 83 章（当前为 FFI），第 108 章把优雅关闭指向第 86 章（当前为 perf）；练习 README 又把练习序号直接当课程章节号，例如练习 01 写第 01 章，而实际对应第 002 章；总览映射也使用旧编号；专题库和附录多章仍使用旧小节编号。
+- 第 014 章仍将可恢复错误指向第 27 章；第 017 章提到当前章节体系中不存在的第 2 章 Hello World；第 022 章引用第 28、60 章，其中 028 没有对应文件且 060 实际为优雅关闭；第 025 章把线程章节指向第 52 章，而当前第 052 章是 async/await；第 039 章把 Weak 详细内容指向第 49 章，而当前第 049 章是 PhantomData；第 106 章仍把线程池基础指向第 88 章（当前为内存布局），第 107 章把异步 I/O 指向第 83 章（当前为 FFI），第 108 章把优雅关闭指向第 86 章（当前为 perf）；练习 README 又把练习序号直接当课程章节号，例如练习 01 写第 01 章，而实际对应第 002 章；总览映射也使用旧编号；linked-list.md 和 production-web-server.md 等项目说明仍引用旧工程路径；专题库和附录多章仍使用旧小节编号。
 
 ### 问题说明
 
@@ -926,3 +926,48 @@ main.rs 使用 Tokio 和 futures API，但 Cargo.toml 没有对应 dependencies�
 ### 问题说明
 
 模板建议执行 cargo build --example exercise-xx，但练习工程采用 src/main.rs 二进制目标，没有 examples/exercise-xx.rs。模板还链接到仓库不存在的 docs/exercise-solutions 目录。按模板创建或执行练习会得到错误的命令和失效的参考路径。
+
+
+## FR-061：多份项目说明对应的 Cargo 工程仍是占位实现
+
+- **优先级：** P1
+- **状态：** Open
+- **类别：** 项目实践 / 教学承接 / 工程完整性
+- **证据文件：**
+  - src/projects/config-parser/src/lib.rs
+  - src/projects/data-pipeline/src/lib.rs
+  - src/projects/ffi-redis-simplified/src/main.rs
+  - src/projects/linked-list/v1-stack/src/main.rs
+  - src/projects/linked-list/v2-box/src/main.rs
+  - src/projects/linked-list/v3-rc/src/main.rs
+  - src/projects/linked-list/v4-unsafe/src/main.rs
+  - src/projects/linked-list/v5-double-ended/src/main.rs
+  - src/projects/linked-list/v6-production/src/main.rs
+  - src/projects/multi-threaded-file-processor/src/main.rs
+  - src/projects/production-web-server/src/main.rs
+
+### 证据
+
+上述工程源码仍是 Cargo 模板 add 函数或 Hello World；对应项目说明却描述完整配置解析、数据管道、FFI Redis、六种链表、并发文件处理或生产级 Web 服务器。
+
+### 问题说明
+
+项目规格与工程源码严重脱节。学习者无法按说明完成项目，也无法从工程目录获得所承诺的参考实现或测试体系。项目状态必须明确区分规格文档、starter、阶段实现和完整参考实现。
+
+## FR-062：CLI 项目实现与项目说明不一致且存在静态编译问题
+
+- **优先级：** P1
+- **状态：** Open
+- **类别：** 项目目标 / Cargo 依赖 / 所有权
+- **证据文件：** src/projects/cli-args-parser.md、src/projects/cli-args-parser/Cargo.toml、src/projects/cli-args-parser/src/main.rs
+
+### 证据
+
+1. README 要求手写参数解析、不使用 clap/serde、不做持久化；实际代码使用 Clap derive、Serde 和 todos.json 持久化。
+2. main.rs 调用 serde_json，但 Cargo.toml 没有 serde_json 依赖。
+3. 添加 Todo 时 description 被移动到 Todo 后又用于 println!。
+
+### 问题说明
+
+项目目标、依赖边界和实现不一致；缺失 serde_json 依赖及 use-after-move 还会导致代码无法编译。该项目目前不能作为阶段 0 手写参数解析器的可靠参考实现。
+

@@ -254,43 +254,43 @@
 | `src/fonts/FZXBS_GBK.ttf` | 图书字体资源 | Not Started | 待后续阶段审查 |
 | `src/fonts/MesloLGS NF Regular.ttf` | 图书字体资源 | Not Started | 待后续阶段审查 |
 | `src/fonts/MesloLGS-LXGW-WenKai-Regular.ttf` | 图书字体资源 | Not Started | 待后续阶段审查 |
-| `src/projects/专精项目组.md` | 项目工程与说明 | In Progress | 已初读，待完整审查 |
-| `src/projects/cli-args-parser.md` | 项目工程与说明 | In Progress | 已初读，待完整审查 |
-| `src/projects/cli-args-parser/Cargo.toml` | 项目工程与说明 | Not Started | 待后续阶段审查 |
-| `src/projects/cli-args-parser/src/main.rs` | 项目工程与说明 | Not Started | 待后续阶段审查 |
-| `src/projects/config-parser.md` | 项目工程与说明 | In Progress | 已初读，待完整审查 |
-| `src/projects/config-parser/Cargo.toml` | 项目工程与说明 | Not Started | 待后续阶段审查 |
-| `src/projects/config-parser/src/lib.rs` | 项目工程与说明 | Not Started | 待后续阶段审查 |
-| `src/projects/data-pipeline.md` | 项目工程与说明 | In Progress | 已初读，待完整审查 |
-| `src/projects/data-pipeline/Cargo.toml` | 项目工程与说明 | Not Started | 待后续阶段审查 |
-| `src/projects/data-pipeline/src/lib.rs` | 项目工程与说明 | Not Started | 待后续阶段审查 |
-| `src/projects/ffi-redis-simplified/Cargo.toml` | 项目工程与说明 | Not Started | 待后续阶段审查 |
-| `src/projects/ffi-redis-simplified/src/main.rs` | 项目工程与说明 | Not Started | 待后续阶段审查 |
-| `src/projects/future-waker-executor/Cargo.toml` | 项目工程与说明 | Not Started | 待后续阶段审查 |
-| `src/projects/future-waker-executor/src/main.rs` | 项目工程与说明 | Not Started | 待后续阶段审查 |
-| `src/projects/linked-list.md` | 项目工程与说明 | In Progress | 已初读，待完整审查 |
-| `src/projects/linked-list/v1-stack/Cargo.toml` | 项目工程与说明 | Not Started | 待后续阶段审查 |
-| `src/projects/linked-list/v1-stack/src/main.rs` | 项目工程与说明 | Not Started | 待后续阶段审查 |
-| `src/projects/linked-list/v2-box/Cargo.toml` | 项目工程与说明 | Not Started | 待后续阶段审查 |
-| `src/projects/linked-list/v2-box/src/main.rs` | 项目工程与说明 | Not Started | 待后续阶段审查 |
-| `src/projects/linked-list/v3-rc/Cargo.toml` | 项目工程与说明 | Not Started | 待后续阶段审查 |
-| `src/projects/linked-list/v3-rc/src/main.rs` | 项目工程与说明 | Not Started | 待后续阶段审查 |
-| `src/projects/linked-list/v4-unsafe/Cargo.toml` | 项目工程与说明 | Not Started | 待后续阶段审查 |
-| `src/projects/linked-list/v4-unsafe/src/main.rs` | 项目工程与说明 | Not Started | 待后续阶段审查 |
-| `src/projects/linked-list/v5-double-ended/Cargo.toml` | 项目工程与说明 | Not Started | 待后续阶段审查 |
-| `src/projects/linked-list/v5-double-ended/src/main.rs` | 项目工程与说明 | Not Started | 待后续阶段审查 |
-| `src/projects/linked-list/v6-production/Cargo.toml` | 项目工程与说明 | Not Started | 待后续阶段审查 |
-| `src/projects/linked-list/v6-production/src/main.rs` | 项目工程与说明 | Not Started | 待后续阶段审查 |
-| `src/projects/multi-threaded-file-processor.md` | 项目工程与说明 | In Progress | 已初读，待完整审查 |
-| `src/projects/multi-threaded-file-processor/Cargo.toml` | 项目工程与说明 | Not Started | 待后续阶段审查 |
-| `src/projects/multi-threaded-file-processor/src/main.rs` | 项目工程与说明 | Not Started | 待后续阶段审查 |
-| `src/projects/pin-selfref/Cargo.toml` | 项目工程与说明 | Not Started | 待后续阶段审查 |
-| `src/projects/pin-selfref/src/main.rs` | 项目工程与说明 | Not Started | 待后续阶段审查 |
-| `src/projects/production-web-server.md` | 项目工程与说明 | In Progress | 已初读，待完整审查 |
-| `src/projects/production-web-server/Cargo.toml` | 项目工程与说明 | Not Started | 待后续阶段审查 |
-| `src/projects/production-web-server/src/main.rs` | 项目工程与说明 | Not Started | 待后续阶段审查 |
-| `src/projects/unsafe-queue/Cargo.toml` | 项目工程与说明 | Not Started | 待后续阶段审查 |
-| `src/projects/unsafe-queue/src/main.rs` | 项目工程与说明 | Not Started | 待后续阶段审查 |
+| `src/projects/专精项目组.md` | 项目工程与说明 | Completed | 项目说明、Cargo 配置和源码已审查 |
+| `src/projects/cli-args-parser.md` | 项目工程与说明 | Completed | 项目说明、Cargo 配置和源码已审查 |
+| `src/projects/cli-args-parser/Cargo.toml` | 项目工程与说明 | Completed | 独立项目工程静态审查完成 |
+| `src/projects/cli-args-parser/src/main.rs` | 项目工程与说明 | Completed | 独立项目工程静态审查完成 |
+| `src/projects/config-parser.md` | 项目工程与说明 | Completed | 项目说明、Cargo 配置和源码已审查 |
+| `src/projects/config-parser/Cargo.toml` | 项目工程与说明 | Completed | 独立项目工程静态审查完成 |
+| `src/projects/config-parser/src/lib.rs` | 项目工程与说明 | Completed | 独立项目工程静态审查完成 |
+| `src/projects/data-pipeline.md` | 项目工程与说明 | Completed | 项目说明、Cargo 配置和源码已审查 |
+| `src/projects/data-pipeline/Cargo.toml` | 项目工程与说明 | Completed | 独立项目工程静态审查完成 |
+| `src/projects/data-pipeline/src/lib.rs` | 项目工程与说明 | Completed | 独立项目工程静态审查完成 |
+| `src/projects/ffi-redis-simplified/Cargo.toml` | 项目工程与说明 | Completed | 独立项目工程静态审查完成 |
+| `src/projects/ffi-redis-simplified/src/main.rs` | 项目工程与说明 | Completed | 独立项目工程静态审查完成 |
+| `src/projects/future-waker-executor/Cargo.toml` | 项目工程与说明 | Completed | 独立项目工程静态审查完成 |
+| `src/projects/future-waker-executor/src/main.rs` | 项目工程与说明 | Completed | 独立项目工程静态审查完成 |
+| `src/projects/linked-list.md` | 项目工程与说明 | Completed | 项目说明、Cargo 配置和源码已审查 |
+| `src/projects/linked-list/v1-stack/Cargo.toml` | 项目工程与说明 | Completed | 独立项目工程静态审查完成 |
+| `src/projects/linked-list/v1-stack/src/main.rs` | 项目工程与说明 | Completed | 独立项目工程静态审查完成 |
+| `src/projects/linked-list/v2-box/Cargo.toml` | 项目工程与说明 | Completed | 独立项目工程静态审查完成 |
+| `src/projects/linked-list/v2-box/src/main.rs` | 项目工程与说明 | Completed | 独立项目工程静态审查完成 |
+| `src/projects/linked-list/v3-rc/Cargo.toml` | 项目工程与说明 | Completed | 独立项目工程静态审查完成 |
+| `src/projects/linked-list/v3-rc/src/main.rs` | 项目工程与说明 | Completed | 独立项目工程静态审查完成 |
+| `src/projects/linked-list/v4-unsafe/Cargo.toml` | 项目工程与说明 | Completed | 独立项目工程静态审查完成 |
+| `src/projects/linked-list/v4-unsafe/src/main.rs` | 项目工程与说明 | Completed | 独立项目工程静态审查完成 |
+| `src/projects/linked-list/v5-double-ended/Cargo.toml` | 项目工程与说明 | Completed | 独立项目工程静态审查完成 |
+| `src/projects/linked-list/v5-double-ended/src/main.rs` | 项目工程与说明 | Completed | 独立项目工程静态审查完成 |
+| `src/projects/linked-list/v6-production/Cargo.toml` | 项目工程与说明 | Completed | 独立项目工程静态审查完成 |
+| `src/projects/linked-list/v6-production/src/main.rs` | 项目工程与说明 | Completed | 独立项目工程静态审查完成 |
+| `src/projects/multi-threaded-file-processor.md` | 项目工程与说明 | Completed | 项目说明、Cargo 配置和源码已审查 |
+| `src/projects/multi-threaded-file-processor/Cargo.toml` | 项目工程与说明 | Completed | 独立项目工程静态审查完成 |
+| `src/projects/multi-threaded-file-processor/src/main.rs` | 项目工程与说明 | Completed | 独立项目工程静态审查完成 |
+| `src/projects/pin-selfref/Cargo.toml` | 项目工程与说明 | Completed | 独立项目工程静态审查完成 |
+| `src/projects/pin-selfref/src/main.rs` | 项目工程与说明 | Completed | 独立项目工程静态审查完成 |
+| `src/projects/production-web-server.md` | 项目工程与说明 | Completed | 项目说明、Cargo 配置和源码已审查 |
+| `src/projects/production-web-server/Cargo.toml` | 项目工程与说明 | Completed | 独立项目工程静态审查完成 |
+| `src/projects/production-web-server/src/main.rs` | 项目工程与说明 | Completed | 独立项目工程静态审查完成 |
+| `src/projects/unsafe-queue/Cargo.toml` | 项目工程与说明 | Completed | 独立项目工程静态审查完成 |
+| `src/projects/unsafe-queue/src/main.rs` | 项目工程与说明 | Completed | 独立项目工程静态审查完成 |
 | `src/SUMMARY.md` | 课程导航 | In Progress | 已初读，待完整审查 |
 
 ## 二、内容级覆盖清单
@@ -330,7 +330,7 @@
 | 附录 | `src/附录/`（5 个 Markdown 文件） | Not Started | 待检查辅助学习价值和正文引用 |
 | 练习体系 | `src/exercises/`（31 个练习目录及集合级文件） | In Progress | 编号练习 01–30 已完成；练习体系与项目工程交叉评估待完成 |
 | 编号练习工程 | `src/exercises/01–30/` 及集合级文件 | Completed | 97 个文件已静态审查；FR-050–FR-060 |
-| 项目体系 | `src/projects/`（15 个 Cargo 工程、7 个项目说明文件） | In Progress | 已初读 7 份项目说明；工程源码和 Cargo 配置待审查 |
+| 项目体系 | `src/projects/`（15 个 Cargo 工程、7 个项目说明文件） | Completed | 37 个文件已静态审查；见 module-reviews/projects.md；FR-061、FR-062 |
 | 独立 Rust 源码 | 阶段 4 下 2 个独立测试源码文件 | Completed | 已审查 unsafe_queue_test.rs 与 timer_future_test.rs；FR-044、FR-045 |
 | 图书与工程配置 | 根 Cargo、mdBook、工具链、格式/静态分析、CI、CSS | In Progress | 已初读主要入口配置；完整一致性检查待完成 |
 
@@ -338,8 +338,8 @@
 
 - 文件级纳入对象：281
 - In Progress：16
-- Not Started：59
-- Completed：206
+- Not Started：22
+- Completed：243
 - Limited：0
 - Not Applicable：0
 - 内容级对象：36
