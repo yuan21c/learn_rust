@@ -135,7 +135,7 @@ fn dangling() -> &str {
 - 第 007 章使用 11.x；第 010–012 章使用 14.x–16.x。
 - 第 017–024 章使用 18.x–25.x；第 025–027 章使用 37.x、38.x、40.x；第 030 章却使用 39.x。
 - 第 019 章重复使用 20.4。
-- 第 014 章仍将可恢复错误指向第 27 章；第 017 章提到当前章节体系中不存在的第 2 章 Hello World；第 022 章引用第 28、60 章，其中 028 没有对应文件且 060 实际为优雅关闭；第 025 章把线程章节指向第 52 章，而当前第 052 章是 async/await；第 039 章把 Weak 详细内容指向第 49 章，而当前第 049 章是 PhantomData；第 106 章仍把线程池基础指向第 88 章（当前为内存布局），第 107 章把异步 I/O 指向第 83 章（当前为 FFI），第 108 章把优雅关闭指向第 86 章（当前为 perf）；阶段 4–5 多章仍使用旧小节编号并引用旧章节号。
+- 第 014 章仍将可恢复错误指向第 27 章；第 017 章提到当前章节体系中不存在的第 2 章 Hello World；第 022 章引用第 28、60 章，其中 028 没有对应文件且 060 实际为优雅关闭；第 025 章把线程章节指向第 52 章，而当前第 052 章是 async/await；第 039 章把 Weak 详细内容指向第 49 章，而当前第 049 章是 PhantomData；第 106 章仍把线程池基础指向第 88 章（当前为内存布局），第 107 章把异步 I/O 指向第 83 章（当前为 FFI），第 108 章把优雅关闭指向第 86 章（当前为 perf）；练习 README 又把练习序号直接当课程章节号，例如练习 01 写第 01 章，而实际对应第 002 章；总览映射也使用旧编号；专题库和附录多章仍使用旧小节编号。
 
 ### 问题说明
 
@@ -787,3 +787,142 @@ Miri 不是静态证明器，也不是编译期 UB 分析器。它只能检查�
 ### 问题说明
 
 当前代码缺少 TcpStream 导入。更重要的是，线程池任务要求 'static，普通闭包会借用局部 stream，不能满足 Job 的生命周期要求；应通过 move 将连接所有权转移给工作线程。当前示例无法按给出的线程池契约编译。
+
+
+## FR-050：练习 07 模块可见性错误
+
+- **优先级：** P1
+- **状态：** Open
+- **类别：** 模块系统 / 隐私规则 / 练习代码
+- **证据文件：** src/exercises/07-模块组织/src/main.rs
+
+### 问题说明
+
+main 从 crate 根调用 front_of_house::serving::eat_at_restaurant，但 serving 模块是私有模块。crate 根不能通过该路径访问私有子模块，参考实现无法编译。
+
+## FR-051：练习 09 read_to_string 调用参数错误
+
+- **优先级：** P1
+- **状态：** Open
+- **类别：** 标准库 API / 错误处理 / 练习代码
+- **证据文件：** src/exercises/09-错误处理链/src/main.rs
+
+### 问题说明
+
+代码导入 std::io::read_to_string，却以 reader 和 &mut String 两个参数调用。std::io::read_to_string 是单参数函数；双参数形式是 Read trait 的 read_to_string 方法，需导入 Read 并通过 reader.read_to_string(&mut buf) 调用。
+
+## FR-052：练习 14 Rc::strong_count 参数类型错误
+
+- **优先级：** P1
+- **状态：** Open
+- **类别：** 智能指针 / API 类型 / 练习代码
+- **证据文件：** src/exercises/14-Rc-Arc-Weak/src/main.rs
+
+### 问题说明
+
+b、c 是 List 枚举值，不是 Rc<List>；把 &b、&c 传给 Rc::strong_count 与函数参数类型不匹配。该练习还没有实际使用 Weak，和练习名称及总览目标不一致。
+
+## FR-053：练习 16 自引用指针在构造函数返回时悬垂
+
+- **优先级：** P1
+- **状态：** Open
+- **类别：** Unsafe / Pin / 自引用安全
+- **证据文件：** src/exercises/16-Pin自引用/src/main.rs
+
+### 证据
+
+构造函数在局部 SelfRef 值 s 上取得 &s.text 的地址，将其保存到 raw pointer 后按值返回 s；之后在 pin 之前就调用方法解引用该指针。
+
+### 问题说明
+
+返回 s 时允许移动其值，raw pointer 仍指向旧栈位置。之后再 Box::pin 不能修复已失效指针；类型也没有 PhantomPinned，因此仍为 Unpin，Pin 不会提供预期的不可移动保证。当前示例可能解引用悬垂指针，不能作为安全的 Pin 自引用练习。
+
+## FR-054：练习 18 AtomicUsize 被第一次 move closure 消耗
+
+- **优先级：** P1
+- **状态：** Open
+- **类别：** 并发 / 所有权转移 / 练习代码
+- **证据文件：** src/exercises/18-原子操作/src/main.rs
+
+### 问题说明
+
+循环内的 move closure 捕获 AtomicUsize 本身。AtomicUsize 不实现 Copy，第一次 spawn 就把 counter 移入闭包，后续循环迭代和最终读取会使用已移动值。应通过 Arc<AtomicUsize> 共享原子计数器。
+
+## FR-055：练习 21 Future poll 调用错误且缺少 futures 依赖
+
+- **优先级：** P1
+- **状态：** Open
+- **类别：** Future API / Cargo 依赖 / 练习代码
+- **证据文件：** src/exercises/21-Future手写/src/main.rs、src/exercises/21-Future手写/Cargo.toml
+
+### 问题说明
+
+代码使用 futures::task::noop_waker，但 Cargo.toml 没有 futures 依赖；同时把 Pin::new(...) 作为 Future::poll 的普通参数，而 poll 的接收者本身必须是 Pin<&mut Self>，唯一参数应是 &mut Context。当前调用形态不符合 Future API，且没有真实执行器驱动 Pending → wake → Ready。
+
+## FR-056：练习 23 FFI 外部函数没有实现或链接来源
+
+- **优先级：** P1
+- **状态：** Open
+- **类别：** FFI / 链接 / 练习工程
+- **证据文件：** src/exercises/23-FFI绑定/src/main.rs、src/exercises/23-FFI绑定/Cargo.toml
+
+### 问题说明
+
+代码声明并调用自定义 C 函数 c_add，但工程没有 C 源文件、build.rs、链接库声明或其他提供该符号的库。即使 Rust 源码语法通过，链接阶段也无法解析该符号。
+
+## FR-057：练习 28 使用的 Tokio/Futures 依赖没有声明
+
+- **优先级：** P1
+- **状态：** Open
+- **类别：** 异步 / Cargo 依赖 / 练习工程
+- **证据文件：** src/exercises/28-异步下载/src/main.rs、src/exercises/28-异步下载/Cargo.toml
+
+### 问题说明
+
+main.rs 使用 Tokio 和 futures API，但 Cargo.toml 没有对应 dependencies。README 还承诺 reqwest 和 semaphore，而当前代码使用 sleep 模拟下载和 join_all，没有真实 HTTP 请求或并发限流。
+
+## FR-058：练习 30 泛型链表缺少 Display 约束
+
+- **优先级：** P1
+- **状态：** Open
+- **类别：** 泛型 / Trait bound / 练习代码
+- **证据文件：** src/exercises/30-泛型数据结构/src/main.rs
+
+### 问题说明
+
+代码在 impl<T> 中使用 println!("{}", self.elem)，要求 T: Display，但 impl 或 print 方法没有该约束。泛型实现无法通过类型检查。
+
+## FR-059：练习总览承诺与参考实现不匹配
+
+- **优先级：** P1
+- **状态：** Open
+- **类别：** 实践目标 / 练习设计 / 内容一致性
+- **证据文件：** src/exercises/README.md 及练习 14、15、22–30 的 README/Cargo.toml/main.rs
+
+### 证据与问题
+
+- 练习 14 声称覆盖 Weak，代码没有使用 Weak。
+- 练习 15 声称覆盖 Cell/RefCell，代码主要展示 RefCell。
+- 练习 22 总览提到过程宏，代码只有 macro_rules!。
+- 练习 23 声称 FFI 绑定，但没有 C 实现和 build.rs。
+- 练习 24 声称 Criterion/perf，代码主要使用 Instant 手工计时。
+- 练习 26 声称 TOML/JSON/Serde，实际是简单 key=value 解析。
+- 练习 27 声称 Mutex 与 Atomic 对比，实际只实现 Arc<Mutex<usize>>。
+- 练习 28 声称 reqwest 和 semaphore，实际使用 sleep 模拟下载，没有真实 HTTP 请求或并发限流。
+- 练习 29 声称 compile_fail 诊断，错误代码被注释，没有可执行诊断任务。
+- 练习 30 声称 Vec<T> 与 Box<dyn Trait> 对比，实际是泛型链表。
+
+### 影响
+
+练习总览无法准确说明学习者将练习的知识点，练习目标、README、依赖配置和参考实现之间缺乏一致性。
+
+## FR-060：练习模板的构建命令与工程结构不匹配
+
+- **优先级：** P2
+- **状态：** Open
+- **类别：** 练习模板 / 工程命令 / 导航
+- **证据文件：** src/exercises/template.md
+
+### 问题说明
+
+模板建议执行 cargo build --example exercise-xx，但练习工程采用 src/main.rs 二进制目标，没有 examples/exercise-xx.rs。模板还链接到仓库不存在的 docs/exercise-solutions 目录。按模板创建或执行练习会得到错误的命令和失效的参考路径。

@@ -153,101 +153,101 @@
 | `src/专题库/Q-别名模型与Miri实战.md` | 深度专题 | Not Started | 待后续阶段审查 |
 | `src/专题库/R-变体与类型系统高级.md` | 深度专题 | Not Started | 待后续阶段审查 |
 | `src/专题库/S-析构检查与PinDrop.md` | 深度专题 | Not Started | 待后续阶段审查 |
-| `src/exercises/01-变量可变性/Cargo.toml` | 练习工程与说明 | Not Started | 待后续阶段审查 |
-| `src/exercises/01-变量可变性/README.md` | 练习工程与说明 | Not Started | 待后续阶段审查 |
-| `src/exercises/01-变量可变性/src/main.rs` | 练习工程与说明 | Not Started | 待后续阶段审查 |
-| `src/exercises/02-所有权转移/Cargo.toml` | 练习工程与说明 | Not Started | 待后续阶段审查 |
-| `src/exercises/02-所有权转移/README.md` | 练习工程与说明 | Not Started | 待后续阶段审查 |
-| `src/exercises/02-所有权转移/src/main.rs` | 练习工程与说明 | Not Started | 待后续阶段审查 |
-| `src/exercises/03-借用与NLL/Cargo.toml` | 练习工程与说明 | Not Started | 待后续阶段审查 |
-| `src/exercises/03-借用与NLL/README.md` | 练习工程与说明 | Not Started | 待后续阶段审查 |
-| `src/exercises/03-借用与NLL/src/main.rs` | 练习工程与说明 | Not Started | 待后续阶段审查 |
-| `src/exercises/04-Slice操作/Cargo.toml` | 练习工程与说明 | Not Started | 待后续阶段审查 |
-| `src/exercises/04-Slice操作/README.md` | 练习工程与说明 | Not Started | 待后续阶段审查 |
-| `src/exercises/04-Slice操作/src/main.rs` | 练习工程与说明 | Not Started | 待后续阶段审查 |
-| `src/exercises/05-结构体方法/Cargo.toml` | 练习工程与说明 | Not Started | 待后续阶段审查 |
-| `src/exercises/05-结构体方法/README.md` | 练习工程与说明 | Not Started | 待后续阶段审查 |
-| `src/exercises/05-结构体方法/src/main.rs` | 练习工程与说明 | Not Started | 待后续阶段审查 |
-| `src/exercises/06-枚举模式匹配/Cargo.toml` | 练习工程与说明 | Not Started | 待后续阶段审查 |
-| `src/exercises/06-枚举模式匹配/README.md` | 练习工程与说明 | Not Started | 待后续阶段审查 |
-| `src/exercises/06-枚举模式匹配/src/main.rs` | 练习工程与说明 | Not Started | 待后续阶段审查 |
-| `src/exercises/07-模块组织/Cargo.toml` | 练习工程与说明 | Not Started | 待后续阶段审查 |
-| `src/exercises/07-模块组织/README.md` | 练习工程与说明 | Not Started | 待后续阶段审查 |
-| `src/exercises/07-模块组织/src/main.rs` | 练习工程与说明 | Not Started | 待后续阶段审查 |
-| `src/exercises/08-集合实战/Cargo.toml` | 练习工程与说明 | Not Started | 待后续阶段审查 |
-| `src/exercises/08-集合实战/README.md` | 练习工程与说明 | Not Started | 待后续阶段审查 |
-| `src/exercises/08-集合实战/src/main.rs` | 练习工程与说明 | Not Started | 待后续阶段审查 |
-| `src/exercises/09-错误处理链/Cargo.toml` | 练习工程与说明 | Not Started | 待后续阶段审查 |
-| `src/exercises/09-错误处理链/README.md` | 练习工程与说明 | Not Started | 待后续阶段审查 |
-| `src/exercises/09-错误处理链/src/main.rs` | 练习工程与说明 | Not Started | 待后续阶段审查 |
-| `src/exercises/10-泛型管道/Cargo.toml` | 练习工程与说明 | Not Started | 待后续阶段审查 |
-| `src/exercises/10-泛型管道/README.md` | 练习工程与说明 | Not Started | 待后续阶段审查 |
-| `src/exercises/10-泛型管道/src/main.rs` | 练习工程与说明 | Not Started | 待后续阶段审查 |
-| `src/exercises/11-Trait接口/Cargo.toml` | 练习工程与说明 | Not Started | 待后续阶段审查 |
-| `src/exercises/11-Trait接口/README.md` | 练习工程与说明 | Not Started | 待后续阶段审查 |
-| `src/exercises/11-Trait接口/src/main.rs` | 练习工程与说明 | Not Started | 待后续阶段审查 |
-| `src/exercises/12-生命周期标注/Cargo.toml` | 练习工程与说明 | Not Started | 待后续阶段审查 |
-| `src/exercises/12-生命周期标注/README.md` | 练习工程与说明 | Not Started | 待后续阶段审查 |
-| `src/exercises/12-生命周期标注/src/main.rs` | 练习工程与说明 | Not Started | 待后续阶段审查 |
-| `src/exercises/13-Box-Deref-Drop/Cargo.toml` | 练习工程与说明 | Not Started | 待后续阶段审查 |
-| `src/exercises/13-Box-Deref-Drop/README.md` | 练习工程与说明 | Not Started | 待后续阶段审查 |
-| `src/exercises/13-Box-Deref-Drop/src/main.rs` | 练习工程与说明 | Not Started | 待后续阶段审查 |
-| `src/exercises/14-Rc-Arc-Weak/Cargo.toml` | 练习工程与说明 | Not Started | 待后续阶段审查 |
-| `src/exercises/14-Rc-Arc-Weak/README.md` | 练习工程与说明 | Not Started | 待后续阶段审查 |
-| `src/exercises/14-Rc-Arc-Weak/src/main.rs` | 练习工程与说明 | Not Started | 待后续阶段审查 |
-| `src/exercises/15-Cell-RefCell/Cargo.toml` | 练习工程与说明 | Not Started | 待后续阶段审查 |
-| `src/exercises/15-Cell-RefCell/README.md` | 练习工程与说明 | Not Started | 待后续阶段审查 |
-| `src/exercises/15-Cell-RefCell/src/main.rs` | 练习工程与说明 | Not Started | 待后续阶段审查 |
-| `src/exercises/16-Pin自引用/Cargo.toml` | 练习工程与说明 | Not Started | 待后续阶段审查 |
-| `src/exercises/16-Pin自引用/README.md` | 练习工程与说明 | Not Started | 待后续阶段审查 |
-| `src/exercises/16-Pin自引用/src/main.rs` | 练习工程与说明 | Not Started | 待后续阶段审查 |
-| `src/exercises/17-练习/Cargo.toml` | 练习工程与说明 | Not Started | 待后续阶段审查 |
-| `src/exercises/17-练习/README.md` | 练习工程与说明 | Not Started | 待后续阶段审查 |
-| `src/exercises/17-练习/src/main.rs` | 练习工程与说明 | Not Started | 待后续阶段审查 |
-| `src/exercises/17-线程通道/Cargo.toml` | 练习工程与说明 | Not Started | 待后续阶段审查 |
-| `src/exercises/17-线程通道/README.md` | 练习工程与说明 | Not Started | 待后续阶段审查 |
-| `src/exercises/17-线程通道/src/main.rs` | 练习工程与说明 | Not Started | 待后续阶段审查 |
-| `src/exercises/18-原子操作/Cargo.toml` | 练习工程与说明 | Not Started | 待后续阶段审查 |
-| `src/exercises/18-原子操作/README.md` | 练习工程与说明 | Not Started | 待后续阶段审查 |
-| `src/exercises/18-原子操作/src/main.rs` | 练习工程与说明 | Not Started | 待后续阶段审查 |
-| `src/exercises/19-Send-Sync判断/Cargo.toml` | 练习工程与说明 | Not Started | 待后续阶段审查 |
-| `src/exercises/19-Send-Sync判断/README.md` | 练习工程与说明 | Not Started | 待后续阶段审查 |
-| `src/exercises/19-Send-Sync判断/src/main.rs` | 练习工程与说明 | Not Started | 待后续阶段审查 |
-| `src/exercises/20-Unsafe契约/Cargo.toml` | 练习工程与说明 | Not Started | 待后续阶段审查 |
-| `src/exercises/20-Unsafe契约/README.md` | 练习工程与说明 | Not Started | 待后续阶段审查 |
-| `src/exercises/20-Unsafe契约/src/main.rs` | 练习工程与说明 | Not Started | 待后续阶段审查 |
-| `src/exercises/21-Future手写/Cargo.toml` | 练习工程与说明 | Not Started | 待后续阶段审查 |
-| `src/exercises/21-Future手写/README.md` | 练习工程与说明 | Not Started | 待后续阶段审查 |
-| `src/exercises/21-Future手写/src/main.rs` | 练习工程与说明 | Not Started | 待后续阶段审查 |
-| `src/exercises/22-宏编写/Cargo.toml` | 练习工程与说明 | Not Started | 待后续阶段审查 |
-| `src/exercises/22-宏编写/README.md` | 练习工程与说明 | Not Started | 待后续阶段审查 |
-| `src/exercises/22-宏编写/src/main.rs` | 练习工程与说明 | Not Started | 待后续阶段审查 |
-| `src/exercises/23-FFI绑定/Cargo.toml` | 练习工程与说明 | Not Started | 待后续阶段审查 |
-| `src/exercises/23-FFI绑定/README.md` | 练习工程与说明 | Not Started | 待后续阶段审查 |
-| `src/exercises/23-FFI绑定/src/main.rs` | 练习工程与说明 | Not Started | 待后续阶段审查 |
-| `src/exercises/24-性能基准/Cargo.toml` | 练习工程与说明 | Not Started | 待后续阶段审查 |
-| `src/exercises/24-性能基准/README.md` | 练习工程与说明 | Not Started | 待后续阶段审查 |
-| `src/exercises/24-性能基准/src/main.rs` | 练习工程与说明 | Not Started | 待后续阶段审查 |
-| `src/exercises/25-字符串处理/Cargo.toml` | 练习工程与说明 | Not Started | 待后续阶段审查 |
-| `src/exercises/25-字符串处理/README.md` | 练习工程与说明 | Not Started | 待后续阶段审查 |
-| `src/exercises/25-字符串处理/src/main.rs` | 练习工程与说明 | Not Started | 待后续阶段审查 |
-| `src/exercises/26-配置解析/Cargo.toml` | 练习工程与说明 | Not Started | 待后续阶段审查 |
-| `src/exercises/26-配置解析/README.md` | 练习工程与说明 | Not Started | 待后续阶段审查 |
-| `src/exercises/26-配置解析/src/main.rs` | 练习工程与说明 | Not Started | 待后续阶段审查 |
-| `src/exercises/27-并发计数器/Cargo.toml` | 练习工程与说明 | Not Started | 待后续阶段审查 |
-| `src/exercises/27-并发计数器/README.md` | 练习工程与说明 | Not Started | 待后续阶段审查 |
-| `src/exercises/27-并发计数器/src/main.rs` | 练习工程与说明 | Not Started | 待后续阶段审查 |
-| `src/exercises/28-异步下载/Cargo.toml` | 练习工程与说明 | Not Started | 待后续阶段审查 |
-| `src/exercises/28-异步下载/README.md` | 练习工程与说明 | Not Started | 待后续阶段审查 |
-| `src/exercises/28-异步下载/src/main.rs` | 练习工程与说明 | Not Started | 待后续阶段审查 |
-| `src/exercises/29-错误诊断/Cargo.toml` | 练习工程与说明 | Not Started | 待后续阶段审查 |
-| `src/exercises/29-错误诊断/README.md` | 练习工程与说明 | Not Started | 待后续阶段审查 |
-| `src/exercises/29-错误诊断/src/main.rs` | 练习工程与说明 | Not Started | 待后续阶段审查 |
-| `src/exercises/30-泛型数据结构/Cargo.toml` | 练习工程与说明 | Not Started | 待后续阶段审查 |
-| `src/exercises/30-泛型数据结构/README.md` | 练习工程与说明 | Not Started | 待后续阶段审查 |
-| `src/exercises/30-泛型数据结构/src/main.rs` | 练习工程与说明 | Not Started | 待后续阶段审查 |
-| `src/exercises/Cargo.lock` | 练习工程与说明 | Not Started | 待后续阶段审查 |
-| `src/exercises/Cargo.toml` | 练习工程与说明 | Not Started | 待后续阶段审查 |
+| `src/exercises/01-变量可变性/Cargo.toml` | 练习工程与说明 | Completed | 练习工程静态审查完成 |
+| `src/exercises/01-变量可变性/README.md` | 练习工程与说明 | Completed | 练习工程静态审查完成 |
+| `src/exercises/01-变量可变性/src/main.rs` | 练习工程与说明 | Completed | 练习工程静态审查完成 |
+| `src/exercises/02-所有权转移/Cargo.toml` | 练习工程与说明 | Completed | 练习工程静态审查完成 |
+| `src/exercises/02-所有权转移/README.md` | 练习工程与说明 | Completed | 练习工程静态审查完成 |
+| `src/exercises/02-所有权转移/src/main.rs` | 练习工程与说明 | Completed | 练习工程静态审查完成 |
+| `src/exercises/03-借用与NLL/Cargo.toml` | 练习工程与说明 | Completed | 练习工程静态审查完成 |
+| `src/exercises/03-借用与NLL/README.md` | 练习工程与说明 | Completed | 练习工程静态审查完成 |
+| `src/exercises/03-借用与NLL/src/main.rs` | 练习工程与说明 | Completed | 练习工程静态审查完成 |
+| `src/exercises/04-Slice操作/Cargo.toml` | 练习工程与说明 | Completed | 练习工程静态审查完成 |
+| `src/exercises/04-Slice操作/README.md` | 练习工程与说明 | Completed | 练习工程静态审查完成 |
+| `src/exercises/04-Slice操作/src/main.rs` | 练习工程与说明 | Completed | 练习工程静态审查完成 |
+| `src/exercises/05-结构体方法/Cargo.toml` | 练习工程与说明 | Completed | 练习工程静态审查完成 |
+| `src/exercises/05-结构体方法/README.md` | 练习工程与说明 | Completed | 练习工程静态审查完成 |
+| `src/exercises/05-结构体方法/src/main.rs` | 练习工程与说明 | Completed | 练习工程静态审查完成 |
+| `src/exercises/06-枚举模式匹配/Cargo.toml` | 练习工程与说明 | Completed | 练习工程静态审查完成 |
+| `src/exercises/06-枚举模式匹配/README.md` | 练习工程与说明 | Completed | 练习工程静态审查完成 |
+| `src/exercises/06-枚举模式匹配/src/main.rs` | 练习工程与说明 | Completed | 练习工程静态审查完成 |
+| `src/exercises/07-模块组织/Cargo.toml` | 练习工程与说明 | Completed | 练习工程静态审查完成 |
+| `src/exercises/07-模块组织/README.md` | 练习工程与说明 | Completed | 练习工程静态审查完成 |
+| `src/exercises/07-模块组织/src/main.rs` | 练习工程与说明 | Completed | 练习工程静态审查完成 |
+| `src/exercises/08-集合实战/Cargo.toml` | 练习工程与说明 | Completed | 练习工程静态审查完成 |
+| `src/exercises/08-集合实战/README.md` | 练习工程与说明 | Completed | 练习工程静态审查完成 |
+| `src/exercises/08-集合实战/src/main.rs` | 练习工程与说明 | Completed | 练习工程静态审查完成 |
+| `src/exercises/09-错误处理链/Cargo.toml` | 练习工程与说明 | Completed | 练习工程静态审查完成 |
+| `src/exercises/09-错误处理链/README.md` | 练习工程与说明 | Completed | 练习工程静态审查完成 |
+| `src/exercises/09-错误处理链/src/main.rs` | 练习工程与说明 | Completed | 练习工程静态审查完成 |
+| `src/exercises/10-泛型管道/Cargo.toml` | 练习工程与说明 | Completed | 练习工程静态审查完成 |
+| `src/exercises/10-泛型管道/README.md` | 练习工程与说明 | Completed | 练习工程静态审查完成 |
+| `src/exercises/10-泛型管道/src/main.rs` | 练习工程与说明 | Completed | 练习工程静态审查完成 |
+| `src/exercises/11-Trait接口/Cargo.toml` | 练习工程与说明 | Completed | 练习工程静态审查完成 |
+| `src/exercises/11-Trait接口/README.md` | 练习工程与说明 | Completed | 练习工程静态审查完成 |
+| `src/exercises/11-Trait接口/src/main.rs` | 练习工程与说明 | Completed | 练习工程静态审查完成 |
+| `src/exercises/12-生命周期标注/Cargo.toml` | 练习工程与说明 | Completed | 练习工程静态审查完成 |
+| `src/exercises/12-生命周期标注/README.md` | 练习工程与说明 | Completed | 练习工程静态审查完成 |
+| `src/exercises/12-生命周期标注/src/main.rs` | 练习工程与说明 | Completed | 练习工程静态审查完成 |
+| `src/exercises/13-Box-Deref-Drop/Cargo.toml` | 练习工程与说明 | Completed | 练习工程静态审查完成 |
+| `src/exercises/13-Box-Deref-Drop/README.md` | 练习工程与说明 | Completed | 练习工程静态审查完成 |
+| `src/exercises/13-Box-Deref-Drop/src/main.rs` | 练习工程与说明 | Completed | 练习工程静态审查完成 |
+| `src/exercises/14-Rc-Arc-Weak/Cargo.toml` | 练习工程与说明 | Completed | 练习工程静态审查完成 |
+| `src/exercises/14-Rc-Arc-Weak/README.md` | 练习工程与说明 | Completed | 练习工程静态审查完成 |
+| `src/exercises/14-Rc-Arc-Weak/src/main.rs` | 练习工程与说明 | Completed | 练习工程静态审查完成 |
+| `src/exercises/15-Cell-RefCell/Cargo.toml` | 练习工程与说明 | Completed | 练习工程静态审查完成 |
+| `src/exercises/15-Cell-RefCell/README.md` | 练习工程与说明 | Completed | 练习工程静态审查完成 |
+| `src/exercises/15-Cell-RefCell/src/main.rs` | 练习工程与说明 | Completed | 练习工程静态审查完成 |
+| `src/exercises/16-Pin自引用/Cargo.toml` | 练习工程与说明 | Completed | 练习工程静态审查完成 |
+| `src/exercises/16-Pin自引用/README.md` | 练习工程与说明 | Completed | 练习工程静态审查完成 |
+| `src/exercises/16-Pin自引用/src/main.rs` | 练习工程与说明 | Completed | 练习工程静态审查完成 |
+| `src/exercises/17-练习/Cargo.toml` | 练习工程与说明 | Completed | 练习工程静态审查完成 |
+| `src/exercises/17-练习/README.md` | 练习工程与说明 | Completed | 练习工程静态审查完成 |
+| `src/exercises/17-练习/src/main.rs` | 练习工程与说明 | Completed | 练习工程静态审查完成 |
+| `src/exercises/17-线程通道/Cargo.toml` | 练习工程与说明 | Completed | 练习工程静态审查完成 |
+| `src/exercises/17-线程通道/README.md` | 练习工程与说明 | Completed | 练习工程静态审查完成 |
+| `src/exercises/17-线程通道/src/main.rs` | 练习工程与说明 | Completed | 练习工程静态审查完成 |
+| `src/exercises/18-原子操作/Cargo.toml` | 练习工程与说明 | Completed | 练习工程静态审查完成 |
+| `src/exercises/18-原子操作/README.md` | 练习工程与说明 | Completed | 练习工程静态审查完成 |
+| `src/exercises/18-原子操作/src/main.rs` | 练习工程与说明 | Completed | 练习工程静态审查完成 |
+| `src/exercises/19-Send-Sync判断/Cargo.toml` | 练习工程与说明 | Completed | 练习工程静态审查完成 |
+| `src/exercises/19-Send-Sync判断/README.md` | 练习工程与说明 | Completed | 练习工程静态审查完成 |
+| `src/exercises/19-Send-Sync判断/src/main.rs` | 练习工程与说明 | Completed | 练习工程静态审查完成 |
+| `src/exercises/20-Unsafe契约/Cargo.toml` | 练习工程与说明 | Completed | 练习工程静态审查完成 |
+| `src/exercises/20-Unsafe契约/README.md` | 练习工程与说明 | Completed | 练习工程静态审查完成 |
+| `src/exercises/20-Unsafe契约/src/main.rs` | 练习工程与说明 | Completed | 练习工程静态审查完成 |
+| `src/exercises/21-Future手写/Cargo.toml` | 练习工程与说明 | Completed | 练习工程静态审查完成 |
+| `src/exercises/21-Future手写/README.md` | 练习工程与说明 | Completed | 练习工程静态审查完成 |
+| `src/exercises/21-Future手写/src/main.rs` | 练习工程与说明 | Completed | 练习工程静态审查完成 |
+| `src/exercises/22-宏编写/Cargo.toml` | 练习工程与说明 | Completed | 练习工程静态审查完成 |
+| `src/exercises/22-宏编写/README.md` | 练习工程与说明 | Completed | 练习工程静态审查完成 |
+| `src/exercises/22-宏编写/src/main.rs` | 练习工程与说明 | Completed | 练习工程静态审查完成 |
+| `src/exercises/23-FFI绑定/Cargo.toml` | 练习工程与说明 | Completed | 练习工程静态审查完成 |
+| `src/exercises/23-FFI绑定/README.md` | 练习工程与说明 | Completed | 练习工程静态审查完成 |
+| `src/exercises/23-FFI绑定/src/main.rs` | 练习工程与说明 | Completed | 练习工程静态审查完成 |
+| `src/exercises/24-性能基准/Cargo.toml` | 练习工程与说明 | Completed | 练习工程静态审查完成 |
+| `src/exercises/24-性能基准/README.md` | 练习工程与说明 | Completed | 练习工程静态审查完成 |
+| `src/exercises/24-性能基准/src/main.rs` | 练习工程与说明 | Completed | 练习工程静态审查完成 |
+| `src/exercises/25-字符串处理/Cargo.toml` | 练习工程与说明 | Completed | 练习工程静态审查完成 |
+| `src/exercises/25-字符串处理/README.md` | 练习工程与说明 | Completed | 练习工程静态审查完成 |
+| `src/exercises/25-字符串处理/src/main.rs` | 练习工程与说明 | Completed | 练习工程静态审查完成 |
+| `src/exercises/26-配置解析/Cargo.toml` | 练习工程与说明 | Completed | 练习工程静态审查完成 |
+| `src/exercises/26-配置解析/README.md` | 练习工程与说明 | Completed | 练习工程静态审查完成 |
+| `src/exercises/26-配置解析/src/main.rs` | 练习工程与说明 | Completed | 练习工程静态审查完成 |
+| `src/exercises/27-并发计数器/Cargo.toml` | 练习工程与说明 | Completed | 练习工程静态审查完成 |
+| `src/exercises/27-并发计数器/README.md` | 练习工程与说明 | Completed | 练习工程静态审查完成 |
+| `src/exercises/27-并发计数器/src/main.rs` | 练习工程与说明 | Completed | 练习工程静态审查完成 |
+| `src/exercises/28-异步下载/Cargo.toml` | 练习工程与说明 | Completed | 练习工程静态审查完成 |
+| `src/exercises/28-异步下载/README.md` | 练习工程与说明 | Completed | 练习工程静态审查完成 |
+| `src/exercises/28-异步下载/src/main.rs` | 练习工程与说明 | Completed | 练习工程静态审查完成 |
+| `src/exercises/29-错误诊断/Cargo.toml` | 练习工程与说明 | Completed | 练习工程静态审查完成 |
+| `src/exercises/29-错误诊断/README.md` | 练习工程与说明 | Completed | 练习工程静态审查完成 |
+| `src/exercises/29-错误诊断/src/main.rs` | 练习工程与说明 | Completed | 练习工程静态审查完成 |
+| `src/exercises/30-泛型数据结构/Cargo.toml` | 练习工程与说明 | Completed | 练习工程静态审查完成 |
+| `src/exercises/30-泛型数据结构/README.md` | 练习工程与说明 | Completed | 练习工程静态审查完成 |
+| `src/exercises/30-泛型数据结构/src/main.rs` | 练习工程与说明 | Completed | 练习工程静态审查完成 |
+| `src/exercises/Cargo.lock` | 练习工程与说明 | Completed | 练习工程静态审查完成 |
+| `src/exercises/Cargo.toml` | 练习工程与说明 | Completed | 练习工程静态审查完成 |
 | `src/exercises/README.md` | 练习工程与说明 | In Progress | 已初读，待完整审查 |
 | `src/exercises/template.md` | 练习工程与说明 | In Progress | 已初读，待完整审查 |
 | `src/fonts/FZSSK.TTF` | 图书字体资源 | Not Started | 待后续阶段审查 |
@@ -328,7 +328,8 @@
 | 毕业验收 | `src/06-阶段5-毕业工程实战/109` | Completed | 静态内容审查完成 |
 | 深度专题 | `src/专题库/`（19 个 Markdown 文件） | Not Started | 待与主线知识模块交叉核对 |
 | 附录 | `src/附录/`（5 个 Markdown 文件） | Not Started | 待检查辅助学习价值和正文引用 |
-| 练习体系 | `src/exercises/`（31 个练习目录及集合级文件） | In Progress | 已初读练习总览和模板；逐项内容、代码和先修关系待审查 |
+| 练习体系 | `src/exercises/`（31 个练习目录及集合级文件） | In Progress | 编号练习 01–30 已完成；练习体系与项目工程交叉评估待完成 |
+| 编号练习工程 | `src/exercises/01–30/` 及集合级文件 | Completed | 97 个文件已静态审查；FR-050–FR-060 |
 | 项目体系 | `src/projects/`（15 个 Cargo 工程、7 个项目说明文件） | In Progress | 已初读 7 份项目说明；工程源码和 Cargo 配置待审查 |
 | 独立 Rust 源码 | 阶段 4 下 2 个独立测试源码文件 | Completed | 已审查 unsafe_queue_test.rs 与 timer_future_test.rs；FR-044、FR-045 |
 | 图书与工程配置 | 根 Cargo、mdBook、工具链、格式/静态分析、CI、CSS | In Progress | 已初读主要入口配置；完整一致性检查待完成 |
@@ -337,14 +338,14 @@
 
 - 文件级纳入对象：281
 - In Progress：16
-- Not Started：156
-- Completed：109
+- Not Started：59
+- Completed：206
 - Limited：0
 - Not Applicable：0
-- 内容级对象：35
+- 内容级对象：36
 - 内容级 In Progress：4
 - 内容级 Not Started：2
-- 内容级 Completed：29
+- 内容级 Completed：30
 
 ## 四、更新规则
 
