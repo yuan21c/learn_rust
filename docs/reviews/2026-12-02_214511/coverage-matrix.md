@@ -328,7 +328,7 @@
 | 毕业验收 | `src/06-阶段5-毕业工程实战/109` | Completed | 静态内容审查完成 |
 | 深度专题 | `src/专题库/`（19 个 Markdown 文件） | Completed | 19 份专题已审查；FR-063–FR-068，并关联 FR-002、FR-041、FR-048 |
 | 附录 | `src/附录/`（5 个 Markdown 文件） | Completed | 5 份附录已审查；FR-069–FR-072 |
-| 练习体系 | `src/exercises/`（31 个练习目录及集合级文件） | Completed | 练习、项目和阶段实践已交叉审查；见 practice-system.md、cross-module-review.md |
+| 练习体系 | `src/exercises/`（31 个练习目录及集合级文件） | Completed | 练习、项目和阶段实践已交叉审查；FR-077 记录额外 17-练习目录未被索引；见 practice-system.md、cross-module-review.md |
 | 编号练习工程 | `src/exercises/01–30/` 及集合级文件 | Completed | 97 个文件已静态审查；FR-050–FR-060 |
 | 项目体系 | `src/projects/`（15 个 Cargo 工程、7 个项目说明文件） | Completed | 37 个文件已静态审查；见 module-reviews/projects.md；FR-061、FR-062 |
 | 独立 Rust 源码 | 阶段 4 下 2 个独立测试源码文件 | Completed | 已审查 unsafe_queue_test.rs 与 timer_future_test.rs；FR-044、FR-045 |

@@ -111,19 +111,17 @@ GitHub 递归 Git Tree 返回 `truncated=false`，本次盘点共发现 516 个�
 
 所有代码结论以静态审查为依据，并标记需要运行验证的事项。不得宣称编译、测试或构建通过。
 
-## 7. 初步线索复核结果
+## 7. 历史线索复核结果
 
-以下线索均已在本轮全量审查中重新核实，形成正式 Findings；不再作为未确认事项保留：
+本轮初步盘点产生的线索均已重新核实，并纳入正式 Findings：
 
-1. README 中示例和项目目录的描述/命令使用仓库根目录 `examples/`、`projects/`、`tests/`；当前 Git Tree 中对应实践文件主要位于 `src/exercises/` 与 `src/projects/`，根目录 Cargo Workspace 也列出根目录 `examples/` 和 `projects/` 路径。后续需核对实际组织意图、引用及课程构建影响。
-2. 当前章节 Markdown 文件数为 107；SUMMARY 从 027 跳至 030，未见 028、029 对应章节文件。后续需确认是否为有意留号、遗漏章节或导航问题。
-3. 练习目录包含 `17-线程通道` 和额外的 `17-练习`，后续需确认两者的关系及导航/编号一致性。
-4. `book.toml` 和 README 含有代码已在 Rust 1.75.0 下实际测试的声明，本轮不执行运行验证；需检查声明与仓库证据、验证流程之间的对应关系。
-5. `rust-toolchain.toml` 固定 stable 1.75.0 并列出 Miri 组件，后续需静态核对工具链配置和文档描述的一致性。
+1. README 和根 Cargo Workspace 引用不存在的根目录 examples/、projects/ 路径，实际工程位于 src/projects/ 和 src/exercises/：FR-002。
+2. 编号章节实际为 107 个，缺少 028、029；SUMMARY 重复列出 109 毕业验收；config-parser 先修引用也涉及缺失章节：FR-073。
+3. 额外的 17-练习目录未纳入练习总览和练习 workspace，定位不明：FR-077。
+4. rust-toolchain.toml 和 CI 在 stable 环境请求 Miri，与 Miri 的 nightly 要求冲突：FR-001。
+5. CI 未安装 mdBook/playground 预处理器，且未单独测试练习 workspace：FR-074、FR-075。
 
-对应结论已分别纳入 FR-001、FR-006、FR-060、FR-073、FR-074、FR-075、FR-076；所有问题均有当前基线证据。
-
-## 8. 当前阶段进度
+上述事项均已转化为正式问题；不存在因尚未阅读文件而未完成的覆盖项。## 8. 当前阶段进度
 
 - [x] 核对 master 与批准基线一致。
 - [x] 获取完整 Git Tree 并确认未截断。
@@ -140,7 +138,7 @@ GitHub 递归 Git Tree 返回 `truncated=false`，本次盘点共发现 516 个�
 
 - 文件级：281/281 Completed。
 - 内容级：全部追踪对象 Completed。
-- Findings：76 项，均为 Open。
+- Findings：77 项，均为 Open。
 - Design Recommendations：12 项，采用 R1–R3。
 - 实际运行验证：按用户要求全部跳过；静态审查结论不得表述为编译、测试、Miri 或 mdBook 构建通过。
 

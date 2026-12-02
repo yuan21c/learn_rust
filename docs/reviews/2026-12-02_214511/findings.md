@@ -1153,3 +1153,19 @@ src/exercises/Cargo.toml 定义独立 workspace，但根 CI 只对根 workspace 
 ### 问题说明
 
 src/exercises/README.md 未纳入 SUMMARY，mdBook 导航无法直接发现练习库；根 README 指向不存在的根目录 examples/，也没有提供 src/exercises 的正确入口。练习体系虽存在于仓库，但缺少可靠的课程导航入口。
+
+
+## FR-077：额外的 17-练习目录未纳入练习索引或 Cargo Workspace
+
+- **优先级：** P2
+- **状态：** Open
+- **类别：** 练习体系 / 目录组织 / 可发现性
+- **证据文件：** src/exercises/17-练习/、src/exercises/README.md、src/exercises/Cargo.toml
+
+### 问题说明
+
+src/exercises 下除 01–30 编号练习外，还存在一个额外的 17-练习目录，包含 README、Cargo.toml 和源码；但它没有出现在练习总览，也没有列入练习 workspace members。当前仓库没有说明它是 starter 模板、旧版副本还是独立练习。
+
+### 影响
+
+学习者和维护者无法判断该目录是否属于正式练习体系，也无法从总览或 workspace 入口发现/执行它。应明确其定位，并同步目录、索引和 workspace 配置。
