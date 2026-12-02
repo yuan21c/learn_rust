@@ -334,6 +334,9 @@
 | 独立 Rust 源码 | 阶段 4 下 2 个独立测试源码文件 | Completed | 已审查 unsafe_queue_test.rs 与 timer_future_test.rs；FR-044、FR-045 |
 | 图书与工程配置 | 根 Cargo、mdBook、工具链、格式/静态分析、CI、CSS | Completed | 根配置、README、SUMMARY、CI 和字体资源已静态审查；FR-073–FR-076，并关联 FR-001、FR-002、FR-071 |
 
+| 跨模块交叉审查 | 全部知识模块、练习、项目、专题、附录和配置 | Completed | 已完成概念一致性、先修关系、难度和实践迁移交叉审查；见 cross-module-review.md |
+| 综合评估与最终报告 | findings.md、design-recommendations.md、final-report.md | Completed | 77 项 Findings、12 项架构建议及最终报告已完成 |
+
 ## 三、状态统计
 
 - 文件级纳入对象：281
@@ -356,6 +359,3 @@
 5. 每项 Finding 和 Design Recommendation 应回链到对应文件/内容对象。
 6. 同一文件包含多个独立重要知识点时，增加内容级记录。
 7. 归档时检查状态统计与清单实际行数一致。
-
-| 跨模块交叉审查 | 全部知识模块、练习、项目、专题、附录和配置 | Completed | 已完成概念一致性、先修关系、难度和实践迁移交叉审查；见 cross-module-review.md |
-| 综合评估与最终报告 | findings.md、design-recommendations.md、final-report.md | Completed | 76 项 Findings、12 项架构建议及最终报告已完成 |

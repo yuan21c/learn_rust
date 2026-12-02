@@ -175,7 +175,7 @@ README 的项目结构和运行命令也使用根目录 `examples/`、`projects/
 - 最终异步服务器没有真正追踪并等待活跃任务，优雅关闭仍未形成完整的任务生命周期协议。
 - 毕业验收要求覆盖面广，但项目级验收标准仍较抽象，缺少可验证的差异化 rubric。
 
-六个课程阶段的章节正文审查已完成；独立练习、项目工程、专题库和附录尚未完成专项审查，因此不能据此宣称整个课程体系已完成全量审查。
+六个课程阶段章节正文、独立练习、项目工程、专题库、附录和仓库配置均已完成静态专项审查。跨模块结论见 cross-module-review.md；最终覆盖和限制见 final-report.md。
 
 
 ## 14. 仓库布局与课程导航审查
@@ -184,7 +184,7 @@ README 的项目结构和运行命令也使用根目录 `examples/`、`projects/
 
 SUMMARY 的 137 个本地链接均可解析，但实际编号章节文件为 107 个，缺少 028、029，且 109 毕业验收重复列出。练习 README 未纳入 SUMMARY，降低了练习库的可发现性。
 
-详细证据见 module-reviews/repository-config.md；相关 Findings：FR-002、FR-001、FR-073–FR-076。
+详细证据见 module-reviews/repository-config.md；相关 Findings：FR-001、FR-073–FR-076。
 
 
 ## 15. 最终课程架构评价

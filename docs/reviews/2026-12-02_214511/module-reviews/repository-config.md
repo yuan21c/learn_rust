@@ -10,7 +10,7 @@
 
 README 的目录树和快速开始命令仍引用根目录 examples/、projects/、tests/ 等路径，例如 examples/unsafe_queue 和 projects/cli-args-parser。当前仓库没有这些根目录；实际工程位于 src/projects/，练习位于 src/exercises/。
 
-因此 README 中的目录结构、快速开始路径和部分项目入口不能按原样执行。根 Cargo.toml 也使用相同的旧路径，形成文档和 workspace 配置的系统性路径偏差，关联 FR-002。
+因此 README 中的目录结构、快速开始路径和部分项目入口不能按原样执行。根 Cargo.toml 也使用相同的旧路径，形成文档和 workspace 配置的系统性路径偏差，关联 FR-048。
 
 ## 2. Cargo Workspace
 
@@ -24,7 +24,7 @@ src/exercises/Cargo.toml 另建独立 workspace，包含 30 个编号练习。�
 
 ### rust-toolchain.toml
 
-固定 stable 1.75.0，却声明安装 Miri 组件。Miri 是 nightly 工具链组件，当前配置无法按声明方式在 stable 1.75.0 下完成安装。与 FR-001 合并。
+固定 stable 1.75.0，却声明安装 Miri 组件。Miri 是 nightly 工具链组件，当前配置无法按声明方式在 stable 1.75.0 下完成安装。与 FR-048 关联。
 
 ### rustfmt.toml
 
@@ -40,9 +40,9 @@ imports_granularity 和 group_imports 属于 nightly-only rustfmt 配置；仓�
 
 1. 工作流没有安装 mdBook，却直接调用 mdbook build。
 2. book.toml 声明 playground preprocessor，工作流没有安装对应预处理器。
-3. Miri 组件按 stable toolchain 安装和执行；与 Miri 的 nightly 要求冲突，关联 FR-001。
+3. Miri 组件按 stable toolchain 安装和执行；与 Miri 的 nightly 要求冲突，关联 FR-048。
 4. 只运行根 workspace 测试，没有通过 src/exercises/Cargo.toml 单独运行练习 workspace。
-5. 根 workspace members 当前路径错误，根 Cargo 命令本身无法按声明的成员清单执行。
+5. 根 workspace members 当前路径错误，根 Cargo 命令本身无法按声明的成员清单执行（FR-001）。
 
 因此当前 CI 定义不能作为“项目和教程已自动验证”的证据。登记 FR-074、FR-075。
 

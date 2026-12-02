@@ -115,13 +115,15 @@ GitHub 递归 Git Tree 返回 `truncated=false`，本次盘点共发现 516 个�
 
 本轮初步盘点产生的线索均已重新核实，并纳入正式 Findings：
 
-1. README 和根 Cargo Workspace 引用不存在的根目录 examples/、projects/ 路径，实际工程位于 src/projects/ 和 src/exercises/：FR-002。
+1. README 和根 Cargo Workspace 引用不存在的根目录 examples/、projects/ 路径，实际工程位于 src/projects/ 和 src/exercises/：FR-001。
 2. 编号章节实际为 107 个，缺少 028、029；SUMMARY 重复列出 109 毕业验收；config-parser 先修引用也涉及缺失章节：FR-073。
 3. 额外的 17-练习目录未纳入练习总览和练习 workspace，定位不明：FR-077。
-4. rust-toolchain.toml 和 CI 在 stable 环境请求 Miri，与 Miri 的 nightly 要求冲突：FR-001。
+4. rust-toolchain.toml 和 CI 在 stable 环境请求 Miri，与 Miri 的 nightly 要求冲突：FR-048。
 5. CI 未安装 mdBook/playground 预处理器，且未单独测试练习 workspace：FR-074、FR-075。
 
-上述事项均已转化为正式问题；不存在因尚未阅读文件而未完成的覆盖项。## 8. 当前阶段进度
+上述事项均已转化为正式问题；不存在因尚未阅读文件而未完成的覆盖项。
+
+## 8. 当前阶段进度
 
 - [x] 核对 master 与批准基线一致。
 - [x] 获取完整 Git Tree 并确认未截断。
@@ -136,8 +138,8 @@ GitHub 递归 Git Tree 返回 `truncated=false`，本次盘点共发现 516 个�
 
 ## 9. 最终覆盖与限制
 
-- 文件级：281/281 Completed。
-- 内容级：全部追踪对象 Completed。
+- 文件级：277 Completed、4 Limited；字体二进制文件只核对存在性和引用路径，未检查字形覆盖、授权和实际渲染。
+- 内容级：38 项全部 Completed。
 - Findings：77 项，均为 Open。
 - Design Recommendations：12 项，采用 R1–R3。
 - 实际运行验证：按用户要求全部跳过；静态审查结论不得表述为编译、测试、Miri 或 mdBook 构建通过。
