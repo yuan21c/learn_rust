@@ -325,10 +325,10 @@
 - Completed：28
 - Limited：0
 - Not Applicable：0
-- 内容级对象：18
+- 内容级对象：19
 - 内容级 In Progress：4
 - 内容级 Not Started：7
-- 内容级 Completed：7
+- 内容级 Completed：8
 
 ## 四、更新规则
 
