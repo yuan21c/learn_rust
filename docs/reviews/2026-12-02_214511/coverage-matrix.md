@@ -129,30 +129,30 @@
 | `src/06-阶段5-毕业工程实战/107-异步Web服务器对比Tokio版本实现.md` | 课程章节 | Completed | 阶段 5 静态内容审查完成 |
 | `src/06-阶段5-毕业工程实战/108-优雅关闭与清理.md` | 课程章节 | Completed | 阶段 5 静态内容审查完成 |
 | `src/06-阶段5-毕业工程实战/109-毕业验收.md` | 课程章节 | Completed | 阶段 5 静态内容审查完成 |
-| `src/附录/A-关键字.md` | 附录 | Not Started | 待后续阶段审查 |
-| `src/附录/B-运算符和符号.md` | 附录 | Not Started | 待后续阶段审查 |
-| `src/附录/C-可推导的Trait.md` | 附录 | Not Started | 待后续阶段审查 |
-| `src/附录/D-实用开发工具.md` | 附录 | Not Started | 待后续阶段审查 |
-| `src/附录/E-版本.md` | 附录 | Not Started | 待后续阶段审查 |
-| `src/专题库/A-内联汇编.md` | 深度专题 | Not Started | 待后续阶段审查 |
-| `src/专题库/B-String与Str.md` | 深度专题 | Not Started | 待后续阶段审查 |
-| `src/专题库/C-切片深度解析.md` | 深度专题 | Not Started | 待后续阶段审查 |
-| `src/专题库/D-常见陷阱速查表.md` | 深度专题 | Not Started | 待后续阶段审查 |
-| `src/专题库/E-生命周期错误诊断.md` | 深度专题 | Not Started | 待后续阶段审查 |
-| `src/专题库/F-编译错误诊断指南.md` | 深度专题 | Not Started | 待后续阶段审查 |
-| `src/专题库/G-类型错误诊断.md` | 深度专题 | Not Started | 待后续阶段审查 |
-| `src/专题库/H-借用错误诊断.md` | 深度专题 | Not Started | 待后续阶段审查 |
-| `src/专题库/I-高级类型系统.md` | 深度专题 | Not Started | 待后续阶段审查 |
-| `src/专题库/J-高级Trait模式.md` | 深度专题 | Not Started | 待后续阶段审查 |
-| `src/专题库/K-高级函数与闭包.md` | 深度专题 | Not Started | 待后续阶段审查 |
-| `src/专题库/L-Move语义深度.md` | 深度专题 | Not Started | 待后续阶段审查 |
-| `src/专题库/M-NLL深度解析.md` | 深度专题 | Not Started | 待后续阶段审查 |
-| `src/专题库/N-Eq与PartialEq.md` | 深度专题 | Not Started | 待后续阶段审查 |
-| `src/专题库/O-指针体系深度.md` | 深度专题 | Not Started | 待后续阶段审查 |
-| `src/专题库/P-Pin投影与异步状态机.md` | 深度专题 | Not Started | 待后续阶段审查 |
-| `src/专题库/Q-别名模型与Miri实战.md` | 深度专题 | Not Started | 待后续阶段审查 |
-| `src/专题库/R-变体与类型系统高级.md` | 深度专题 | Not Started | 待后续阶段审查 |
-| `src/专题库/S-析构检查与PinDrop.md` | 深度专题 | Not Started | 待后续阶段审查 |
+| `src/附录/A-关键字.md` | 附录 | Completed | 专题/附录静态审查完成 |
+| `src/附录/B-运算符和符号.md` | 附录 | Completed | 专题/附录静态审查完成 |
+| `src/附录/C-可推导的Trait.md` | 附录 | Completed | 专题/附录静态审查完成 |
+| `src/附录/D-实用开发工具.md` | 附录 | Completed | 专题/附录静态审查完成 |
+| `src/附录/E-版本.md` | 附录 | Completed | 专题/附录静态审查完成 |
+| `src/专题库/A-内联汇编.md` | 深度专题 | Completed | 专题/附录静态审查完成 |
+| `src/专题库/B-String与Str.md` | 深度专题 | Completed | 专题/附录静态审查完成 |
+| `src/专题库/C-切片深度解析.md` | 深度专题 | Completed | 专题/附录静态审查完成 |
+| `src/专题库/D-常见陷阱速查表.md` | 深度专题 | Completed | 专题/附录静态审查完成 |
+| `src/专题库/E-生命周期错误诊断.md` | 深度专题 | Completed | 专题/附录静态审查完成 |
+| `src/专题库/F-编译错误诊断指南.md` | 深度专题 | Completed | 专题/附录静态审查完成 |
+| `src/专题库/G-类型错误诊断.md` | 深度专题 | Completed | 专题/附录静态审查完成 |
+| `src/专题库/H-借用错误诊断.md` | 深度专题 | Completed | 专题/附录静态审查完成 |
+| `src/专题库/I-高级类型系统.md` | 深度专题 | Completed | 专题/附录静态审查完成 |
+| `src/专题库/J-高级Trait模式.md` | 深度专题 | Completed | 专题/附录静态审查完成 |
+| `src/专题库/K-高级函数与闭包.md` | 深度专题 | Completed | 专题/附录静态审查完成 |
+| `src/专题库/L-Move语义深度.md` | 深度专题 | Completed | 专题/附录静态审查完成 |
+| `src/专题库/M-NLL深度解析.md` | 深度专题 | Completed | 专题/附录静态审查完成 |
+| `src/专题库/N-Eq与PartialEq.md` | 深度专题 | Completed | 专题/附录静态审查完成 |
+| `src/专题库/O-指针体系深度.md` | 深度专题 | Completed | 专题/附录静态审查完成 |
+| `src/专题库/P-Pin投影与异步状态机.md` | 深度专题 | Completed | 专题/附录静态审查完成 |
+| `src/专题库/Q-别名模型与Miri实战.md` | 深度专题 | Completed | 专题/附录静态审查完成 |
+| `src/专题库/R-变体与类型系统高级.md` | 深度专题 | Completed | 专题/附录静态审查完成 |
+| `src/专题库/S-析构检查与PinDrop.md` | 深度专题 | Completed | 专题/附录静态审查完成 |
 | `src/exercises/01-变量可变性/Cargo.toml` | 练习工程与说明 | Completed | 练习工程静态审查完成 |
 | `src/exercises/01-变量可变性/README.md` | 练习工程与说明 | Completed | 练习工程静态审查完成 |
 | `src/exercises/01-变量可变性/src/main.rs` | 练习工程与说明 | Completed | 练习工程静态审查完成 |
@@ -326,8 +326,8 @@
 | 链表与双端队列演进 | `src/06-阶段5-毕业工程实战/097、099-105` | Completed | 静态内容审查完成；FR-046–FR-048 |
 | Web 服务器演进 | `src/06-阶段5-毕业工程实战/098、106-108` | Completed | 静态内容审查完成；FR-043、FR-049 |
 | 毕业验收 | `src/06-阶段5-毕业工程实战/109` | Completed | 静态内容审查完成 |
-| 深度专题 | `src/专题库/`（19 个 Markdown 文件） | Not Started | 待与主线知识模块交叉核对 |
-| 附录 | `src/附录/`（5 个 Markdown 文件） | Not Started | 待检查辅助学习价值和正文引用 |
+| 深度专题 | `src/专题库/`（19 个 Markdown 文件） | Completed | 19 份专题已审查；FR-063–FR-068，并关联 FR-002、FR-041、FR-048 |
+| 附录 | `src/附录/`（5 个 Markdown 文件） | Completed | 5 份附录已审查；FR-069–FR-072 |
 | 练习体系 | `src/exercises/`（31 个练习目录及集合级文件） | In Progress | 编号练习 01–30 已完成；练习体系与项目工程交叉评估待完成 |
 | 编号练习工程 | `src/exercises/01–30/` 及集合级文件 | Completed | 97 个文件已静态审查；FR-050–FR-060 |
 | 项目体系 | `src/projects/`（15 个 Cargo 工程、7 个项目说明文件） | Completed | 37 个文件已静态审查；见 module-reviews/projects.md；FR-061、FR-062 |
@@ -337,9 +337,9 @@
 ## 三、状态统计
 
 - 文件级纳入对象：281
-- In Progress：16
-- Not Started：22
-- Completed：243
+- In Progress：9
+- Not Started：7
+- Completed：265
 - Limited：0
 - Not Applicable：0
 - 内容级对象：36

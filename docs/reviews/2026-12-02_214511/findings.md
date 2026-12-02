@@ -60,7 +60,7 @@ Copy 表示类型允许按值复制，不等于自动深拷贝；对于标量和
 
 阶段 1 的第 022 章将 Vec 扩容时的元素转移概括为“复制”，第 024 章将 HashMap 插入后值的处理概括为“移动”，第 036 章把 Box 所有权转移概括为“复制栈上的指针”。这两处同样需要区分 Copy 类型的按值复制与非 Copy 类型的 Move 语义，已纳入本 Finding。
 
-阶段 3 第 036 章也将 Box 所有权转移描述为复制栈上指针；该处与 String 示例一样，混淆 Move 的语言语义和典型实现模型。阶段 3 第 036 章也将 Box 所有权转移描述为复制栈上指针；阶段 4 第 090 章则没有进一步区分 Move 的语言语义与物理实现，阶段 091 对 Copy/Clone 的定义另见 FR-041。
+阶段 3 第 036 章也将 Box 所有权转移描述为复制栈上指针；该处与 String 示例一样，混淆 Move 的语言语义和典型实现模型。阶段 3 第 036 章也将 Box 所有权转移描述为复制栈上指针；阶段 4 第 090 章则没有进一步区分 Move 的语言语义与物理实现；专题 L 又把 Move 解释为只移动指针、Clone 定义为深拷贝，进一步强化了实现模型泛化。阶段 091 对 Copy/Clone 的定义另见 FR-041。
 
 ## FR-003：借用章节使用无法通过 Rust 规则成立的 String inherent impl 示例
 
@@ -312,7 +312,7 @@ should_panic(expected = "...") 会检查 panic 消息是否包含指定文本。
 
 ### 问题说明
 
-Rust Reference 规定结构体字段按声明顺序析构；局部变量才按声明逆序析构。章节把局部变量的逆序规则错误推广到结构体字段，导致示例输出顺序也相反。该错误会影响学习者对析构依赖和资源清理顺序的理解。
+Rust Reference 规定结构体字段按声明顺序析构；局部变量才按声明逆序析构。专题 S 的 Outer 示例又把字段 Drop 与外层 Drop 的顺序描述错误：若 Outer 实现 Drop，应先调用 Outer::drop 再析构字段；若未实现 Drop，则不存在 outer.drop()。章节把局部变量的逆序规则错误推广到结构体字段，导致示例输出顺序也相反。该错误会影响学习者对析构依赖和资源清理顺序的理解。
 
 参考：Rust Reference - Destructors：https://doc.rust-lang.org/reference/destructors.html
 
@@ -770,7 +770,7 @@ test_drop 只创建 Queue、push 两个元素，然后在函数结束时让 Queu
 
 ### 问题说明
 
-Miri 不是静态证明器，也不是编译期 UB 分析器。它只能检查实际执行路径上被触发的操作，未报告错误不能证明未执行路径或所有可能输入均无 UB。安装命令应明确选择 nightly 工具链，并把 Miri 结果表述为动态检测证据，而不是正确性证明。
+Miri 不是静态证明器，也不是编译期 UB 分析器。它只能检查实际执行路径上被触发的操作，未报告错误不能证明未执行路径或所有可能输入均无 UB。安装命令应明确选择 nightly 工具链，并把 Miri 结果表述为动态检测证据，而不是正确性证明。专题 Q 还把 -Zmiri-disable-isolation 放在 cargo miri test -- 后，未明确区分传给测试二进制的参数与 Miri 参数。
 
 ## FR-049：多线程 Web 服务器示例缺少 TcpStream 导入并遗漏 move 捕获
 
@@ -971,3 +971,133 @@ main.rs 使用 Tokio 和 futures API，但 Cargo.toml 没有对应 dependencies�
 
 项目目标、依赖边界和实现不一致；缺失 serde_json 依赖及 use-after-move 还会导致代码无法编译。该项目目前不能作为阶段 0 手写参数解析器的可靠参考实现。
 
+
+
+## FR-063：内联汇编专题的 pure 选项示例不满足 asm! 约束
+
+- **优先级：** P1
+- **状态：** Open
+- **类别：** 内联汇编 / 示例正确性
+- **证据文件：** src/专题库/A-内联汇编.md
+
+### 证据
+
+示例使用 asm!("nop", options(nostack, nomem, pure, preserves_flags))，没有任何输出操作数。
+
+### 问题说明
+
+asm! 的 pure 选项要求至少一个输出操作数，并且必须同时满足 nomem 或 readonly 的内存访问约束。当前示例没有输出操作数，不符合 asm! 的约束；此外三操作数 add 指令示例也应明确目标架构，不能作为跨架构通用汇编。
+
+## FR-064：常见陷阱专题中的 Tokio spawn 与 String 借用示例错误
+
+- **优先级：** P1
+- **状态：** Open
+- **类别：** 异步 API / Deref coercion / 示例诊断
+- **证据文件：** src/专题库/D-常见陷阱速查表.md
+
+### 证据
+
+1. 示例将 tokio::spawn(move || { ... }) 写成普通闭包调用。
+2. 示例把 String 直接传给 fn print(s: &str)，并声称会自动转换。
+
+### 问题说明
+
+tokio::spawn 接收 Future，不接收普通闭包；String 也不会在函数调用处自动借用成 &str，调用方应传递 &s。当前示例无法按注释所声称的原因展示错误，且“String 自动强制转换为 &str”的说明不准确。
+
+## FR-065：编译错误专题错误否定函数返回类型对 parse 的类型推导
+
+- **优先级：** P2
+- **状态：** Open
+- **类别：** 类型推导 / 教学解释
+- **证据文件：** src/专题库/F-编译错误诊断指南.md
+
+### 问题说明
+
+专题称 fn parse_number(s: &str) -> i32 { s.parse().unwrap() } 无法推导 parse 目标类型。但函数返回类型 i32 会作为尾表达式的预期类型，约束 parse 的泛型返回类型，因此该代码可推导为 i32。专题把一个有效的推导场景误判为编译错误。
+
+## FR-066：高级 Trait 专题把 Option<u32> 当作 Display 输出
+
+- **优先级：** P2
+- **状态：** Open
+- **类别：** Trait / 格式化 / 示例正确性
+- **证据文件：** src/专题库/J-高级Trait模式.md
+
+### 问题说明
+
+Counter::next() 返回 Option<u32>，示例使用 println!("{}", counter.next())。Option<u32> 实现 Debug，不实现 Display，应使用 {:?} 或显式处理 Some/None。
+
+## FR-067：手写 Pin 投影在类型仍为 Unpin 时建立不安全固定保证
+
+- **优先级：** P1
+- **状态：** Open
+- **类别：** Pin / Unsafe / 安全抽象
+- **证据文件：** src/专题库/P-Pin投影与异步状态机.md
+
+### 证据
+
+手写投影通过 Pin::get_unchecked_mut 取得 &mut Self，再对字段调用 Pin::new_unchecked；示例结构体没有 PhantomPinned 或其他 !Unpin 成员。
+
+### 问题说明
+
+类型仍为 Unpin，安全代码可以通过 Pin::new 获得 Pin<&mut Self>，之后移动整个结构体。手写投影却对字段建立了固定地址承诺，导致安全方法可能制造无效 Pin。应使类型确实 !Unpin，并证明投影字段的固定不变量，或使用经过验证的 pin-project 宏。
+
+## FR-068：高级方差专题把裸指针方差分类写错
+
+- **优先级：** P1
+- **状态：** Open
+- **类别：** 类型系统 / Variance / Unsafe
+- **证据文件：** src/专题库/R-变体与类型系统高级.md
+
+### 问题说明
+
+Rust 中 *const T 对 T 协变，*mut T 对 T 不变；专题表格却将 *mut T 标为逆变、将 *const T 标为不变。BadUnique<T> 的 *mut T 字段本身也使类型对 T 不变，不能用 PhantomData<T> 的协变性质推导整个结构体协变。
+
+## FR-069：附录把 Send/Sync 错列为普通 derive Trait
+
+- **优先级：** P2
+- **状态：** Open
+- **类别：** Trait 分类 / 参考资料
+- **证据文件：** src/附录/C-可推导的Trait.md
+
+### 问题说明
+
+Send 和 Sync 是 auto traits，由编译器根据字段类型和负实现自动推导，不是通过普通 #[derive] 宏生成。将其列为可推导 derive Trait 会混淆 derive 与 auto trait 机制。
+
+## FR-070：附录关键字和运算符清单不完整且存在语法误标
+
+- **优先级：** P3
+- **状态：** Open
+- **类别：** 参考资料 / 语言索引
+- **证据文件：** src/附录/A-关键字.md、src/附录/B-运算符和符号.md
+
+### 问题说明
+
+附录声称提供完整关键字清单，但遗漏部分严格/弱/保留关键字；运算符表也不是完整索引，并将 ![] 单独列作宏调用形式。宏调用需要宏名称，例如 vec![]。应按当前 Rust Reference 重新校对并标注 Rust edition。
+
+## FR-071：附录开发工具配置混用 nightly-only rustfmt 选项与 stable 说明
+
+- **优先级：** P2
+- **状态：** Open
+- **类别：** 工具链 / rustfmt / CI
+- **证据文件：** src/附录/D-实用开发工具.md、rustfmt.toml
+
+### 问题说明
+
+rustfmt.toml 中 imports_granularity 和 group_imports 属于 nightly-only 配置；教程同时强调 stable 工具链，未说明这些选项在 stable 下不生效。附录 CI 示例仍使用已不再维护的 actions-rs/toolchain@v1，需更新为当前维护的 Rust toolchain action。
+
+## FR-072：Rust 版本附录的“当前稳定版本”已经过时
+
+- **优先级：** P2
+- **状态：** Open
+- **类别：** 版本信息 / 维护性
+- **证据文件：** src/附录/E-版本.md
+
+### 证据
+
+附录将 Rust 1.99.1 标为当前稳定版本；Rust 官方在 2026-11-27 已发布 Rust 1.100.1。
+
+### 问题说明
+
+“当前稳定版本”是时间敏感信息，应标注更新时间并持续更新。当前版本表已落后于官方稳定版本。
+
+参考：https://blog.rust-lang.org/2026/11/27/Rust-1.100.1/
