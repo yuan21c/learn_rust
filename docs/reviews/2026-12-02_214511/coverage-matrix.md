@@ -3,9 +3,9 @@
 - 批次：`2026-12-02_214511`
 - 固定基线：`2388a40339d5f390c3219a2096821a7770d43d90`
 - 文件级纳入对象：281
-- 内容级追踪对象：13
-- 当前阶段：阶段一——仓库盘点与课程全景
-- 状态说明：`In Progress` 仅表示已初读，尚不代表完整内容审查。
+- 内容级追踪对象：38
+- 当前阶段：阶段五——综合评估与最终报告
+- 状态说明：文件级和内容级对象均已完成静态审查；运行验证按用户要求跳过。
 
 ## 一、文件级覆盖清单
 
@@ -297,7 +297,7 @@
 
 | 内容对象 | 覆盖范围 | 状态 | 结论/备注 |
 |---|---|---|---|
-| 整体课程架构 | `README.md`、`book.toml`、`src/SUMMARY.md` | In Progress | 已提取目标读者、阶段标题、知识分区和导航链接；架构评价待完成 |
+| 整体课程架构 | `README.md`、`book.toml`、`src/SUMMARY.md` | Completed | 已完成六阶段架构、知识地图、难度分布和跨模块评价；见 course-architecture.md、cross-module-review.md |
 | 阶段 0：入门基础 | `src/01-阶段0-入门基础/`（6 个章节） | Completed | 六章已逐章静态审查；见 module-reviews/00-foundations.md |
 | 阶段 1：核心建模 | `src/02-阶段1-核心建模/`（22 个章节） | Completed | 22 章已逐章静态审查；见 module-reviews/01-core-modeling.md |
 | 结构体、方法与关联函数 | `src/02-阶段1-核心建模/007-009` | Completed | 逐章静态审查完成 |
@@ -328,7 +328,7 @@
 | 毕业验收 | `src/06-阶段5-毕业工程实战/109` | Completed | 静态内容审查完成 |
 | 深度专题 | `src/专题库/`（19 个 Markdown 文件） | Completed | 19 份专题已审查；FR-063–FR-068，并关联 FR-002、FR-041、FR-048 |
 | 附录 | `src/附录/`（5 个 Markdown 文件） | Completed | 5 份附录已审查；FR-069–FR-072 |
-| 练习体系 | `src/exercises/`（31 个练习目录及集合级文件） | In Progress | 编号练习 01–30 已完成；练习体系与项目工程交叉评估待完成 |
+| 练习体系 | `src/exercises/`（31 个练习目录及集合级文件） | Completed | 练习、项目和阶段实践已交叉审查；见 practice-system.md、cross-module-review.md |
 | 编号练习工程 | `src/exercises/01–30/` 及集合级文件 | Completed | 97 个文件已静态审查；FR-050–FR-060 |
 | 项目体系 | `src/projects/`（15 个 Cargo 工程、7 个项目说明文件） | Completed | 37 个文件已静态审查；见 module-reviews/projects.md；FR-061、FR-062 |
 | 独立 Rust 源码 | 阶段 4 下 2 个独立测试源码文件 | Completed | 已审查 unsafe_queue_test.rs 与 timer_future_test.rs；FR-044、FR-045 |
@@ -343,9 +343,9 @@
 - Limited：0
 - Not Applicable：0
 - 内容级对象：36
-- 内容级 In Progress：4
-- 内容级 Not Started：2
-- 内容级 Completed：30
+- 内容级 In Progress：0
+- 内容级 Not Started：0
+- 内容级 Completed：38
 
 ## 四、更新规则
 
@@ -356,3 +356,6 @@
 5. 每项 Finding 和 Design Recommendation 应回链到对应文件/内容对象。
 6. 同一文件包含多个独立重要知识点时，增加内容级记录。
 7. 归档时检查状态统计与清单实际行数一致。
+
+| 跨模块交叉审查 | 全部知识模块、练习、项目、专题、附录和配置 | Completed | 已完成概念一致性、先修关系、难度和实践迁移交叉审查；见 cross-module-review.md |
+| 综合评估与最终报告 | findings.md、design-recommendations.md、final-report.md | Completed | 76 项 Findings、12 项架构建议及最终报告已完成 |
