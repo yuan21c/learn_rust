@@ -1,0 +1,767 @@
+# Rust 教程知识地图
+
+> **状态：Candidate**
+>
+> **当前定位：** 知识盘点框架候选版，尚未完成完整性与教学适配审查。
+>
+> 本文用于建立 Rust 教程的知识覆盖基线，不是最终章节目录，也不是课程教学顺序。
+>
+> 当前采用十一层知识域作为盘点框架，但不冻结其数量、名称和职责。
+
+## 1. 知识地图标记体系
+
+### 1.1 知识覆盖优先级
+
+| 优先级 | 定义 |
+|---|---|
+| P0 | 核心必备，必须纳入核心主线 |
+| P1 | 重要知识，必须纳入知识地图，可根据教学需要安排在核心主线或专项路径 |
+| P2 | 深入或领域性知识，通常安排在专项路径或拓展内容 |
+
+P0/P1/P2 表示知识覆盖优先级，不直接等同于教学深度。
+
+### 1.2 教学进程
+
+- **首次引入：** 建立基本概念和必要心智模型。
+- **系统学习：** 完整解释机制、规则、边界和常见问题。
+- **应用深化：** 在复杂工程或专项领域中使用。
+
+### 1.3 稳定性和适用范围
+
+- Stable：稳定 Rust 能力。
+- Nightly / Unstable：实验性或不稳定能力。
+- Platform-specific：依赖操作系统、硬件架构或目标平台。
+
+这些标记是横向属性，不构成新的知识域。
+
+## 2. 十一层知识域
+
+### 01. 开发环境与工具链
+
+**职责：** 建立 Rust 开发、编译、检查、调试、文档生成和项目构建所需的工具链认知。
+
+**P0**
+
+- Rust 安装与工具链组成。
+- rustup 和 Stable 工具链。
+- rustc 与 Cargo 基本工作流。
+- 项目创建、编译、运行和检查。
+- Rust Analyzer。
+- rustfmt 与 Clippy。
+- 编译错误诊断。
+- 基本调试。
+
+**P1**
+
+- Toolchain Profiles 与 Components。
+- Stable、Beta、Nightly。
+- 版本日期工具链。
+- 目录级工具链覆盖。
+- `rust-toolchain.toml`。
+- Target Triple。
+- 交叉编译基础。
+- rustdoc。
+- GDB / LLDB。
+- Miri。
+- 工具链固定和更新策略。
+
+**P2**
+
+- 多目标交叉编译环境。
+- 链接器配置。
+- 编译缓存分析。
+- 构建时间诊断。
+- Sanitizer 工具链集成。
+- 平台专用调试器。
+- 工具链内部机制。
+
+**边界**
+
+- rustup Profile 是组件安装策略，不是 Cargo Build Profile。
+- Rust Target Triple 不等于 Cargo Target。
+- 编译器日常使用归入本层；编译器内部机制归入第 07 层。
+
+### 02. 语言基础与程序表达
+
+**职责：** 建立 Rust 语言的基本表达能力，并在早期建立所有权与借用的初步心智模型。
+
+**P0**
+
+- 程序结构。
+- Crate 与 Module 初步概念。
+- 变量绑定与可变性。
+- 基本类型与字面量。
+- 运算符和控制流。
+- 函数。
+- 表达式与语句。
+- 作用域。
+- 基本模式匹配。
+- 结构体、枚举和元组的基本使用。
+- 集合与字符串基础。
+- 错误处理初步。
+- 基础所有权与借用。
+
+**P1**
+
+- Item、Statement、Expression、Block。
+- Path 与 Visibility。
+- 模块声明与路径解析。
+- 名称解析。
+- 属性和条件编译。
+- Edition 的作用。
+- 类型推导。
+- 模式匹配规则。
+- 方法调用基础。
+- 闭包基础。
+- 常量与静态项。
+- 临时值与作用域的基础认知。
+
+**P2**
+
+- 复杂模式绑定规则。
+- 高级表达式求值细节。
+- 复杂名称解析场景。
+- Edition 迁移细节。
+- 高级闭包类型行为。
+
+**基础所有权候选内容**
+
+- 变量绑定与值的关系。
+- Move 与 Copy 的初步区别。
+- String 与 `&str`。
+- 函数参数中的所有权转移。
+- 引用与借用。
+- 不可变引用和可变引用。
+- 基本借用规则。
+- 返回值与所有权转移。
+
+**边界**
+
+第 02 层负责建立语言使用能力和基础心智模型。第 04 层负责完整解释所有权、借用检查、生命周期及复杂边界。
+
+### 03. 类型系统与数据建模
+
+**职责：** 使用 Rust 类型系统表达数据结构、行为约束、抽象边界和 API 契约。
+
+**P0**
+
+- 基本类型与复合类型。
+- 结构体、枚举和元组。
+- Option 与 Result。
+- 泛型。
+- Trait 与 Trait Bound。
+- 关联类型。
+- 常见 Trait 的实现与使用。
+- 类型推导。
+- 类型别名。
+- Newtype。
+- 静态分派与动态分派基础。
+
+**P1**
+
+- Trait Object。
+- Dyn Compatibility。
+- Supertrait。
+- 关联常量。
+- 默认泛型参数。
+- Trait 一致性。
+- Coherence。
+- Orphan Rule。
+- Blanket Implementation。
+- 类型强制转换。
+- Deref Coercion。
+- Function Pointer。
+- Closure Type。
+- Const Generics。
+- GAT。
+- PhantomData。
+- Typestate。
+
+**P2**
+
+- Subtyping。
+- Variance。
+- 高级类型约束设计。
+- 复杂 Trait 求解和重叠实现边界。
+- 高级泛型 API 设计。
+- 复杂 Const Generics。
+- 类型级编程技术。
+
+**必须区分**
+
+- 类型推导与显式类型标注。
+- Trait Bound 与 Trait Object。
+- 静态分派与动态分派。
+- 类型别名与 Newtype。
+- Coercion、Deref Coercion、Subtyping 和显式类型转换。
+- Trait 实现规则与方法调用规则。
+
+### 04. 所有权、借用与生命周期
+
+**职责：** 完整解释 Rust 所有权系统及其静态安全检查机制。
+
+**P0**
+
+- Ownership。
+- Move 与 Copy。
+- Borrowing。
+- 引用规则。
+- 可变与不可变借用。
+- 作用域。
+- 生命周期基础。
+- 函数和方法中的所有权设计。
+- Borrow Checker 的基本工作方式。
+
+**P1**
+
+- Place Expression 与 Value Expression。
+- Move Path。
+- Partial Move。
+- Reborrow。
+- 临时值作用域。
+- NLL。
+- 控制流中的借用分析。
+- 生命周期省略规则。
+- 生命周期标注和边界。
+- 闭包捕获与所有权。
+- 返回引用。
+- 结构体生命周期。
+- Trait 与生命周期约束。
+
+**P2**
+
+- HRTB。
+- Variance。
+- Subtyping 与生命周期关系。
+- 复杂 Reborrow。
+- 复杂闭包捕获。
+- 高级 API 生命周期设计。
+- 复杂泛型与生命周期交互。
+
+**知识目标**
+
+学习者应能解释所有权规则的设计动机，分析借用检查和生命周期约束，并将这些规则应用于复杂 API 设计。
+
+### 05. 内存模型与资源管理
+
+**职责：** 建立 Rust 内存布局、资源生命周期、智能指针和底层内存操作的系统认知。
+
+**P0**
+
+- Stack 与 Heap。
+- 值的存储与移动。
+- 资源管理。
+- RAII。
+- Drop。
+- Box。
+- String 与 Vec 的基本内存行为。
+- 常见智能指针。
+- 内存分配和释放的基本概念。
+
+**P1**
+
+- 静态存储。
+- Size、Alignment 和 Padding。
+- `repr`。
+- DST 与 Fat Pointer。
+- Rc、Arc、Weak。
+- Cell、RefCell、OnceCell、OnceLock。
+- 内存分配器。
+- Raw Pointer。
+- 指针有效性。
+- 初始化。
+- Drop 顺序。
+- Panic Unwind 与 Abort。
+
+**P2**
+
+- Aliasing。
+- Pointer Provenance。
+- Validity Invariants。
+- Undefined Behavior。
+- MaybeUninit。
+- ManuallyDrop。
+- NonNull。
+- Pin / Unpin 的底层约束。
+- 自定义分配器。
+- 内存布局控制。
+- 高级内存管理。
+
+**边界**
+
+- 栈与堆是理解模型，不应描述为所有 Rust 值都能简单归类的绝对规则。
+- 智能指针必须按语义差异讲解。
+- Pin 的底层约束归入本层，其 Future 应用归入第 06 层。
+- Unsafe 安全契约主要归入第 09 层。
+
+### 06. 并发与异步编程模型
+
+**职责：** 理解 Rust 的线程安全、同步原语和异步执行模型。
+
+**P0**
+
+- 线程基础。
+- 共享状态与消息传递。
+- 线程创建和管理。
+- Channel。
+- Mutex。
+- Arc。
+- Send 与 Sync。
+- 并发错误与数据竞争。
+- Future 与 async/await 基础。
+- 异步任务和执行器的基本概念。
+
+**P1**
+
+- RwLock。
+- Condvar。
+- Barrier。
+- 原子类型。
+- Memory Ordering。
+- 线程局部存储。
+- Future、Poll、Context、Waker。
+- Pin 与 Unpin。
+- Async State Machine。
+- Executor、Reactor、Task Scheduling。
+- I/O Driver、Timer。
+- Stream。
+- Join 与 Select。
+- Blocking/Async 协作。
+- 背压。
+
+**P2**
+
+- 锁自由数据结构。
+- 复杂原子操作。
+- 内存序深入。
+- 异步取消与 Cancellation Safety。
+- 复杂任务调度。
+- 异步运行时内部机制。
+- 高性能并发系统设计。
+
+**知识目标**
+
+学习者应理解 async 代码如何转化为 Future、Future 如何通过 Poll 驱动、Waker 如何唤醒任务，以及 Executor 如何调度任务。
+
+### 07. 宏、元编程与编译机制
+
+**职责：** 理解 Rust 代码生成、宏系统和编译过程。
+
+**P0**
+
+- 宏的基本用途。
+- `macro_rules!` 基础。
+- 常见派生宏的使用。
+- 编译过程基本阶段。
+- 编译错误和诊断。
+
+**P1**
+
+- Matcher 与 Transcriber。
+- Fragment Specifier。
+- Repetition。
+- 递归宏。
+- 宏卫生性。
+- 过程宏。
+- Derive、Attribute、Function-like Proc Macro。
+- TokenStream 与 TokenTree。
+- syn / quote。
+- Const Evaluation。
+- `const fn`。
+- 编译目标与链接基础。
+
+**P2**
+
+- AST、HIR、THIR、MIR、LLVM IR。
+- Query System。
+- Incremental Compilation。
+- Codegen。
+- 优化过程。
+- LTO。
+- Codegen Units。
+- Feature Gates。
+- Inline Assembly。
+- Compiler Intrinsics。
+- 高级过程宏设计。
+
+**边界**
+
+- Cargo Build Scripts 归入第 10 层。
+- `cfg`、`cfg_attr` 等语言属性在第 02 层介绍。
+- Cargo Features 在第 10 层介绍。
+- 编译器内部机制属于拓展知识。
+
+### 08. 标准库与通用编程接口
+
+**职责：** 建立标准库体系化认知，使学习者能够查找、选择和组合标准库能力。
+
+**P0**
+
+- Prelude。
+- 常见基本类型及其方法。
+- Option、Result。
+- String、str、Vec、slice。
+- 集合。
+- Iterator。
+- 常见 Trait。
+- 文件与 I/O。
+- 错误处理。
+- 路径与文件系统。
+- 时间。
+- 环境变量。
+- 进程。
+- 线程与同步基础。
+
+**P1**
+
+- `core`、`alloc`、`std` 的关系。
+- Borrow、ToOwned、AsRef、AsMut。
+- From、Into、TryFrom、TryInto、FromStr。
+- Deref、DerefMut。
+- Read、Write、Seek。
+- Iterator 家族。
+- Fn 系列。
+- Send、Sync、Unpin。
+- Drop。
+- `any`、`borrow`、`marker`、`ascii`、`char`、`ffi`、`range`。
+- mpsc、mpmc。
+- 标准宏。
+- 平台模块。
+- OsStr、OsString。
+
+**P2**
+
+- 标准库内部实现。
+- 平台特定 API。
+- 高级 I/O 抽象。
+- 高级同步原语。
+- 标准库不稳定接口。
+- 特殊架构接口。
+
+**体系组织候选**
+
+1. 基础类型与常用类型。
+2. 字符串、文本、字节与 Unicode。
+3. 集合与迭代器。
+4. 通用 Trait 和类型转换。
+5. 内存、指针和资源管理。
+6. 错误处理。
+7. I/O、文件系统、网络和进程。
+8. 线程、同步与并发。
+9. 时间、环境与平台抽象。
+10. FFI 与底层接口。
+11. 宏、Prelude 与模块组织。
+12. `core`、`alloc`、`std` 的运行环境边界。
+
+**文本处理必须区分**
+
+- UTF-8 字节。
+- Unicode Scalar Value 与 Rust `char`。
+- 字素簇。
+- `str` 与 `String`。
+- `OsStr` 与 `OsString`。
+- 字符边界与字节索引。
+
+Rust `char` 不等同于用户可见文本中的一个完整字符。
+
+### 09. 系统编程、安全与跨语言互操作
+
+**职责：** 理解 Rust 与操作系统、硬件、外部语言和底层资源的交互方式。
+
+**P0**
+
+- Unsafe 的作用与边界。
+- Raw Pointer 基础。
+- Unsafe Block。
+- 安全与不安全 API 的区别。
+- 基本 FFI 概念。
+- C ABI 基础。
+- 外部资源管理。
+
+**P1**
+
+- Unsafe Function、Unsafe Trait、Unsafe Impl。
+- Safety Contract。
+- Soundness。
+- Validity Invariants。
+- Initialization。
+- Aliasing。
+- Pointer Provenance。
+- Type Punning。
+- Panic Safety。
+- `repr(C)`。
+- `extern`。
+- C 字符串。
+- 所有权跨 FFI 边界。
+- bindgen。
+- 操作系统 API。
+- 文件描述符与句柄。
+- 系统调用基础。
+
+**P2**
+
+- 自定义内存分配器。
+- 复杂 FFI 安全封装。
+- 信号与事件机制。
+- 运行时入口。
+- `no_std`。
+- Panic Handler。
+- Bootloader、Firmware、Kernel。
+- Inline Assembly。
+- SIMD。
+- 硬件寄存器与中断。
+
+**Unsafe 安全推理体系**
+
+- 不安全操作的前置条件。
+- Safety Contract 的责任边界。
+- 类型有效性不变量。
+- 指针可解引用性和别名约束。
+- 初始化与析构的交互。
+- Panic 或 Unwind 对不变量的影响。
+- 安全抽象的构建。
+- Soundness 的验证。
+
+Miri、Sanitizer 和 Fuzzing 是辅助验证工具，不能替代安全契约分析。
+
+### 10. 软件工程与开发实践
+
+**职责：** 将语言知识转化为可维护、可测试、可发布的工程能力。
+
+**P0**
+
+- Cargo Package、Crate、Manifest。
+- 项目结构。
+- 依赖管理。
+- 模块组织。
+- 错误处理设计。
+- 测试。
+- 文档注释。
+- 调试。
+- 格式化。
+- Lint。
+- 基本版本管理与构建。
+
+**P1**
+
+- Workspace。
+- Targets。
+- Dependency Resolution。
+- Cargo Features。
+- Profiles。
+- Build Scripts。
+- Configuration。
+- Registry。
+- Source Replacement。
+- Override / Patch。
+- Cargo.lock。
+- Rust Version / MSRV。
+- SemVer。
+- Unit、Integration、Doc Tests。
+- Property Testing。
+- Benchmark。
+- Logging、Tracing、Metrics。
+- CI。
+- 发布。
+- API 兼容性。
+
+**P2**
+
+- Fuzzing。
+- 高级性能分析。
+- Build Cache 与 Build Timings。
+- Registry Authentication 与 Credential Provider。
+- Future Incompatibility Reports。
+- 多平台、多版本、多 Feature 组合验证。
+- 供应链安全。
+- 复杂 CI/CD。
+- 发布自动化与长期维护。
+
+**工程能力要求**
+
+- Cargo 项目、依赖、构建和发布模型。
+- 依赖解析、锁文件、版本兼容与 MSRV。
+- Cargo Features 与 Rust `cfg`。
+- Build Scripts 与过程宏的区别。
+- 测试策略和文档测试。
+- 代码诊断、调试和性能分析。
+- API 兼容性与 SemVer。
+- 依赖来源、漏洞和许可证治理。
+- CI/CD 与可复现构建。
+
+### 11. 生态与应用领域
+
+**职责：** 将核心 Rust 能力映射到实际技术领域，形成专项学习入口。
+
+**P0**
+
+- 至少一个端到端应用领域的完整工程实践。
+- 能够将核心语言知识应用于真实项目。
+
+**P1**
+
+- CLI。
+- Web Backend。
+- 异步服务。
+- 数据库。
+- 网络协议。
+- 分布式系统。
+- 云基础设施。
+- 嵌入式。
+- FFI。
+- WASM。
+- GUI。
+- 游戏与图形。
+
+**P2**
+
+- 操作系统。
+- GPU。
+- 科学计算。
+- 数据工程。
+- AI/ML。
+- 密码学与安全。
+- 区块链。
+- 编译器与开发工具。
+- 移动开发。
+- 音视频。
+
+领域清单是候选集合，不代表所有领域都必须成为正式专项路径。
+
+## 3. 跨层知识归属
+
+| 主题 | 主要归属 | 其他层的职责 |
+|---|---|---|
+| 所有权与借用 | 04 | 02 建立基础模型；05 解释内存和资源行为；06 解释并发安全约束 |
+| Trait | 03 | 04 讲生命周期约束；06 讲 Send/Sync；08 讲标准库 Trait；07 讲宏生成实现 |
+| 生命周期 | 04 | 03 介绍类型约束；05 解释引用与存储关系；06 解释异步类型约束 |
+| 类型强制转换 | 03 | 02 讲常见使用；04 讲借用相关转换 |
+| 方法解析 | 02 | 03 讲 Trait 方法与类型关系；04 讲自动引用和借用影响 |
+| 闭包 | 02 | 03 讲闭包类型；04 讲捕获与所有权；06 讲并发和异步应用 |
+| 智能指针 | 05 | 08 介绍 API；04 解释借用限制；06 讲并发共享 |
+| Pin / Unpin | 05 | 06 讲 Future 与异步状态机中的使用 |
+| Unsafe | 09 | 05 讲内存基础；07 讲代码生成相关边界；08 介绍标准库中的 Unsafe 抽象 |
+| Async / Future | 06 | 03 讲 Future Trait；05 讲 Pin；07 讲状态机转换；08 讲标准库接口 |
+| 宏 | 07 | 02 讲常见使用；03 讲派生宏生成类型实现；10 讲工程集成 |
+| 编译 | 07 | 01 讲编译器使用；10 讲 Cargo 构建系统 |
+| Cargo | 10 | 01 讲基本命令；07 讲编译链路；11 在专项项目中应用 |
+| 标准库 | 08 | 05、06、09 深入相关机制 |
+| no_std | 09 | 05 讲内存和分配环境；08 讲 core/alloc/std；11 讲应用 |
+| FFI | 09 | 05 讲资源和内存边界；08 讲标准库接口；10 讲构建与链接 |
+| 测试 | 10 | 01 介绍工具；08 讲标准库辅助能力；11 在专项工程中应用 |
+| 性能 | 10 | 05 讲内存行为；06 讲并发性能；07 讲编译优化；11 讲领域约束 |
+
+每个主题有一个主要归属层。其他层可以再次涉及，但必须明确其教学目的。
+
+## 4. 首次引入、系统学习与应用深化
+
+| 知识主题 | 首次引入 | 系统学习 | 应用深化 |
+|---|---|---|---|
+| Rust 工具链 | 01 | 01 | 07、11 |
+| 语言语法与表达 | 02 | 02 | 03、04、07 |
+| 类型系统 | 02 | 03 | 04、06、09 |
+| 所有权与借用 | 02 | 04 | 05、06、09 |
+| 生命周期 | 02 | 04 | 06、09 |
+| 内存模型 | 02、05 | 05 | 06、09、11 |
+| Trait | 02、03 | 03 | 04、06、08、11 |
+| 宏 | 02 | 07 | 03、10、11 |
+| 标准库 | 02 | 08 | 05、06、09、11 |
+| 错误处理 | 02 | 02、08、10 | 11 |
+| 并发 | 02 | 06 | 09、11 |
+| 异步 | 02、06 | 06 | 08、11 |
+| Unsafe | 05、09 | 09 | 05、06、11 |
+| FFI | 09 | 09 | 10、11 |
+| Cargo | 01 | 10 | 07、11 |
+| 测试与调试 | 01、02 | 10 | 11 |
+| 性能分析 | 01、05 | 10 | 06、11 |
+| 应用领域 | 02 | 11 | 专项路径 |
+
+此表是教学进程的候选映射，不代表已经确定的课程章节顺序。
+
+## 5. 核心主线、专项路径与共享专题映射
+
+| 知识域 | 核心主线 | 专项路径 | 共享专题 |
+|---|---|---|---|
+| 01 工具链 | 基础工具链和日常开发 | 交叉编译、平台工具链 | 通用工具配置专题 |
+| 02 语言基础 | 全部核心内容 | 领域特定语言使用 | 无 |
+| 03 类型系统 | 核心类型系统 | 高级类型设计 | 无 |
+| 04 所有权 | 核心所有权、借用和生命周期 | 复杂生命周期设计 | 无 |
+| 05 内存模型 | 内存与资源管理基础 | 高级内存管理 | Unsafe 基础专题 |
+| 06 并发异步 | 并发安全与异步基础模型 | 运行时、复杂并发系统 | 无 |
+| 07 宏与编译 | 常见宏、编译基本机制 | 过程宏、编译器开发 | 无 |
+| 08 标准库 | 常用标准库和通用 Trait | 平台和领域专用 API | 无 |
+| 09 系统安全 | Unsafe 与 FFI 安全基础 | no_std、底层系统开发 | 无 |
+| 10 工程实践 | Cargo、测试、调试、文档和发布基础 | 大型工程、CI/CD、性能和供应链 | 无 |
+| 11 生态应用 | 通过综合项目接触真实领域 | 各专项路径 | 按需设置 |
+
+该表为候选映射。具体知识是否属于核心主线、专项路径或共享专题，仍需结合完整性审查和课程阶段设计确认。
+
+## 6. 主要先修关系
+
+### 语言与类型基础
+
+语言基础 → 类型系统 → 所有权与生命周期。
+
+### 内存与底层安全
+
+所有权与生命周期 → 内存模型与资源管理 → 系统编程与安全。
+
+### 并发与异步
+
+类型系统与所有权 → 内存模型 → 并发与异步。
+
+### 工程与专项应用
+
+工具链与语言基础 → 软件工程与开发实践 → 生态与应用领域。
+
+以上是主要依赖关系，不是严格线性课程顺序。
+
+工程实践和标准库使用应伴随语言学习逐步出现，而不是全部推迟到后期。
+
+## 7. 稳定性与平台属性
+
+知识点应根据实际情况标记：
+
+- Stable。
+- Nightly / Unstable。
+- Platform-specific。
+
+标记内容可以包括稳定性、替代方案、平台限制和后续变化风险。
+
+不得将 Nightly 能力误写成 Stable Rust 的通用能力，也不得将平台特定接口描述为跨平台能力。
+
+## 8. 当前完整性审查重点
+
+当前知识地图已根据权威资料核查补强以下内容：
+
+- Edition 与语言版本差异。
+- 名称解析、模块解析和可见性。
+- 模式绑定规则。
+- 方法解析、自动引用和 Deref Coercion。
+- Trait Coherence 与 Orphan Rule。
+- 闭包捕获与所有权。
+- 临时值作用域与析构。
+- 常量、静态项和 Const Evaluation。
+- Prelude 与通用 Trait。
+- Unicode、UTF-8 和平台字符串。
+- core、alloc、std 边界。
+- Unsafe 类型有效性与内存重解释。
+- Panic Safety。
+- Cargo 依赖解析、Features、Targets、Workspaces。
+- Cargo MSRV、Registry、Build Scripts、Profiles。
+- 文档测试与 API 文档。
+
+仍需进一步检查：
+
+1. 软件工程完整性，包括架构设计、API 设计、兼容性、供应链和长期维护。
+2. 专项路径的生态成熟度、先修关系和实践项目。
+3. 高级语言机制进入核心主线的最低合理深度。
+4. 各知识域之间是否存在遗漏、重复或职责冲突。
+
+## 9. 当前结论
+
+十一层知识域继续作为当前知识盘点框架的候选版本。
+
+知识地图尚未冻结。完成完整性与教学适配审查后，再确定是否调整知识域结构及其知识归属。
+
+本地图不能直接转换为最终章节目录。
