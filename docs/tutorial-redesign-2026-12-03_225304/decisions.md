@@ -817,3 +817,71 @@ Candidate v0.2 是讨论成果的阶段性固化，不是正式知识地图，�
 **下一步**
 
 先完成文档固化和版本审查，再开展逐条归属与交叉职责审查。审查过程中一次聚焦一个主题；当前优先顺序为 T01、T04、T07。Candidate v0.2 在逐条审查和用户确认前不冻结。
+
+
+### DEC-C03：确认 T01「开发工具链与构建系统」的知识归属与跨领域职责
+
+**状态：Confirmed**
+
+**决策结论**
+
+完成 T01 的 13 条源条目逐项讨论，确认其知识内容应按具体职责拆分归属，而不是将整个源条目机械地归入单一领域。详细逐项记录见：
+
+`t01-review-record.md`
+
+本轮确认的核心边界如下：
+
+1. **D01 开发环境与工具链**：负责 Rust/rustup/toolchain 的安装和管理，以及 Cargo、rustc、Linker、rustfmt、Clippy、Rustdoc、发布命令等工具的基本职责、调用和操作。
+2. **D02 语言基础与程序表达**：负责 Crate 作为 Rust 编译单元的语言与编译模型概念、Crate 与 Module 的关系，以及 Edition 的语言语义和演进。
+3. **D07 宏、元编程与编译期机制**：负责编译与链接底层机制，以及 LTO、Codegen Units 等编译优化原理；不因某工具参与构建就接管 Cargo 工程组织。
+4. **D09 系统编程、安全与外部语言互操作**：负责 Target Triple 所体现的平台差异、ABI、平台相关链接约定，以及 Build Script 涉及的平台系统接口或原生依赖构建边界。
+5. **D10.2 软件质量保障**：负责 Lint 规则、告警处理、代码质量实践，以及质量保障视角的文档规范。
+6. **D10.3 质量属性工程**：负责构建性能的测量、分析与评价。
+7. **D10.4 软件交付与生命周期管理**：负责 Cargo Package/Manifest/Targets 的工程组织、Workspace、依赖治理、Cargo Features、Build Script 工程集成、Profiles 配置、跨平台工程构建、MSRV 工程策略、文档维护，以及打包发布和制品交付。
+
+T01-03 中 Crate 的职责单独确认：D02 系统讲解 Crate 作为编译单元的概念及其与 Module 的关系；D10.4 系统讲解 Cargo Package 如何定义、组织和构建 Crate Targets；D01 负责 Cargo 命令和工具操作的首次引入或应用。
+
+T01-08 中 Build Script 的主要系统讲解归属为 D10.4。D07 仅在编译期代码生成或编译器机制相关内容上关联；D09 仅在平台系统接口或原生依赖构建场景上关联。
+
+T01-12 区分工具操作与质量实践：工具安装、配置和基本使用归 D01；Lint 规则、告警处理和代码质量实践归 D10.2；API 文档规范和项目文档维护按质量保障与工程维护职责分别归 D10.2/D10.4。
+
+**源条目逐项确认**
+
+- T01-01：Rust 安装、rustup、工具链组件、通道和版本管理归 D01。
+- T01-02：rustc/Cargo/Linker 的职责及基本调用归 D01；Cargo 驱动的工程构建流程归 D10.4；编译与链接底层机制归 D07；平台 ABI 对编译、链接的影响归 D09。
+- T01-03：Package、Manifest、Targets 的工程定义与组织归 D10.4；Crate 编译单元概念及其与 Module 的关系归 D02；Cargo 命令和 Targets 基本操作归 D01。
+- T01-04：Workspace、成员关系、Workspace Manifest、继承配置和多包组织归 D10.4；相关 Cargo 命令基本操作归 D01。
+- T01-05：Cargo.toml 依赖声明语法和基本操作首次引入归 D01；Dependency Specification、版本约束、SemVer、依赖解析、依赖图及 Cargo.lock 的作用与维护归 D10.4。
+- T01-06：Crates.io/Registry、Git/Path Dependencies、替代 Registry、Source Replacement、私有 Registry 和多来源依赖管理归 D10.4；D01 仅负责相关命令和配置操作的首次引入。
+- T01-07：Cargo Features、Optional Dependencies、Feature Unification、Workspace Feature 管理及其构建/兼容性影响归 D10.4；Rust 条件编译语法与语言层面的 cfg 归 D02；仅在编译期机制层面关联 D07。Cargo Features 不等同于 Rust 的 cfg 属性。
+- T01-08：Build Script 用途、Cargo 集成、执行约定、输入输出及常见工程实践归 D10.4；编译期代码生成或编译器机制关联 D07；平台系统接口或原生依赖构建关联 D09。
+- T01-09：Cargo Profiles 的配置、继承与使用归 D10.4；LTO、Codegen Units 底层原理归 D07；构建性能测量、分析和评价归 D10.3。
+- T01-10：交叉编译工具链安装与配置归 D01；Cargo 多平台构建配置、工程构建与交付归 D10.4；Target Triple 组成、平台差异、ABI、链接器及平台相关链接约定归 D09。
+- T01-11：Toolchain 安装、通道选择和版本管理归 D01；Edition 语言语义、版本演进和兼容性归 D02；MSRV 定义、声明及工程兼容策略，以及 Target 选择与构建配置归 D10.4；Target 对应的平台特性和系统差异归 D09。Edition 不等同于 Toolchain 版本；MSRV 是项目最低受支持 Rust 版本约束。
+- T01-12：rustfmt、Clippy、Rustdoc 等工具安装、配置和基本使用归 D01；Lint 规则、告警处理及代码质量实践归 D10.2；API 文档规范和项目文档维护分别按质量保障与工程维护职责归 D10.2/D10.4。
+- T01-13：cargo package、cargo publish 等命令基本操作归 D01；发布前检查、打包内容管理、Crate 发布流程、版本管理与制品交付归 D10.4。
+
+**ID 与追踪要求**
+
+T01-03、T01-08 的原始编号继续作为源条目 ID。Candidate 中的 T01-03a/b、T01-08a/b 是对应源条目的候选拆分子项，不得丢失父子追踪关系。后续粒度审查可以调整拆分方式，但必须保留源条目可追溯性，并准确反映本决策已确认的知识职责边界。
+
+**决策理由**
+
+T01 同时包含工具操作、Rust 语言概念、编译器机制、平台约定和软件工程实践。若仅以主题级主归属或单一工具链视角处理，会把不同专业职责混在一起，导致重复讲解或知识归属竞争。按知识内容及其教学责任拆分，可以遵守 DEC-013 的领域边界，并与 DEC-025 的知识点级唯一主要归属原则保持一致。
+
+**影响范围**
+
+- T01 的知识点级归属和交叉职责。
+- `knowledge-mapping-candidate-v0.2.md` 中 T01 的后续细化与校准。
+- D01、D02、D07、D09、D10.2、D10.3、D10.4 之间的相关边界。
+- 后续 T01 粒度审查、全局反向验证及知识地图版本迭代。
+
+**明确不在本决策范围内**
+
+- 不代表 T01 映射粒度审查已经完成。
+- 不代表 T01 已完成整体覆盖、重复和遗漏检查。
+- 不冻结 Candidate v0.2，也不将 Candidate v0.2 整体升级为 Confirmed。
+- 不确定课程阶段、章节顺序或教程正文安排。
+- 不修改教程正文、示例、练习或项目。
+- 不改变 G-01—G-18、DEC-012—DEC-026 等既有已确认决策。
+
