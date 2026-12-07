@@ -179,7 +179,9 @@ ID 使用 `T{主题编号}-{条目序号}`，按 v0.4 源清单顺序分配。ID
 4. T04-06 系统讲解 Coherence/Orphan Rule；T04-14 讲解 Trait Resolution 与类型约束解析。
 5. T04-09 系统讲解方法解析语言规则；T04-14 只讲类型推断参与方法调用的过程。
 
-T04-11b 明确纳入 Variance；T04-10a 区分参数位置 impl Trait（匿名泛型参数形式）与返回位置 impl Trait（Opaque Type 语义）；T04-01 区分 Unit Type 与 Unit-like Struct。### T05 内存模型与内存管理
+T04-11b 明确纳入 Variance；T04-10a 区分参数位置 impl Trait（匿名泛型参数形式）与返回位置 impl Trait（Opaque Type 语义）；T04-01 区分 Unit Type 与 Unit-like Struct。
+
+### T05 内存模型与内存管理
 
 | 源 ID | 知识对象 | 候选主要归属 | 交叉职责 |
 |---|---|---|---|
