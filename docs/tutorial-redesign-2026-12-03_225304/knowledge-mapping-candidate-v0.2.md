@@ -39,7 +39,7 @@ ID 使用 `T{主题编号}-{条目序号}`，按 v0.4 源清单顺序分配。ID
 | T01 开发工具链与构建系统 | D01（工具链与工具操作） | D02、D07、D09、D10.2、D10.3、D10.4 | Candidate；按知识点拆分工具操作、语言概念、编译机制、平台约定、质量保障、性能评价与工程交付职责；遵循 DEC-C03、DEC-C04 |
 | T02 Rust 语言基础与程序表达 | D02 | D03、D04、D07、D08 | Candidate；语法入口与类型/所有权机制分开 |
 | T03 值语义、所有权与借用 | D04 | D03、D05.1 | Candidate；值和引用规则与类型/底层内存机制分开 |
-| T04 类型系统、泛型与抽象 | D03 | D02、D04、D05.1、D06 | Candidate；类型机制为主，语法入口及特定应用交叉 |
+| T04 类型系统、泛型与抽象 | D03 | D02、D04、D05.1、D06、D07、D08、D10.1、D10.2 | Candidate；20 个知识对象已完成职责、粒度与整体一致性审查；Candidate 状态不变，详见 DEC-C05 |
 | T05 内存模型与内存管理 | D05.1 | D03、D04、D05.2、D06、D09 | Candidate；内存底层机制与资源管理分开 |
 | T06 资源管理与生命周期 | D05.2 | D04、D06、D09、T07 | Candidate；resource lifetime 不等同 Rust lifetime |
 | T07 错误模型与失败处理 | 多领域分布 | D02、D03、D05.2、D06、D08、D09、D10.1 | 按 DEC-026；不得指定主题级唯一领域 |
@@ -133,22 +133,53 @@ ID 使用 `T{主题编号}-{条目序号}`，按 v0.4 源清单顺序分配。ID
 
 ### T04 类型系统、泛型与抽象
 
+本主题已完成第一轮职责审查、第二轮知识粒度审查及整体一致性检查。以下映射按审查确认结果细化为 20 个知识对象；详细审查依据与边界见 `t04-review-record.md`。T04 的全部知识对象主要归属 D03，交叉职责按具体教学责任列出。
+
 | 源 ID | 知识对象 | 候选主要归属 | 交叉职责 |
 |---|---|---|---|
-| T04-01 | Struct、Enum、Tuple、Unit 类型与数据建模 | D03 | D02（语法首次引入） |
-| T04-02 | 方法、关联函数、impl 块和可见性 | D03 | D02（语法入口） |
-| T04-03 | Trait、Trait Bound、泛型参数和静态分发 | D03 | D02（语法入口）；D08（标准库 Trait 使用） |
-| T04-04 | Trait Object、动态分发和 Dyn Compatibility | D03 | D05.1（DST 布局引用）；D10.1（架构取舍应用） |
-| T04-05 | 关联类型、GAT 和常量泛型 | D03 | D07（编译期机制引用） |
-| T04-06 | Coherence、Orphan Rule 与 Blanket Implementation | D03 | D07（编译器诊断引用） |
-| T04-07 | Auto Trait、Send、Sync 和 Negative Impl | D03 | D06（并发安全应用） |
-| T04-08 | From/Into、TryFrom/TryInto、Deref 与强制转换 | D03 | D04（借用/引用影响）；D08（标准库 API） |
-| T04-09 | 方法解析、候选查找、自动解引用/借用、UFCS 与 Trait 方法冲突 | D03 | D02（语法入口）；D04（自动借用对引用的影响）；D10.2（方法解析问题的诊断实践） |
-| T04-10 | impl Trait、Opaque Type、RPIT、RPITIT 与异步 Trait 边界 | D03 | D06（异步应用） |
-| T04-11 | 类型不变量、Builder、Typestate 和 PhantomData | D03 | D04（所有权约束应用）；D05.1（零大小标记与布局引用） |
-| T04-12 | DST、?Sized 和动态大小类型 | D03 | D05.1（动态布局和指针表示） |
-| T04-13 | 类型设计与 API 表达：拥有/借用、约束和状态 | D03 | D10.1（公共 API 设计应用） |
-| T04-14 | 类型推断、约束求解、Trait Resolution、方法候选查找和关联类型约束（G-05 补充） | D03 | D07（编译器实现机制引用）；D10.2（诊断排查应用） |
+| T04-01 | Struct、Enum、Tuple、Unit Type 与数据建模；区分 Unit Type 与 Unit-like Struct | D03 | D02（基础语法首次引入） |
+| T04-02a | 类型实现与关联行为：impl、固有实现、方法、接收者、关联函数及调用关系 | D03 | D02（基础语法首次引入） |
+| T04-02b | 可见性与类型接口访问：pub/私有规则、类型及成员可见性、接口外部可用性 | D03 | D02（可见性规则系统教学） |
+| T04-03a | 泛型与 Trait 抽象：泛型参数、Trait 定义与实现、Trait Bound 及约束组合 | D03 | D02（语法入口）；D08（标准库 Trait 接口与使用） |
+| T04-03b | 泛型实例化、单态化（Monomorphization）与静态分发 | D03 | D07（编译期实例化机制） |
+| T04-04 | Trait Object、dyn Trait、Dyn Compatibility 规则与动态分发 | D03 | D05.1（底层指针表示、元数据与动态布局）；D10.1（架构取舍应用） |
+| T04-05a | 关联类型、关联类型约束、GAT 及其与泛型参数的区别 | D03 | — |
+| T04-05b | 常量泛型：参数、类型与约束，以及在数组和固定容量类型中的应用 | D03 | D07（常量表达式求值等编译期机制） |
+| T04-06 | Coherence、Orphan Rule、Blanket Implementation 与实现冲突规则 | D03 | D07（编译器检查与错误诊断机制） |
+| T04-07 | Auto Trait、Send、Sync、自动推导及 Negative Impl | D03 | D06（并发应用）；D07（编译器自动推导机制） |
+| T04-08a | From/Into、TryFrom/TryInto 等类型转换 Trait 及其关系 | D03 | D08（标准库 Trait 接口与实际使用） |
+| T04-08b | Deref/DerefMut、解引用语义与 Deref Coercion 规则 | D03 | D04（借用与引用语义）；D08（标准库 Trait 接口与实际使用） |
+| T04-09 | 方法解析、候选接收者查找、Autoderef/Autoref、方法冲突与 UFCS | D03 | D02（语法入口）；D04（借用与引用语义）；D10.2（诊断实践） |
+| T04-10a | impl Trait、Opaque Type、RPIT、类型身份/隐藏类型/约束及生命周期捕获 | D03 | D07（相关编译器机制） |
+| T04-10b | RPITIT、Trait 方法返回 Opaque Type、异步 Trait/Future 语义及兼容性边界 | D03 | D06（异步应用）；D07（编译器机制） |
+| T04-11a | 类型不变量、状态编码、Typestate 与状态转换的类型安全保证 | D03 | D04（所有权与生命周期交叉语义） |
+| T04-11b | PhantomData、Variance、逻辑所有权/生命周期关系、Auto Trait 推导与零大小标记 | D03 | D04（所有权与生命周期交叉语义）；D05.1（布局相关内容） |
+| T04-12 | Sized、?Sized、DST、典型实例及宽指针/元数据基本概念 | D03 | D05.1（动态布局与指针表示） |
+| T04-13 | 类型系统综合设计：领域类型表达、API 拥有/借用关系、约束与状态设计 | D03 | D04（所有权机制）；D08（标准库 API）；D10.1（公共 API 设计） |
+| T04-14 | 类型推断、约束求解、Trait Resolution、关联类型约束及方法调用中的类型推断 | D03 | D07（编译器实现机制）；D10.2（诊断实践） |
+
+**T04 粒度与教学层次说明：**
+
+- T04-02 拆分为类型实现与关联行为（02a）、可见性与类型接口访问（02b）。
+- T04-03 拆分为泛型与 Trait 抽象（03a）、单态化与静态分发（03b）。
+- T04-05 拆分为关联类型与 GAT（05a）、常量泛型（05b）。
+- T04-08 拆分为类型转换 Trait（08a）、Deref 与 Deref Coercion（08b）。
+- T04-10 拆分为一般 impl Trait/Opaque Type/RPIT（10a）、Trait 中的 RPITIT 与异步 Trait 边界（10b）。
+- T04-11 拆分为类型不变量与 Typestate（11a）、类型级标记与 PhantomData（11b）。
+- T04-01、04、06、07、09、12、13、14 保持整体，并按审查记录中的教学层次组织。
+- Builder 是类型设计案例，不单独构成类型机制知识对象；普通 Builder 与 Typestate Builder 分别用于展示构造组织和类型级状态约束。
+- 拆分子项暂用 a/b 标识，最终编号待 T04 全部整理后统一确定；父级源 ID 保留用于追踪。
+- 每个知识对象仅有一个候选主要归属 D03；交叉职责不改变主要归属，也不意味着重复系统讲解。
+
+**整体一致性边界：**
+
+1. T04-08b 系统讲解 Deref Coercion；T04-09 讲解方法解析中的 Autoderef/Autoref。Autoderef 不等同于 Deref Coercion。
+2. T04-04 系统讲解一般 Dyn Compatibility；T04-10b 只讲 RPITIT、异步 Trait 等特性的具体兼容性影响。
+3. T04-11 讲解 Typestate 类型机制；T04-13 讲解 Typestate/Builder 在 API 设计中的应用。
+4. T04-06 系统讲解 Coherence/Orphan Rule；T04-14 讲解 Trait Resolution 与类型约束解析。
+5. T04-09 系统讲解方法解析语言规则；T04-14 只讲类型推断参与方法调用的过程。
+
+T04-11b 明确纳入 Variance；T04-10a 区分参数位置 impl Trait（匿名泛型参数形式）与返回位置 impl Trait（Opaque Type 语义）；T04-01 区分 Unit Type 与 Unit-like Struct。
 
 ### T05 内存模型与内存管理
 
