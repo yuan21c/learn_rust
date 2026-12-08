@@ -69,7 +69,7 @@
 | 2026-12-03 | 确认建立独立的、带时间戳的重构文档工作区；保留 `principles.md` 与 `decisions.md`，知识地图文件名不带版本号并由 Git 管理历史 | 历史对话中用户于 2026-12-03 明确确认 |
 | 2026-12-03 | 建立原则和决策文档，归档已经确认的初期重构原则与决策 | [principles.md 初始提交](https://github.com/yuan21c/learn_rust/commit/9ded9340e0f1dfbbc1905f1ce6c06efb550bb316)；[decisions.md 初始提交](https://github.com/yuan21c/learn_rust/commit/67ab961383e26b9d267f92b1b0fe669647d3ede9) |
 | 2026-12-03 | 继续完善知识地图迭代原则及已确认的知识教学决策归档 | [知识地图迭代原则](https://github.com/yuan21c/learn_rust/commit/cdcaf0550e12ab00dda6a1f637720b7a37ef5f5b)；[知识教学决策归档](https://github.com/yuan21c/learn_rust/commit/4ec2225c20b695a570a7493b8d98201f0f77664f) |
-| 2026-12-04 至 2026-12-05 | 形成并归档八阶段总体蓝图，明确各阶段目标、交付物、验收要点、依赖关系、Design Readiness、Formal Acceptance 和变更治理规则 | [PR #2](https://github.com/yuan21c/learn_rust/pull/2)；提交 `4e84d0a0666c660fef7f74e21491bdce4e427f49)，合并提交 `a539f8d24f261685f4817229594bb16ef8fa78fe` |
+| 2026-12-04 至 2026-12-05 | 形成并归档八阶段总体蓝图，明确各阶段目标、交付物、验收要点、依赖关系、Design Readiness、Formal Acceptance 和变更治理规则 | [PR #2](https://github.com/yuan21c/learn_rust/pull/2)；提交 `4e84d0a0666c660fef7f74e21491bdce4e427f49`，合并提交 `a539f8d24f261685f4817229594bb16ef8fa78fe` |
 
 **阶段 0 已形成的成果**
 
