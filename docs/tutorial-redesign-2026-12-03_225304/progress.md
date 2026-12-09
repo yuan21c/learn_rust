@@ -26,8 +26,8 @@
 | 项目 | 值 |
 |---|---|
 | 仓库 | yuan21c/learn_rust |
-| 当前已合并基线 | 98b0b81dc18cfe13aa56e842d4f5d933cee5bbd2 |
-| 基线说明 | PR #11 合并提交；PR #8 合并提交为 80d2d70a48d94bf3af6509e6798ded3fbbcd06d0，PR #9 合并 Head 为 9f4454a039e05f0e5e1e721012372abb5173c007，PR #10 合并提交为 cb8b49b060aac4698520ed38f368e8df49c31de8，PR #11 合并提交为本基线 |
+| 当前已合并基线 | f79c0c43c051daf5eb32d9dca4c2c604dab65709 |
+| 基线说明 | PR #12 合并提交；PR #8 合并提交为 80d2d70a48d94bf3af6509e6798ded3fbbcd06d0，PR #9 合并 Head 为 9f4454a039e05f0e5e1e721012372abb5173c007，PR #10 合并提交为 cb8b49b060aac4698520ed38f368e8df49c31de8，PR #11 合并提交为 98b0b81dc18cfe13aa56e842d4f5d933cee5bbd2，PR #12 合并提交为本基线 |
 | 本进度记录建立时的工作分支基线 | 80d2d70a48d94bf3af6509e6798ded3fbbcd06d0 |
 
 后续进度更新应记录对应的 PR、commit 或文档版本。工作分支上的未合并提交不得写成 master 已合并基线。
@@ -330,7 +330,7 @@ G-01—G-18、DEC-012—DEC-026、DEC-C02—DEC-C08 中已经确认的内容，�
 | 2026-12-09 | T03 | 完成职责、粒度和主题内部一致性审查；原 T03-06 拆分为两个对象，最终形成 12 个知识对象 | [T03 审查记录](./t03-review-record.md)；PR #10 已合并，merge commit `cb8b49b060aac4698520ed38f368e8df49c31de8` |
 | 2026-12-09 | T05 | 完成职责、粒度和主题内部一致性审查；原 T05-07 拆分为 T05-07a/b，最终形成 12 个知识对象 | [T05 审查记录](./t05-review-record.md)；PR #11 已合并，merge commit `98b0b81dc18cfe13aa56e842d4f5d933cee5bbd2` |
 | 2026-12-09 | 主题审查工作流程 | 确认每轮对话完成一个主题的一个审查环节；职责、粒度、主题内部一致性分别使用三轮对话 | DEC-C08；PR #11 已合并，merge commit `98b0b81dc18cfe13aa56e842d4f5d933cee5bbd2` |
-| 2026-12-09 | T06 | 完成 8 个知识对象的职责、粒度和主题内部一致性审查；全部对象保留，确认 12 组对象关系及六项主题级概念约束 | [T06 审查记录](./t06-review-record.md)；归档提交位于分支 `docs/t06-review-record`，PR 待审查，尚未合并 |
+| 2026-12-09 | T06 | 完成 8 个知识对象的职责、粒度和主题内部一致性审查；全部对象保留，确认 12 组对象关系及六项主题级概念约束 | [T06 审查记录](./t06-review-record.md)；PR #12 已合并，merge commit `f79c0c43c051daf5eb32d9dca4c2c604dab65709` |
 
 ---
 
