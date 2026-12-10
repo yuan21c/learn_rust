@@ -242,7 +242,7 @@ T08 不应被设计成必须严格顺序学习的线性课程。T08-01 为标准
 | T08-01 | `core`、`alloc`、`std` 的职责与适用环境 | D08 | 是 |
 | T08-02a | 字符串与文本容器：`String`、`str` 及基础 API | D08 | 是 |
 | T08-02b | 动态序列与切片：`Vec`、切片 API | D08 | 是 |
-| T08-03 | `HashMap`、`BTreeMap`、`HashSet`、`BTreeSet`、`VecDeque` 等集合 | D08 | 是 |
+| T08-03 | `HashMap`、`BTreeMap`、`HashSet`、`VecDeque` 等集合 | D08 | 是 |
 | T08-04 | `Iterator`、`IntoIterator`、适配器与惰性求值 | D08 | 是 |
 | T08-05a | 闭包与回调接口 | D08 | 是 |
 | T08-05b | 函数指针与函数类型接口（标准库回调场景追踪子项） | D08（API 使用）；D02/D03（语言类型机制） | 否，追踪子项 |
