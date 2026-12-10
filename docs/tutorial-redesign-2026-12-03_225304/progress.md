@@ -26,8 +26,8 @@
 | 项目 | 值 |
 |---|---|
 | 仓库 | yuan21c/learn_rust |
-| 当前已合并基线 | 83ae1b468c4492decd6eeff8c1991653861a5bb2 |
-| 基线说明 | PR #12 合并提交；PR #8 合并提交为 80d2d70a48d94bf3af6509e6798ded3fbbcd06d0，PR #9 合并 Head 为 9f4454a039e05f0e5e1e721012372abb5173c007，PR #10 合并提交为 cb8b49b060aac4698520ed38f368e8df49c31de8，PR #11 合并提交为 98b0b81dc18cfe13aa56e842d4f5d933cee5bbd2，PR #12 合并提交为 f79c0c43c051daf5eb32d9dca4c2c604dab65709，PR #13 合并提交为 `87aa3d9d081b9416b060cbc5e67cdab306566485`，PR #14 合并提交为本基线（83ae1b468c4492decd6eeff8c1991653861a5bb2） |
+| 当前已合并基线 | d2bec33d4a003e0c411f27e17a207d39c111d7a3 |
+| 基线说明 | PR #15 合并提交为本基线（`d2bec33d4a003e0c411f27e17a207d39c111d7a3`）；此前 PR #8 合并提交为 `80d2d70a48d94bf3af6509e6798ded3fbbcd06d0`，PR #9 合并 Head 为 `9f4454a039e05f0e5e1e721012372abb5173c007`，PR #10 合并提交为 `cb8b49b060aac4698520ed38f368e8df49c31de8`，PR #11 合并提交为 `98b0b81dc18cfe13aa56e842d4f5d933cee5bbd2`，PR #12 合并提交为 `f79c0c43c051daf5eb32d9dca4c2c604dab65709`，PR #13 合并提交为 `87aa3d9d081b9416b060cbc5e67cdab306566485`，PR #14 合并提交为 `83ae1b468c4492decd6eeff8c1991653861a5bb2` |
 | 本进度记录建立时的工作分支基线 | 80d2d70a48d94bf3af6509e6798ded3fbbcd06d0 |
 
 后续进度更新应记录对应的 PR、commit 或文档版本。工作分支上的未合并提交不得写成 master 已合并基线。
@@ -182,7 +182,7 @@ T01、T04 已在前序工作中完成。此顺序是主题内部审查顺序，�
 
 | 工作项 | 状态 | 启动条件/说明 |
 |---|---|---|
-| T01—T16 全部主题内部审查 | In Progress | 当前 7/16 完成 |
+| T01—T16 全部主题内部审查 | In Progress | 当前 8/16 完成 |
 | 全局跨主题职责边界检查 | Not Started | 等全部主题内部审查完成 |
 | 全局跨主题依赖一致性检查 | Not Started | 等全部主题内部审查完成 |
 | 早期跨主题边界问题统一复核 | Not Started | 在全局跨主题检查中复核，不视为已完成 |
@@ -267,7 +267,7 @@ T01、T04 已在前序工作中完成。此顺序是主题内部审查顺序，�
 - 已确认：D08 负责标准库 API 的接口契约、使用方式、组合与选择；API 背后的语言机制和专业模型由对应领域负责。
 - 已确认：C-01 至 C-05 的处理方案及主题内部对象边界。
 - T08-15a 与 T07-09a/b 的 Panic API 边界仍待 DEC-C07 全局跨主题审查；Candidate v0.2 整体仍为 Candidate。
-- 本次归档工作分支尚未创建 PR 或合并，不改变 master 已合并基线。
+- 归档 PR：[#15](https://github.com/yuan21c/learn_rust/pull/15)（已合并）；Merge commit：`d2bec33d4a003e0c411f27e17a207d39c111d7a3`。
 
 
 ## 5. 关键流程约束与决策
@@ -357,7 +357,8 @@ G-01—G-18、DEC-012—DEC-026、DEC-C02—DEC-C08 中已经确认的内容，�
 | 2026-12-09 | 主题审查工作流程 | 确认每轮对话完成一个主题的一个审查环节；职责、粒度、主题内部一致性分别使用三轮对话 | DEC-C08；PR #11 已合并，merge commit `98b0b81dc18cfe13aa56e842d4f5d933cee5bbd2` |
 | 2026-12-09 | T06 | 完成 8 个知识对象的职责、粒度和主题内部一致性审查；全部对象保留，确认 12 组对象关系及六项主题级概念约束 | [T06 审查记录](./t06-review-record.md)；PR #12 已合并，merge commit `f79c0c43c051daf5eb32d9dca4c2c604dab65709` |
 | 2026-12-09 | T07 | 完成职责、粒度和主题内部一致性审查；T07-09 拆分为 a/b，T07-08 收紧范围，最终形成 11 个知识对象 | [T07 审查记录](./t07-review-record.md)；[PR #13 已合并](https://github.com/yuan21c/learn_rust/pull/13)，merge commit `87aa3d9d081b9416b060cbc5e67cdab306566485` |
-| 2026-12-10 | T08 | 完成职责、知识粒度和主题内部一致性三轮审查；形成 26 个独立教学对象，T08-05b 保留为追踪子项 | [T08 审查记录](./t08-review-record.md)；审查结论已获用户确认，归档变更当前位于工作分支，尚未创建 PR 或合并 |
+| 2026-12-10 | T08 | 完成职责、知识粒度和主题内部一致性三轮审查；形成 26 个独立教学对象，T08-05b 保留为追踪子项；归档 PR #15 已合并 | [T08 审查记录](./t08-review-record.md)；[PR #15 已合并](https://github.com/yuan21c/learn_rust/pull/15)，Merge commit：`d2bec33d4a003e0c411f27e17a207d39c111d7a3` |
+| 2026-12-10 | GitHub 基线与 T08 归档 | PR #15 合并后，将当前已合并基线更新为 `d2bec33d4a003e0c411f27e17a207d39c111d7a3`，同步 T08 归档状态及主题审查完成数 8/16 | [PR #15](https://github.com/yuan21c/learn_rust/pull/15)；Merge commit `d2bec33d4a003e0c411f27e17a207d39c111d7a3` |
 
 ---
 
