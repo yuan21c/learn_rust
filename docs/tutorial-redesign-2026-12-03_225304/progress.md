@@ -26,8 +26,8 @@
 | 项目 | 值 |
 |---|---|
 | 仓库 | yuan21c/learn_rust |
-| 当前已合并基线 | 87aa3d9d081b9416b060cbc5e67cdab306566485 |
-| 基线说明 | PR #12 合并提交；PR #8 合并提交为 80d2d70a48d94bf3af6509e6798ded3fbbcd06d0，PR #9 合并 Head 为 9f4454a039e05f0e5e1e721012372abb5173c007，PR #10 合并提交为 cb8b49b060aac4698520ed38f368e8df49c31de8，PR #11 合并提交为 98b0b81dc18cfe13aa56e842d4f5d933cee5bbd2，PR #12 合并提交为 f79c0c43c051daf5eb32d9dca4c2c604dab65709，PR #13 合并提交为本基线（87aa3d9d081b9416b060cbc5e67cdab306566485） |
+| 当前已合并基线 | 83ae1b468c4492decd6eeff8c1991653861a5bb2 |
+| 基线说明 | PR #12 合并提交；PR #8 合并提交为 80d2d70a48d94bf3af6509e6798ded3fbbcd06d0，PR #9 合并 Head 为 9f4454a039e05f0e5e1e721012372abb5173c007，PR #10 合并提交为 cb8b49b060aac4698520ed38f368e8df49c31de8，PR #11 合并提交为 98b0b81dc18cfe13aa56e842d4f5d933cee5bbd2，PR #12 合并提交为 f79c0c43c051daf5eb32d9dca4c2c604dab65709，PR #13 合并提交为 `87aa3d9d081b9416b060cbc5e67cdab306566485`，PR #14 合并提交为本基线（83ae1b468c4492decd6eeff8c1991653861a5bb2） |
 | 本进度记录建立时的工作分支基线 | 80d2d70a48d94bf3af6509e6798ded3fbbcd06d0 |
 
 后续进度更新应记录对应的 PR、commit 或文档版本。工作分支上的未合并提交不得写成 master 已合并基线。
