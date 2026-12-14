@@ -1,6 +1,6 @@
 # Rust 教程重构进度记录
 
-> 最近更新：2026-12-10
+> 最近更新：2026-12-13
 >
 > 本文件是本次重构的动态进度台账。工作流程以 work-plan.md 为准；总体阶段模型和治理规则以 project-blueprint.md 为准。状态只反映已完成并有记录支持的工作，不把候选成果或局部完成夸大为正式验收。
 
@@ -26,8 +26,8 @@
 | 项目 | 值 |
 |---|---|
 | 仓库 | yuan21c/learn_rust |
-| 当前已合并基线 | d2bec33d4a003e0c411f27e17a207d39c111d7a3 |
-| 基线说明 | PR #15 合并提交为本基线（`d2bec33d4a003e0c411f27e17a207d39c111d7a3`）；此前 PR #8 合并提交为 `80d2d70a48d94bf3af6509e6798ded3fbbcd06d0`，PR #9 合并 Head 为 `9f4454a039e05f0e5e1e721012372abb5173c007`，PR #10 合并提交为 `cb8b49b060aac4698520ed38f368e8df49c31de8`，PR #11 合并提交为 `98b0b81dc18cfe13aa56e842d4f5d933cee5bbd2`，PR #12 合并提交为 `f79c0c43c051daf5eb32d9dca4c2c604dab65709`，PR #13 合并提交为 `87aa3d9d081b9416b060cbc5e67cdab306566485`，PR #14 合并提交为 `83ae1b468c4492decd6eeff8c1991653861a5bb2` |
+| 当前已合并基线 | 514b4ab5357d1b9ae53d334eebf4d44437bbe557 |
+| 基线说明 | PR #16 合并提交为本基线（`514b4ab5357d1b9ae53d334eebf4d44437bbe557`）；此前 PR #15 合并提交为 `d2bec33d4a003e0c411f27e17a207d39c111d7a3`，PR #8 合并提交为 `80d2d70a48d94bf3af6509e6798ded3fbbcd06d0`，PR #9 合并 Head 为 `9f4454a039e05f0e5e1e721012372abb5173c007`，PR #10 合并提交为 `cb8b49b060aac4698520ed38f368e8df49c31de8`，PR #11 合并提交为 `98b0b81dc18cfe13aa56e842d4f5d933cee5bbd2`，PR #12 合并提交为 `f79c0c43c051daf5eb32d9dca4c2c604dab65709`，PR #13 合并提交为 `87aa3d9d081b9416b060cbc5e67cdab306566485`，PR #14 合并提交为 `83ae1b468c4492decd6eeff8c1991653861a5bb2` |
 | 本进度记录建立时的工作分支基线 | 80d2d70a48d94bf3af6509e6798ded3fbbcd06d0 |
 
 后续进度更新应记录对应的 PR、commit 或文档版本。工作分支上的未合并提交不得写成 master 已合并基线。
@@ -182,7 +182,7 @@ T01、T04 已在前序工作中完成。此顺序是主题内部审查顺序，�
 
 | 工作项 | 状态 | 启动条件/说明 |
 |---|---|---|
-| T01—T16 全部主题内部审查 | In Progress | 当前 8/16 完成 |
+| T01—T16 全部主题内部审查 | In Progress | 当前 9/16 完成 |
 | 全局跨主题职责边界检查 | Not Started | 等全部主题内部审查完成 |
 | 全局跨主题依赖一致性检查 | Not Started | 等全部主题内部审查完成 |
 | 早期跨主题边界问题统一复核 | Not Started | 在全局跨主题检查中复核，不视为已完成 |
@@ -278,6 +278,7 @@ T01、T04 已在前序工作中完成。此顺序是主题内部审查顺序，�
 - 粒度处理：T09-05 拆分为 T09-05a/b；T09-07 拆分为 T09-07a/b；T09-12 拆分为 T09-12a/b；T09-08 收窄；T09-15 降为 T09-10 的 Pin 重点子知识点；T09-16 转为综合应用或实践任务；最终形成 17 个独立教学对象。
 - 已确认：T09-05a 纳入异步同步原语抽象模型；T09-11 覆盖线程池、工作线程复用和 Work Stealing；T09-13 覆盖异步 I/O 执行模型及事件与 Future 唤醒关系；T09-14 承接结构化并发、任务树管理和取消传播；Send/Sync 的类型约束与异步应用按 T09-04、T09-10、T09-11 分工。
 - Candidate v0.2 的 T09 映射按审查结论更新；Candidate 整体仍为 Candidate。
+- 归档 PR：[#16](https://github.com/yuan21c/learn_rust/pull/16)（已合并）；Merge commit：`514b4ab5357d1b9ae53d334eebf4d44437bbe557`。
 - T09 与其他主题/领域的最终职责边界和依赖一致性检查仍按 DEC-C07 延后，未计入本轮完成范围。
 
 
@@ -369,8 +370,9 @@ G-01—G-18、DEC-012—DEC-026、DEC-C02—DEC-C08 中已经确认的内容，�
 | 2026-12-09 | T06 | 完成 8 个知识对象的职责、粒度和主题内部一致性审查；全部对象保留，确认 12 组对象关系及六项主题级概念约束 | [T06 审查记录](./t06-review-record.md)；PR #12 已合并，merge commit `f79c0c43c051daf5eb32d9dca4c2c604dab65709` |
 | 2026-12-09 | T07 | 完成职责、粒度和主题内部一致性审查；T07-09 拆分为 a/b，T07-08 收紧范围，最终形成 11 个知识对象 | [T07 审查记录](./t07-review-record.md)；[PR #13 已合并](https://github.com/yuan21c/learn_rust/pull/13)，merge commit `87aa3d9d081b9416b060cbc5e67cdab306566485` |
 | 2026-12-10 | T08 | 完成职责、知识粒度和主题内部一致性三轮审查；形成 26 个独立教学对象，T08-05b 保留为追踪子项；归档 PR #15 已合并 | [T08 审查记录](./t08-review-record.md)；[PR #15 已合并](https://github.com/yuan21c/learn_rust/pull/15)，Merge commit：`d2bec33d4a003e0c411f27e17a207d39c111d7a3` |
-| 2026-12-10 | T09 | 完成职责、知识粒度和主题内部一致性三轮审查；形成 17 个独立教学对象，全部 R/G/C 结论已确认；归档 PR 待审查 | [T09 审查记录](./t09-review-record.md)；本次归档分支 `archive/t09-review-20261210`，master 合并基线保持不变，待 PR 审查与合并 |
+| 2026-12-10 | T09 | 完成职责、知识粒度和主题内部一致性三轮审查；形成 17 个独立教学对象，全部 R/G/C 结论已确认；归档 PR #16 已合并 | [T09 审查记录](./t09-review-record.md)；[PR #16 已合并](https://github.com/yuan21c/learn_rust/pull/16)，Merge commit `514b4ab5357d1b9ae53d334eebf4d44437bbe557` |
 | 2026-12-10 | GitHub 基线与 T08 归档 | PR #15 合并后，将当前已合并基线更新为 `d2bec33d4a003e0c411f27e17a207d39c111d7a3`，同步 T08 归档状态及主题审查完成数 8/16 | [PR #15](https://github.com/yuan21c/learn_rust/pull/15)；Merge commit `d2bec33d4a003e0c411f27e17a207d39c111d7a3` |
+| 2026-12-11 | GitHub 基线与 T09 归档 | PR #16 合并后，将当前已合并基线更新为 `514b4ab5357d1b9ae53d334eebf4d44437bbe557`，同步 T09 归档状态；主题内部审查完成数维持 9/16 | [PR #16](https://github.com/yuan21c/learn_rust/pull/16)；Merge commit `514b4ab5357d1b9ae53d334eebf4d44437bbe557` |
 
 ---
 
