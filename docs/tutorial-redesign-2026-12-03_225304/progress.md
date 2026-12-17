@@ -26,8 +26,8 @@
 | 项目 | 值 |
 |---|---|
 | 仓库 | yuan21c/learn_rust |
-| 当前已合并基线 | 2e2af1c9ad11eb4807063c0ea1805c4c41edc027 |
-| 基线说明 | PR #17 合并提交为本基线（`2e2af1c9ad11eb4807063c0ea1805c4c41edc027`）；此前 PR #15 合并提交为 `d2bec33d4a003e0c411f27e17a207d39c111d7a3`，PR #8 合并提交为 `80d2d70a48d94bf3af6509e6798ded3fbbcd06d0`，PR #9 合并 Head 为 `9f4454a039e05f0e5e1e721012372abb5173c007`，PR #10 合并提交为 `cb8b49b060aac4698520ed38f368e8df49c31de8`，PR #11 合并提交为 `98b0b81dc18cfe13aa56e842d4f5d933cee5bbd2`，PR #12 合并提交为 `f79c0c43c051daf5eb32d9dca4c2c604dab65709`，PR #13 合并提交为 `87aa3d9d081b9416b060cbc5e67cdab306566485`，PR #14 合并提交为 `83ae1b468c4492decd6eeff8c1991653861a5bb2` |
+| 当前已合并基线 | 9d2580a572d3d784bdce23e438446ce22828659f |
+| 基线说明 | PR #18 合并提交为当前基线（`9d2580a572d3d784bdce23e438446ce22828659f`）；此前 PR #17 合并提交为 `2e2af1c9ad11eb4807063c0ea1805c4c41edc027`；此前 PR #15 合并提交为 `d2bec33d4a003e0c411f27e17a207d39c111d7a3`，PR #8 合并提交为 `80d2d70a48d94bf3af6509e6798ded3fbbcd06d0`，PR #9 合并 Head 为 `9f4454a039e05f0e5e1e721012372abb5173c007`，PR #10 合并提交为 `cb8b49b060aac4698520ed38f368e8df49c31de8`，PR #11 合并提交为 `98b0b81dc18cfe13aa56e842d4f5d933cee5bbd2`，PR #12 合并提交为 `f79c0c43c051daf5eb32d9dca4c2c604dab65709`，PR #13 合并提交为 `87aa3d9d081b9416b060cbc5e67cdab306566485`，PR #14 合并提交为 `83ae1b468c4492decd6eeff8c1991653861a5bb2` |
 | 本进度记录建立时的工作分支基线 | 80d2d70a48d94bf3af6509e6798ded3fbbcd06d0 |
 
 后续进度更新应记录对应的 PR、commit 或文档版本。工作分支上的未合并提交不得写成 master 已合并基线。
@@ -291,7 +291,8 @@ T01、T04 已在前序工作中完成。此顺序是主题内部审查顺序，�
 - 已确认：声明宏与过程宏分层；Hygiene、Span 与诊断反馈按职责分层；宏展开机制与编译阶段整体视图分层；常量语言语义与 Const Evaluation 分层；条件编译明确区分 cfg! 与 #[cfg]。
 - Candidate v0.2 的 T10 映射按审查结论更新；Candidate 整体仍为 Candidate。
 - T10 与其他主题/领域的最终职责边界和依赖一致性检查仍按 DEC-C07 延后，未计入本轮完成范围。
-- 本次归档对应的 GitHub 基线为 PR #17 合并提交 `2e2af1c9ad11eb4807063c0ea1805c4c41edc027`；本次 PR 尚未合并，不改变 master 基线。
+- T10 归档 PR：[#18](https://github.com/yuan21c/learn_rust/pull/18)（已合并）；Merge commit：`9d2580a572d3d784bdce23e438446ce22828659f`。
+- PR #18 基于 PR #17 合并后的 master 基线完成 T10 归档；合并后，当前 master 基线更新为 PR #18 的 merge commit `9d2580a572d3d784bdce23e438446ce22828659f`。
 
 ## 5. 关键流程约束与决策
 
@@ -370,6 +371,7 @@ G-01—G-18、DEC-012—DEC-026、DEC-C02—DEC-C08 中已经确认的内容，�
 | 日期 | 工作项 | 变更 | 依据/记录 |
 |---|---|---|---|
 | 2026-12-14 | T10 | 完成职责、知识粒度和主题内部一致性三轮审查；R1—R16、G1—G14、C1—C6 全部获得用户确认；最终形成 11 个独立知识对象，T10-06 与 T10-12 降级 | [T10 审查记录](./t10-review-record.md)；全局跨主题检查仍按 DEC-C07 延后 |
+| 2026-12-17 | T10 归档与 GitHub 基线 | PR #18 合并，完成 T10 审查记录、Candidate v0.2 的 T10 映射及进度台账归档；主题内部审查完成数维持 10/16；当前已合并基线更新为 PR #18 merge commit `9d2580a572d3d784bdce23e438446ce22828659f` | [PR #18 已合并](https://github.com/yuan21c/learn_rust/pull/18)；T10 审查记录见 [t10-review-record.md](./t10-review-record.md) |
 | 2026-12-03 | 阶段 0 / 阶段 1 前期讨论 | 确认从培养目标出发重构、目标学习者定位及统一阶段规格 | 历史对话确认；对应原则归档于 `principles.md` |
 | 2026-12-03 至 2026-12-05 | 阶段 0 | 建立重构原则、决策记录和八阶段总体治理蓝图 | 初始提交 `9ded934`、`67ab961`；PR #2 合并提交 `a539f8d` |
 | 2026-12-03 至 2026-12-05 | 阶段 1 | 确认目标学习者及总体培养目标，并纳入阶段 1 交付与验收框架 | `principles.md` 第 1 节；PR #2 合并的 `project-blueprint.md`；状态维持 Accepted（无独立 Formal Acceptance 记录） |
