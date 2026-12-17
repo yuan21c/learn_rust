@@ -318,7 +318,7 @@ T01、T04 已在前序工作中完成。此顺序是主题内部审查顺序，�
 - 已确认：R1—R13、全部粒度处理结论及 C1—C21；回归测试、Fixture、Flaky Tests、Mutation Testing 等补充覆盖点均已确定归属。
 - Candidate v0.2 的 T12 映射按三轮审查确认结果更新；Candidate 整体仍为 Candidate。
 - T12 与 T11-09a、T13、T14、T15 等主题的最终跨主题职责边界和依赖一致性检查仍按 DEC-C07 延后，未计入本轮完成范围。
-- 本轮归档准备涉及 T12 审查记录、Candidate v0.2 和本进度台账三个文件；归档 PR 和合并 commit 尚待后续实际操作确认。
+- 本轮归档涉及 T12 审查记录、Candidate v0.2 和本进度台账三个文件，已通过 PR #21 合并至 master；Merge commit：`617bf47cfe8f55486110f333baeb258382ad872d`。
 
 ## 5. 关键流程约束与决策
 
@@ -398,7 +398,7 @@ G-01—G-18、DEC-012—DEC-026、DEC-C02—DEC-C08 中已经确认的内容，�
 | 日期 | 工作项 | 变更 | 依据/记录 |
 |---|---|---|---|
 | 2026-12-18 | T12 三轮审查 | 完成并确认职责审查、知识粒度审查和主题内部一致性检查；13 个原始候选对象经四项拆分后形成 17 个独立知识对象；T12 内部审查状态更新为 Completed，主题内部审查完成数更新为 12/16 | [T12 审查记录](./t12-review-record.md)；Candidate v0.2 的 T12 映射按审查结论更新；全局跨主题检查仍按 DEC-C07 延后 |
-| 2026-12-18 | T12 归档准备 | 完成审查记录、Candidate v0.2 和进度台账三个文件的修改稿准备；三个文件均已完成内容审阅确认，尚未执行 GitHub 写入 | 本轮 T12 归档方案及用户确认；固定审查基线 `4841e932e4dfd2894ce3176be59c32b07c11ba7d` |
+| 2026-12-18 | T12 归档与 GitHub 基线 | 完成 T12 审查记录、Candidate v0.2 的 T12 映射及进度台账归档；PR #21 已合并至 master，Merge commit 为 `617bf47cfe8f55486110f333baeb258382ad872d` | [PR #21 已合并](https://github.com/yuan21c/learn_rust/pull/21)；[T12 审查记录](./t12-review-record.md) |
 | 2026-12-14 | T10 | 完成职责、知识粒度和主题内部一致性三轮审查；R1—R16、G1—G14、C1—C6 全部获得用户确认；最终形成 11 个独立知识对象，T10-06 与 T10-12 降级 | [T10 审查记录](./t10-review-record.md)；全局跨主题检查仍按 DEC-C07 延后 |
 | 2026-12-17 | T10 归档与 GitHub 基线 | PR #18 合并，完成 T10 审查记录、Candidate v0.2 的 T10 映射及进度台账归档；主题内部审查完成数维持 10/16；当前已合并基线更新为 PR #18 merge commit `9d2580a572d3d784bdce23e438446ce22828659f` | [PR #18 已合并](https://github.com/yuan21c/learn_rust/pull/18)；T10 审查记录见 [t10-review-record.md](./t10-review-record.md) |
 | 2026-12-18 | T11 三轮审查 | 完成并确认职责审查、知识粒度审查和主题内部一致性检查；25 个原始候选来源 ID 经拆分和降级后形成 26 个独立知识对象；P-01-R1 及全局跨主题检查继续 Pending/Not Started | [T11 审查记录](./t11-review-record.md)；Candidate v0.2 整体仍为 Candidate |
