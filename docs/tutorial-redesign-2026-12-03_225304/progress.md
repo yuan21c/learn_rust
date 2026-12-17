@@ -24,13 +24,14 @@
 | 项目 | 值 |
 |---|---|
 | 仓库 | yuan21c/learn_rust |
-| 本轮固定审查基线 | e69e8300e458b2c79f7645452d2e50dbdb03bfae |
-| 最近已合并归档（T15 / PR #24） | 57f0a73d9cc452c60dcaf24d76648746c8960783 |
-| 基线来源 | T15 归档 PR #24 的合并提交 |
-| 前一归档基线 | T14 归档 PR #23 合并提交 `e69e8300e458b2c79f7645452d2e50dbdb03bfae` |
+| 本轮固定审查基线（全局跨主题检查） | 2d98ccf2e1ce0f64e3f1a293e7e5ee57797ec3bf |
+| 最近已合并归档（T16 / PR #25） | 2d98ccf2e1ce0f64e3f1a293e7e5ee57797ec3bf |
+| 基线来源 | T16 归档 PR #25 的合并提交 |
+| 前一归档基线（T15 / PR #24） | `57f0a73d9cc452c60dcaf24d76648746c8960783` |
+| 更早归档基线（T14 / PR #23） | `e69e8300e458b2c79f7645452d2e50dbdb03bfae` |
 | 更早归档基线 | PR #21 合并提交 `617bf47cfe8f55486110f333baeb258382ad872d` |
 | 更早归档基线 | PR #19 合并提交 `206393f8fdc6f3220a8c977554a3eef8a0f2472c` |
-| 本轮审查依据 | T15 三轮主题内部审查均以 `e69e8300e458b2c79f7645452d2e50dbdb03bfae` 为固定基线 |
+| 历史审查依据 | T15 固定审查基线：`e69e8300e458b2c79f7645452d2e50dbdb03bfae`；T16 固定审查基线：`76173f5f069cf91e160abf9b8cacf8020e50dea2` |
 
 本表中的固定审查基线用于说明本轮工作所依据的仓库状态，不代表 GitHub master 分支的实时 HEAD。master 当前 HEAD 应以 GitHub 实际分支状态为准。
 
@@ -367,7 +368,7 @@ T01、T04 已在前序工作中完成。此顺序是主题内部审查顺序，�
 - Candidate v0.2 的 T16 映射按三轮审查结论更新；Candidate 整体仍为 Candidate。
 - 本轮确认的跨主题关系仅记录 T16 的职责衔接意图；T16 与其他主题的最终职责边界和依赖一致性仍按 DEC-C07 纳入全局检查，不计入本轮完成范围。
 - 全局反向覆盖验证、知识依赖与教学深度整理、Design Readiness 和 Formal Acceptance 均未因 T16 内部审查完成而自动完成。
-- 本轮归档涉及 T16 审查记录、Candidate v0.2 的 T16 映射及本进度台账三个文件；已创建目标为 master 的 [PR #25](https://github.com/yuan21c/learn_rust/pull/25)，当前为 Open、待审查，尚未合并；合并后再更新 master 基线。
+- 归档范围涉及 T16 审查记录、Candidate v0.2 的 T16 映射及本进度台账三个文件；[PR #25](https://github.com/yuan21c/learn_rust/pull/25) 已合并至 master，合并提交为 `2d98ccf2e1ce0f64e3f1a293e7e5ee57797ec3bf`。
 
 
 ## 5. 关键流程约束与决策
@@ -447,7 +448,7 @@ G-01—G-18、DEC-012—DEC-026、DEC-C02—DEC-C08 中已经确认的内容，�
 
 | 日期 | 工作项 | 变更 | 依据/记录 |
 |---|---|---|---|
-| 2026-12-18 | T16 归档 PR 创建 | T16 审查记录、Candidate v0.2 的 T16 映射及进度台账已提交至独立分支并创建 PR #25；PR 目标为 master，当前 Open、尚未合并 | [PR #25](https://github.com/yuan21c/learn_rust/pull/25) |
+| 2026-12-18 | T16 归档合并与全局审查基线同步 | PR #25 已合并至 master，合并提交为 `2d98ccf2e1ce0f64e3f1a293e7e5ee57797ec3bf`；最近已合并归档基线及下一阶段全局跨主题检查固定基线更新为该提交；T15 固定审查基线 `e69e8300e458b2c79f7645452d2e50dbdb03bfae`、T16 固定审查基线 `76173f5f069cf91e160abf9b8cacf8020e50dea2` 均保留为历史依据 | [PR #25 已合并](https://github.com/yuan21c/learn_rust/pull/25)；[合并提交](https://github.com/yuan21c/learn_rust/commit/2d98ccf2e1ce0f64e3f1a293e7e5ee57797ec3bf) |
 | 2026-12-18 | T16 三轮审查 | 完成并确认生态领域分类与职责、知识对象粒度与生态覆盖、矩阵一致性与跨主题衔接三轮审查；23 个原始候选对象中17个未拆分、6个拆分来源形成14个子对象，最终31个对象；T16-08b 转入领域07，T16-09b 转入领域09；T16 内部审查状态更新为 Completed，主题内部审查完成数更新为16/16 | [T16 审查记录](./t16-review-record.md)；Candidate v0.2 的 T16 映射按三轮确认结论更新；全局跨主题最终复核仍按 DEC-C07 待开展 |
 | 2026-12-18 | T15 归档合并 | PR #24 已合并；T15 归档文件已进入 master，最近已合并归档基线更新为 `57f0a73d9cc452c60dcaf24d76648746c8960783`，T15 固定审查基线保持不变 | [PR #24](https://github.com/yuan21c/learn_rust/pull/24) |
 | 2026-12-18 | T15 三轮审查 | 完成并确认职责审查、知识粒度审查和主题内部一致性检查；11 个原始候选对象经四项拆分形成 15 个独立知识对象，T15-05a 名称和职责范围按 D1 修正，T15-04/T15-11b 发布文档分工按 D2 明确；T15 内部审查状态更新为 Completed，主题内部审查完成数更新为 15/16 | [T15 审查记录](./t15-review-record.md)；Candidate v0.2 的 T15 映射按审查结论更新；全局跨主题检查仍按 DEC-C07 延后 |
