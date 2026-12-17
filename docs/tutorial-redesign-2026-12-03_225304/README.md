@@ -32,6 +32,8 @@
 | work-plan.md | 八阶段详细执行流程、工作规范和质量门槛 |
 | progress.md | 当前进度、阶段工作项状态、GitHub 基线和进度变更历史 |
 | knowledge-map.md | 十个技术知识领域及其知识地图 |
+| knowledge-mapping-candidate-v0.2.md | T01—T16 主题—领域映射总表、知识点级候选归属及交叉职责；当前仍为 Candidate |
+| 主题审查记录 | [t01-review-record.md](t01-review-record.md)、[t02-review-record.md](t02-review-record.md)、[t03-review-record.md](t03-review-record.md)、[t04-review-record.md](t04-review-record.md)、[t05-review-record.md](t05-review-record.md)、[t06-review-record.md](t06-review-record.md)、[t07-review-record.md](t07-review-record.md)、[t08-review-record.md](t08-review-record.md)、[t09-review-record.md](t09-review-record.md)、[t10-review-record.md](t10-review-record.md)、[t11-review-record.md](t11-review-record.md)、[t12-review-record.md](t12-review-record.md)、[t13-review-record.md](t13-review-record.md)、[t14-review-record.md](t14-review-record.md)、[t15-review-record.md](t15-review-record.md)、[t16-review-record.md](t16-review-record.md) |
 | global-knowledge-inventory.md | 全局知识盘点方法、范围、粒度、候选主题和验收规则 |
 | global-knowledge-inventory-review.md | 全局知识盘点第一轮审查 G-01—G-18 的完整结论 |
 | research/authoritative-sources.md | 权威资料核查记录 |
@@ -73,6 +75,8 @@
 - work-plan.md 记录八阶段的详细执行流程和统一工作管理规范。
 - progress.md 记录动态进度、工作项状态、基线、阻塞项和进度变更历史。
 - knowledge-map.md 维护十个技术知识领域及独立的应用领域矩阵；具体知识清单允许在后续工作中迭代完善，历史版本由 Git 管理。
+- knowledge-mapping-candidate-v0.2.md 维护 T01—T16 的主题—领域映射总表、知识点级候选归属和交叉职责；全局复核完成前保持 Candidate。
+- t01-review-record.md 至 t16-review-record.md 分别保存对应主题的职责、粒度和主题内部一致性审查记录。
 - global-knowledge-inventory.md 维护全局知识盘点方法、候选主题、完整性审查、正式验收和后续校准记录。
 - research/authoritative-sources.md 保存资料核查结果和参考来源。
 - 主题审查和正式验收应保留独立记录，并关联对应知识地图版本及基线。
