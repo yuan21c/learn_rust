@@ -230,15 +230,15 @@ T01、T04 已在前序工作中完成。此顺序是主题内部审查顺序，�
 │   │   ├── GCR-G05：资源生命周期、错误处理、Panic、Unwind 与异步取消 [Completed，8/8]
 │   │   ├── GCR-G06：标准异步 API、并发模型、Runtime 与数据流 [Completed，4/4]
 │   │   ├── GCR-G07：标准库 I/O、OS 机制、进程、网络与 IPC [Completed，3/3]
-│   │   ├── GCR-G08：测试、诊断、动态验证工具与工程质量 [Not Reviewed]
-│   │   ├── GCR-G09：FFI、安全边界、动态库、插件与平台集成 [Not Reviewed]
+│   │   ├── GCR-G08：测试、诊断、动态验证工具与工程质量 [Completed，4/4]
+│   │   ├── GCR-G09：FFI、安全边界、动态库、插件与平台集成 [Completed，3/3]
 │   │   ├── GCR-G10：架构、配置、安全数据、失败恢复与部署 [Not Reviewed]
 │   │   ├── GCR-G11：安全工程、应用安全、生态实现与供应链安全 [Not Reviewed]
 │   │   └── GCR-G12：性能评估、可观测性与生态集成 [Not Reviewed]
 │
 │   │
-│   │   审查进度：33/48 条关系，7/12 个关系组完成
-│   │   下一步：GCR-G08
+│   │   审查进度：40/48 条关系，9/12 个关系组完成
+│   │   下一步：GCR-G10
 │   └── 2.3.4 全局一致性复核 [Not Started]
 ├── 2.4 全局反向覆盖验证 [Not Started]
 ├── 2.5 知识依赖与教学深度整理 [Not Started]
