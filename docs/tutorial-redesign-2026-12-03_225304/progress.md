@@ -526,7 +526,7 @@ G-01—G-18、DEC-012—DEC-026、DEC-C02—DEC-C08 中已经确认的内容，�
 
 | 日期 | 工作项 | 变更 | 依据/记录 |
 |---|---|---|---|
-| 2026-12-25 | 2.3.3 GCR-G01—GCR-G05 归档 | 归档 26/48 条已确认跨主题关系审查结果；GCR-G01—GCR-G05 标记完成，GCR-G06—GCR-G12 保持未审查；2.3.3 整体仍为 In Progress | [relationship-review.md](./global-consistency-review/20261219200000/relationship-review.md)；固定源知识基线 `2d98ccf2e1ce0f64e3f1a293e7e5ee57797ec3bf`；PR 与提交信息以实际归档结果为准 |
+| 2026-12-25 | 2.3.3 GCR-G01—GCR-G05 归档 | 归档 26/48 条已确认跨主题关系审查结果；GCR-G01—GCR-G05 标记完成，GCR-G06—GCR-G12 保持未审查；2.3.3 整体仍为 In Progress | [relationship-review.md](./global-consistency-review/20261219200000/relationship-review.md)；固定源知识基线 `2d98ccf2e1ce0f64e3f1a293e7e5ee57797ec3bf`；[PR #30](https://github.com/yuan21c/learn_rust/pull/30) 已创建，当前 Open、尚未合并 |
 | 2026-12-25 | 阶段 2 完整审查树与 2.3.1 领域结构审查 | 补充阶段 2 完整审查树及各层状态；确认 2.3.1 完成，D10.3 可靠性职责覆盖/主要归属不明确作为未决事项交接至 2.3.2；未修改其他审查文档或覆盖记录 | 本轮对话确认；固定审查基线 `ebf05f239082ecbf6f14dbaf394c10d774a19a8e` |
 | 2026-12-18 | T16 归档合并与全局审查基线同步 | PR #25 已合并至 master，合并提交为 `2d98ccf2e1ce0f64e3f1a293e7e5ee57797ec3bf`；最近已合并归档基线及下一阶段全局跨主题检查固定基线更新为该提交；T15 固定审查基线 `e69e8300e458b2c79f7645452d2e50dbdb03bfae`、T16 固定审查基线 `76173f5f069cf91e160abf9b8cacf8020e50dea2` 均保留为历史依据 | [PR #25 已合并](https://github.com/yuan21c/learn_rust/pull/25)；[合并提交](https://github.com/yuan21c/learn_rust/commit/2d98ccf2e1ce0f64e3f1a293e7e5ee57797ec3bf) |
 | 2026-12-18 | T16 三轮审查 | 完成并确认生态领域分类与职责、知识对象粒度与生态覆盖、矩阵一致性与跨主题衔接三轮审查；23 个原始候选对象中17个未拆分、6个拆分来源形成14个子对象，最终31个对象；T16-08b 转入领域07，T16-09b 转入领域09；T16 内部审查状态更新为 Completed，主题内部审查完成数更新为16/16 | [T16 审查记录](./t16-review-record.md)；Candidate v0.2 的 T16 映射按三轮确认结论更新；全局跨主题最终复核仍按 DEC-C07 待开展 |
