@@ -223,21 +223,22 @@ T01、T04 已在前序工作中完成。此顺序是主题内部审查顺序，�
 │   │   ├── D10.3 软件可靠性工程对象候选：保留待评估
 │   │   └── T08 部分标准库覆盖项：交由 2.4 反向覆盖验证
 │   ├── 2.3.3 48 条独立候选跨主题关系 / 12 个关系组审查 [In Progress]
-│   ├── GCR-G01：语言基础与所有权机制 [Completed，7/7]
-│   ├── GCR-G02：Cargo 工程组织、依赖、发布与工具链兼容性 [Completed，5/5]
-│   ├── GCR-G03：编译器机制、宏展开、条件编译与 Cargo 构建期边界 [Completed，3/3]
-│   ├── GCR-G04：类型、所有权、内存模型与 Unsafe 职责 [Completed，3/3]
-│   ├── GCR-G05：资源生命周期、错误处理、Panic、Unwind 与异步取消 [Completed，8/8]
-│   ├── GCR-G06：标准异步 API、并发模型、Runtime 与数据流 [Not Reviewed]
-│   ├── GCR-G07：标准库 I/O、OS 机制、进程、网络与 IPC [Not Reviewed]
-│   ├── GCR-G08：测试、诊断、动态验证工具与工程质量 [Not Reviewed]
-│   ├── GCR-G09：FFI、安全边界、动态库、插件与平台集成 [Not Reviewed]
-│   ├── GCR-G10：架构、配置、安全数据、失败恢复与部署 [Not Reviewed]
-│   ├── GCR-G11：安全工程、应用安全、生态实现与供应链安全 [Not Reviewed]
-│   └── GCR-G12：性能评估、可观测性与生态集成 [Not Reviewed]
+│   │   ├── GCR-G01：语言基础与所有权机制 [Completed，7/7]
+│   │   ├── GCR-G02：Cargo 工程组织、依赖、发布与工具链兼容性 [Completed，5/5]
+│   │   ├── GCR-G03：编译器机制、宏展开、条件编译与 Cargo 构建期边界 [Completed，3/3]
+│   │   ├── GCR-G04：类型、所有权、内存模型与 Unsafe 职责 [Completed，3/3]
+│   │   ├── GCR-G05：资源生命周期、错误处理、Panic、Unwind 与异步取消 [Completed，8/8]
+│   │   ├── GCR-G06：标准异步 API、并发模型、Runtime 与数据流 [Not Reviewed]
+│   │   ├── GCR-G07：标准库 I/O、OS 机制、进程、网络与 IPC [Not Reviewed]
+│   │   ├── GCR-G08：测试、诊断、动态验证工具与工程质量 [Not Reviewed]
+│   │   ├── GCR-G09：FFI、安全边界、动态库、插件与平台集成 [Not Reviewed]
+│   │   ├── GCR-G10：架构、配置、安全数据、失败恢复与部署 [Not Reviewed]
+│   │   ├── GCR-G11：安全工程、应用安全、生态实现与供应链安全 [Not Reviewed]
+│   │   └── GCR-G12：性能评估、可观测性与生态集成 [Not Reviewed]
 │
-│   审查进度：26/48 条关系，5/12 个关系组完成
-│   下一步：GCR-G06，从 R024 开始
+│   │
+│   │   审查进度：26/48 条关系，5/12 个关系组完成
+│   │   下一步：GCR-G06，从 R024 开始
 │   └── 2.3.4 全局一致性复核 [Not Started]
 ├── 2.4 全局反向覆盖验证 [Not Started]
 ├── 2.5 知识依赖与教学深度整理 [Not Started]
