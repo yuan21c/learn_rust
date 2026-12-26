@@ -10,11 +10,11 @@
 
 **阶段 2：全局知识体系设计 — In Progress**
 
-当前重点：T01—T16 全部主题内部审查已完成；2.3.1 领域职责边界审查、2.3.2 知识对象归属审查均已完成；2.3.3 跨主题关系审查已完成 GCR-G01—GCR-G09（40/48 条），下一步审查 GCR-G10。
+当前重点：T01—T16 全部主题内部审查已完成；2.3.1 领域职责边界审查、2.3.2 知识对象归属审查均已完成；2.3.3 跨主题关系审查已完成 GCR-G01—GCR-G10（43/48 条），下一步审查 GCR-G11。
 
 ### 1.2 当前工作重点
 
-1. 继续完成 2.3.3 跨主题关系审查，下一步开展 GCR-G10（R030、R047、R048）；全部关系组完成后再开展 2.3.4 全局一致性复核。
+1. 继续完成 2.3.3 跨主题关系审查，下一步开展 GCR-G11（R031、R032）；全部关系组完成后再开展 2.3.4 全局一致性复核。
 2. 完成全局反向覆盖验证。
 3. 整理全局知识依赖和教学深度。
 4. 分别评估 Design Readiness 和 Formal Acceptance。
@@ -232,13 +232,13 @@ T01、T04 已在前序工作中完成。此顺序是主题内部审查顺序，�
 │   │   ├── GCR-G07：标准库 I/O、OS 机制、进程、网络与 IPC [Completed，3/3]
 │   │   ├── GCR-G08：测试、诊断、动态验证工具与工程质量 [Completed，4/4]
 │   │   ├── GCR-G09：FFI、安全边界、动态库、插件与平台集成 [Completed，3/3]
-│   │   ├── GCR-G10：架构、配置、安全数据、失败恢复与部署 [Not Reviewed]
+│   │   ├── GCR-G10：架构、配置、安全数据、失败恢复与部署 [Completed，3/3]
 │   │   ├── GCR-G11：安全工程、应用安全、生态实现与供应链安全 [Not Reviewed]
 │   │   └── GCR-G12：性能评估、可观测性与生态集成 [Not Reviewed]
 │
 │   │
-│   │   审查进度：40/48 条关系，9/12 个关系组完成
-│   │   下一步：GCR-G10
+│   │   审查进度：43/48 条关系，10/12 个关系组完成
+│   │   下一步：GCR-G11
 │   └── 2.3.4 全局一致性复核 [Not Started]
 ├── 2.4 全局反向覆盖验证 [Not Started]
 ├── 2.5 知识依赖与教学深度整理 [Not Started]
@@ -272,7 +272,7 @@ T01、T04 已在前序工作中完成。此顺序是主题内部审查顺序，�
 #### 后续审查状态说明
 
 - 2.3.2 已完成；固定源知识基线为 `ebf05f239082ecbf6f14dbaf394c10d774a19a8e`。
-- 2.3.3 进行中：48 条独立候选关系分属 12 个关系组；GCR-G01—GCR-G07 已完成（33/48），GCR-G08—GCR-G12 尚未审查；下一步开展 GCR-G08。逐条结论见 [relationship-review.md](./global-consistency-review/20261219200000/relationship-review.md)。
+- 2.3.3 进行中：48 条独立候选关系分属 12 个关系组；GCR-G01—GCR-G10 已完成（43/48），GCR-G11—GCR-G12 尚未审查；下一步开展 GCR-G11。逐条结论见 [relationship-review.md](./global-consistency-review/20261219200000/relationship-review.md)。
 - 2.3.4 尚未开始。
 - 2.4 全局反向覆盖验证、2.5 知识依赖与教学深度整理、2.6 Design Readiness 和 2.7 Formal Acceptance 均未完成。
 
@@ -526,6 +526,7 @@ G-01—G-18、DEC-012—DEC-026、DEC-C02—DEC-C08 中已经确认的内容，�
 
 | 日期 | 工作项 | 变更 | 依据/记录 |
 |---|---|---|---|
+| 2026-12-26 | 2.3.3 GCR-G10 审查确认与归档 | 归档 GCR-G10 的 3 条已确认关系（R030、R047、R048），累计完成 43/48 条关系、10/12 个关系组；GCR-G11—GCR-G12 尚未审查，2.3.3 整体仍为 In Progress | [relationship-review.md](./global-consistency-review/20261219200000/relationship-review.md)；固定源知识基线 `2d98ccf2e1ce0f64e3f1a293e7e5ee57797ec3bf`；本次归档 PR 待审查与合并 |
 | 2026-12-26 | 2.3.3 GCR-G09 审查确认与归档 | 归档 GCR-G09 的 3 条已确认关系（R027、R028、R040），累计完成 40/48 条关系、9/12 个关系组；GCR-G10—GCR-G12 尚未审查，2.3.3 整体仍为 In Progress | [relationship-review.md](./global-consistency-review/20261219200000/relationship-review.md)；固定源知识基线 `2d98ccf2e1ce0f64e3f1a293e7e5ee57797ec3bf`；本次归档 PR 待审查与合并 |
 | 2026-12-26 | 2.3.3 GCR-G08 审查确认与归档 | 归档 GCR-G08 的 4 条已确认关系（R014、R026、R029、R045），累计完成 37/48 条关系、8/12 个关系组；GCR-G09—GCR-G12 尚未审查，2.3.3 整体仍为 In Progress | [relationship-review.md](./global-consistency-review/20261219200000/relationship-review.md)；固定源知识基线 `2d98ccf2e1ce0f64e3f1a293e7e5ee57797ec3bf`；[PR #33](https://github.com/yuan21c/learn_rust/pull/33) 已创建，待用户审查与合并 |
 | 2026-12-25 | 2.3.3 GCR-G07 审查确认与归档 | 归档 GCR-G07 的 3 条已确认关系；累计完成 33/48 条关系、7/12 个关系组；GCR-G08—GCR-G12 尚未审查，2.3.3 整体仍为 In Progress | [relationship-review.md](./global-consistency-review/20261219200000/relationship-review.md)；固定源知识基线 `2d98ccf2e1ce0f64e3f1a293e7e5ee57797ec3bf`；本次归档 PR 待创建 |
