@@ -1,6 +1,6 @@
 # Rust 教程重构进度记录
 
-> 最近更新：2026-12-26
+> 最近更新：2026-12-27
 >
 > 本文件是本次重构的动态进度台账。工作流程以 work-plan.md 为准；总体阶段模型和治理规则以 project-blueprint.md 为准。状态只反映已完成并有记录支持的工作，不把候选成果或局部完成夸大为正式验收。
 
@@ -10,11 +10,11 @@
 
 **阶段 2：全局知识体系设计 — In Progress**
 
-当前重点：T01—T16 全部主题内部审查已完成；2.3.1 领域职责边界审查、2.3.2 知识对象归属审查均已完成；2.3.3 跨主题关系审查及 GCR-G01—GCR-G12 归档均已完成（48/48 条、12/12 组，PR #30—#37 已合并）；下一步开展 2.3.4 全局一致性复核。
+当前重点：T01—T16 全部主题内部审查已完成；2.3.1、2.3.2、2.3.3 均已完成；2.3.4 Phase 0—Phase 2 已完成，Phase 2 五维复核已阶段性归档；下一步为 2.3.4 Phase 3「Finding 与待决事项处理」，目前尚未启动。
 
 ### 1.2 当前工作重点
 
-1. 开展 2.3.4 全局一致性复核（2.3.3 的 48 条关系、12 个关系组及其归档 PR #30—#37 均已完成并合并）。
+1. 推进 2.3.4 Phase 3「Finding 与待决事项处理」；Phase 2 五维复核已完成并归档，待决事项尚未处理。
 2. 完成全局反向覆盖验证。
 3. 整理全局知识依赖和教学深度。
 4. 分别评估 Design Readiness 和 Formal Acceptance。
@@ -238,7 +238,18 @@ T01、T04 已在前序工作中完成。此顺序是主题内部审查顺序，�
 │
 │   │   审查进度：48/48 条关系，12/12 个关系组完成
 │   │   归档状态：GCR-G01—GCR-G12 对应 PR #30—#37 均已合并；下一步开展 2.3.4 全局一致性复核
-│   └── 2.3.4 全局一致性复核 [Not Started]
+│   └── 2.3.4 全局一致性复核 [In Progress]
+│       ├── Phase 0：启动与基线固定 [Completed]
+│       ├── Phase 1：审查资料与历史结论核对 [Completed]
+│       ├── Phase 2：五个维度的全局复核 [Completed，已阶段性归档]
+│       │   ├── 维度 1：领域一致性 [Consistent]
+│       │   ├── 维度 2：归属一致性 [Consistent]
+│       │   ├── 维度 3：关系完整性 [Pending Discussion]
+│       │   ├── 维度 4：结论一致性 [Adjustment Required]
+│       │   └── 维度 5：问题闭环性 [Pending Discussion]
+│       ├── Phase 3：Finding 与待决事项处理 [Not Started]
+│       ├── Phase 4：复核结论整理与完成判定 [Not Started]
+│       └── Phase 5：归档与状态同步 [Not Started]
 ├── 2.4 全局反向覆盖验证 [Not Started]
 ├── 2.5 知识依赖与教学深度整理 [Not Started]
 ├── 2.6 Design Readiness 评估 [Not Started]
@@ -525,6 +536,7 @@ G-01—G-18、DEC-012—DEC-026、DEC-C02—DEC-C08 中已经确认的内容，�
 
 | 日期 | 工作项 | 变更 | 依据/记录 |
 |---|---|---|---|
+| 2026-12-27 | 2.3.4 Phase 2 五个维度的全局复核与阶段性归档 | 完成五个维度复核并经用户确认：领域一致性、归属一致性为 Consistent；关系完整性、问题闭环性为 Pending Discussion；结论一致性为 Adjustment Required。9 项关系完整性候选及待决事项保留，Phase 3 尚未启动。阶段性报告归档于 phase-2-review.md；第四层整体仍为 In Progress | 本轮固定执行基线 `8eb7cee29d475ffafa66224dffb7635ef8149d0d`；[phase-2-review.md](./global-consistency-review/20261219200000/phase-2-review.md)；Phase 2 已完成，2.3.4 整体未完成 |
 | 2026-12-26 | 2.3.3 GCR-G12 审查确认与归档合并 | 完成并确认 R033、R050、R051，三条均为 Consistent；累计完成 48/48 条关系、12/12 个关系组。GCR-G12 归档已通过 [PR #37](https://github.com/yuan21c/learn_rust/pull/37) 合并至 master，2.3.3 状态更新为 Completed；下一步开展 2.3.4 全局一致性复核 | [relationship-review.md](./global-consistency-review/20261219200000/relationship-review.md)；固定源知识基线 `2d98ccf2e1ce0f64e3f1a293e7e5ee57797ec3bf`；R033、R050、R051 使用用户确认的工作候选映射；PR #37 合并提交：`b4766daecb3c3fcbe320f3fdbd20e79a8e2cdfcd` |
 | 2026-12-26 | 2.3.3 GCR-G11 审查确认与归档 | 归档 GCR-G11 的 2 条已确认关系（R031、R032），累计完成 45/48 条关系、11/12 个关系组；GCR-G12（R033、R050、R051）尚未审查，2.3.3 整体仍为 In Progress | [relationship-review.md](./global-consistency-review/20261219200000/relationship-review.md)；固定源知识基线 `2d98ccf2e1ce0f64e3f1a293e7e5ee57797ec3bf`；R031、R032 使用用户确认的工作候选映射；本次归档 PR 待审查与合并 |
 | 2026-12-26 | 2.3.3 GCR-G10 审查确认与归档 | 归档 GCR-G10 的 3 条已确认关系（R030、R047、R048），累计完成 43/48 条关系、10/12 个关系组；GCR-G11—GCR-G12 尚未审查，2.3.3 整体仍为 In Progress | [relationship-review.md](./global-consistency-review/20261219200000/relationship-review.md)；固定源知识基线 `2d98ccf2e1ce0f64e3f1a293e7e5ee57797ec3bf`；本次归档 PR 待审查与合并 |

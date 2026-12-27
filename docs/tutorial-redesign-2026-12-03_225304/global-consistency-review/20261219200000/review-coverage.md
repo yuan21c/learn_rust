@@ -32,11 +32,25 @@
 | 第一层：领域职责边界 | D01—D10 | Reviewed |
 | 第二层：知识对象归属 | T01—T16，共 279 个对象 | Reviewed |
 | 第三层：跨主题关系 | 本批次 48 条独立候选关系及审查组 | Reviewed |
-| 第四层：全局一致性复核 | 领域、归属、关系、结论与问题闭环 | Not Reviewed |
+| 第四层：全局一致性复核 | 领域、归属、关系、结论与问题闭环 | In Review |
 
 第一层、第二层和第四层属于全局范围审查，可以分批呈现进度，但不因此建立额外的正式审查组。
 
+第四层当前已完成 Phase 2「五个维度的全局复核」，但 2.3.4 整体仍在进行中。五维结论及依据见 [phase-2-review.md](./phase-2-review.md)。Phase 3「Finding 与待决事项处理」尚未开始，因此第四层总体仍为 In Review。
+
 第三层按照 `review-inventory.md` 中确定的审查组逐组执行。
+
+### 3.1 第四层 Phase 2：五个维度复核
+
+| 维度 | 审查结论 | 阶段状态 |
+|---|---|---|
+| 领域一致性 | Consistent | Reviewed |
+| 归属一致性 | Consistent | Reviewed |
+| 关系完整性 | Pending Discussion | Reviewed（候选处理留待 Phase 3） |
+| 结论一致性 | Adjustment Required | Reviewed（状态同步留待归档处理） |
+| 问题闭环性 | Pending Discussion | Reviewed（待决事项处理留待 Phase 3） |
+
+Phase 2 已完成并由用户确认。`Reviewed` 表示本维度复核及结论记录已完成，不表示相关问题均已解决。详见 [phase-2-review.md](./phase-2-review.md)。
 
 ## 4. 第三层审查组进度
 
