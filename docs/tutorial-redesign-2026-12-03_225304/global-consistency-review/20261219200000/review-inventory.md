@@ -186,7 +186,7 @@ ID 在所属审查批次内唯一。跨批次引用时必须同时标明批次�
 
 本清单记录前三层审查已经完成的范围，但不代表：
 
-- 第四层全局一致性复核已经整体完成；Phase 2 五维复核已完成，但 Phase 3—Phase 5 尚未执行，第四层整体仍为 In Progress。
+- 第四层全局一致性复核已启动；Phase 2 五维复核已完成，但 Phase 3—Phase 5 尚未执行，第四层整体仍为 In Progress。
 - 48 条关系均作为有效跨主题关系成立：其中 46 条为 `Consistent`，R006、R021 为 `Not Applicable`。
 - 所有遗留问题均已关闭；P-01-R1（Unwind/Abort 专业运行机制及系统讲解归属）仍为 Pending。
 - 2.4 全局反向覆盖验证、2.5 知识依赖与教学深度整理、2.6 Design Readiness 或 2.7 Formal Acceptance 已经启动或完成。
