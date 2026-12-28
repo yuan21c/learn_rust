@@ -1,6 +1,6 @@
 # Rust 教程重构进度记录
 
-> 最近更新：2026-12-27
+> 最近更新：2026-12-28
 >
 > 本文件是本次重构的动态进度台账。工作流程以 work-plan.md 为准；总体阶段模型和治理规则以 project-blueprint.md 为准。状态只反映已完成并有记录支持的工作，不把候选成果或局部完成夸大为正式验收。
 
@@ -10,7 +10,7 @@
 
 **阶段 2：全局知识体系设计 — In Progress**
 
-当前重点：T01—T16 全部主题内部审查已完成；2.3.1、2.3.2、2.3.3 均已完成；2.3.4 Phase 0—Phase 2 已完成，Phase 2 五维复核已阶段性归档；下一步为 2.3.4 Phase 3「Finding 与待决事项处理」，目前尚未启动。
+当前重点：T01—T16 全部主题内部审查已完成；2.3.1、2.3.2、2.3.3 均已完成；2.3.4 Phase 0—Phase 2 已完成，Phase 2 五维复核已阶段性归档；Phase 3「Finding 与待决事项处理」工作计划已归档（见 [phase-3-plan.md](./global-consistency-review/20261219200000/phase-3-plan.md)），尚未启动。
 
 ### 1.2 当前工作重点
 
@@ -247,7 +247,21 @@ T01、T04 已在前序工作中完成。此顺序是主题内部审查顺序，�
 │       │   ├── 维度 3：关系完整性 [Pending Discussion]
 │       │   ├── 维度 4：结论一致性 [Adjustment Required]
 │       │   └── 维度 5：问题闭环性 [Pending Discussion]
-│       ├── Phase 3：Finding 与待决事项处理 [Not Started]
+│       ├── Phase 3：Finding 与待决事项处理 [Not Started，计划已归档]
+│       │   ├── 3.1 P-01-R1 [Not Started]
+│       │   ├── 3.2 P-02 [Not Started]
+│       │   ├── 3.3 P-03—P-05 [Not Started]
+│       │   ├── 3.4 Q-04、Q-06 [Not Started]
+│       │   ├── 3.5 O-02 [Not Started]
+│       │   ├── 3.6 O-03b [Not Started]
+│       │   ├── 3.7 O-05 [Not Started]
+│       │   ├── 3.8 O-07 [Not Started]
+│       │   ├── 3.9 O-08 [Not Started]
+│       │   ├── 3.10 O-09 [Not Started]
+│       │   ├── 3.11 O-10 [Not Started]
+│       │   ├── 3.12 O-11 [Not Started]
+│       │   ├── 3.13 O-12 [Not Started]
+│       │   └── 3.14 Finding / Decision / Pending 汇总 [Not Started]
 │       ├── Phase 4：复核结论整理与完成判定 [Not Started]
 │       └── Phase 5：归档与状态同步 [Not Started]
 ├── 2.4 全局反向覆盖验证 [Not Started]
