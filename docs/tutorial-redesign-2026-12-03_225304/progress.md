@@ -10,11 +10,11 @@
 
 **阶段 2：全局知识体系设计 — In Progress**
 
-当前重点：T01—T16 全部主题内部审查已完成；2.3.1、2.3.2、2.3.3 均已完成；2.3.4 Phase 0—Phase 2 已完成并归档；Phase 3 工作计划已归档，**2.3.4 Phase 3 → 3.1：P-01-R1** 与 **2.3.4 Phase 3 → 3.2：P-02** 均已完成并归档；Phase 3 仍在进行中。
+当前重点：T01—T16 全部主题内部审查已完成；2.3.1、2.3.2、2.3.3 均已完成；2.3.4 Phase 0—Phase 2 已完成并归档；Phase 3 工作计划已归档，**2.3.4 Phase 3 → 3.1：P-01-R1**、**2.3.4 Phase 3 → 3.2：P-02** 与 **2.3.4 Phase 3 → 3.3：P-03** 均已完成并归档；P-04、P-05 尚待审查，Phase 3 仍在进行中。
 
 ### 1.2 当前工作重点
 
-1. 继续推进 2.3.4 Phase 3「Finding 与待决事项处理」；3.1 P-01-R1、3.2 P-02 已完成并归档，下一项为 2.3.4 Phase 3 → 3.3：P-03—P-05（尚未启动）。
+1. 继续推进 2.3.4 Phase 3「Finding 与待决事项处理」；3.1 P-01-R1、3.2 P-02 已完成；3.3 中 P-03 已完成并归档，下一步继续审查 P-04、P-05。
 2. 完成全局反向覆盖验证。
 3. 整理全局知识依赖和教学深度。
 4. 分别评估 Design Readiness 和 Formal Acceptance。
@@ -550,6 +550,7 @@ G-01—G-18、DEC-012—DEC-026、DEC-C02—DEC-C08 中已经确认的内容，�
 
 | 日期 | 工作项 | 变更 | 依据/记录 |
 |---|---|---|---|
+| 2026-12-28 | 2.3.4 Phase 3 → 3.3：P-03 审查与归档 | 核实 T01 局部跨主题边界已由 DEC-C03、DEC-C04 确认，主要外部边界已由 2.3.3 对应关系组（R008、R010—R015、R037）完成核查；P-03 原 Pending 属于历史状态未同步，标记 Resolved。不新增 Finding 或 Decision，不修改 Candidate v0.2；P-04、P-05 仍待审查 | [p-03-review.md](./global-consistency-review/20261219200000/p-03-review.md)；T01 主题审查记录；[relationship-review.md](./global-consistency-review/20261219200000/relationship-review.md)；本次直接写入 master 的归档提交 |
 | 2026-12-28 | 2.3.4 Phase 3 → 3.2：P-02 审查与归档 | 核实 T07-01 的主要归属已由前序审查确认：D08 负责 Option/Result 标准类型及接口的系统讲解，D02 负责 match/if let 等语言表达形式的首次引入，D03 负责 Enum、泛型及 ADT 类型机制。P-02 的 Pending 属于历史状态未同步，标记 Resolved；不新增 Finding 或 Decision，Candidate v0.2 整体仍为 Candidate。新增单项审查记录并同步相关台账；未启动后续工作项 | [p-02-review.md](./global-consistency-review/20261219200000/p-02-review.md)；T07 主题审查记录；[phase-2-review.md](./global-consistency-review/20261219200000/phase-2-review.md)；本次直接写入 master 的归档提交 |
 | 2026-12-28 | 2.3.4 Phase 3 → 3.1：P-01-R1 审查与归档 | 完成 Unwind/Abort 职责分层审查并经用户确认：Panic 语言语义归 D02，编译器处理归 D07，资源清理影响归 D05.2，运行时与平台机制归 D09，FFI 边界由 D09 / T11-13 承接。新增单项审查记录；Phase 3 进入 In Progress，3.1 标记 Completed；3.2 P-02 保持 Not Started，未启动后续工作 | [p-01-r1-review.md](./global-consistency-review/20261219200000/p-01-r1-review.md)；[phase-3-plan.md](./global-consistency-review/20261219200000/phase-3-plan.md)；本次直接写入 master 的归档提交 |
 | 2026-12-27 | 2.3.4 Phase 2 五个维度的全局复核与阶段性归档 | 完成五个维度复核并经用户确认：领域一致性、归属一致性为 Consistent；关系完整性、问题闭环性为 Pending Discussion；结论一致性为 Adjustment Required。9 项关系完整性候选及待决事项保留，Phase 3 尚未启动。阶段性报告归档于 phase-2-review.md；第四层整体仍为 In Progress | 本轮固定执行基线 `8eb7cee29d475ffafa66224dffb7635ef8149d0d`；[phase-2-review.md](./global-consistency-review/20261219200000/phase-2-review.md)；Phase 2 已完成，2.3.4 整体未完成 |
