@@ -10,11 +10,11 @@
 
 **阶段 2：全局知识体系设计 — In Progress**
 
-当前重点：T01—T16 全部主题内部审查已完成；2.3.1、2.3.2、2.3.3 均已完成；2.3.4 Phase 0—Phase 2 已完成并归档；Phase 3 工作计划已归档，**2.3.4 Phase 3 → 3.1：P-01-R1**、**2.3.4 Phase 3 → 3.2：P-02**、**2.3.4 Phase 3 → 3.3：P-03—P-05**、**2.3.4 Phase 3 → 3.4：Q-04、Q-06**，以及 **2.3.4 Phase 3 → 3.5：O-02**、**2.3.4 Phase 3 → 3.6：O-03b**、**2.3.4 Phase 3 → 3.7：O-05** 均已完成并归档；O-07—O-12 及 Finding / Decision / Pending 汇总仍待处理。
+当前重点：T01—T16 全部主题内部审查已完成；2.3.1、2.3.2、2.3.3 均已完成；2.3.4 Phase 0—Phase 2 已完成并归档；Phase 3 工作计划已归档，**2.3.4 Phase 3 → 3.1：P-01-R1**、**2.3.4 Phase 3 → 3.2：P-02**、**2.3.4 Phase 3 → 3.3：P-03—P-05**、**2.3.4 Phase 3 → 3.4：Q-04、Q-06**，以及 **2.3.4 Phase 3 → 3.5：O-02**、**2.3.4 Phase 3 → 3.6：O-03b**、**2.3.4 Phase 3 → 3.7：O-05**、**2.3.4 Phase 3 → 3.8：O-07** 均已完成并归档；O-08—O-12 及 Finding / Decision / Pending 汇总仍待处理。
 
 ### 1.2 当前工作重点
 
-1. 继续推进 2.3.4 Phase 3「Finding 与待决事项处理」；3.1 P-01-R1、3.2 P-02、3.3 P-03—P-05、3.4 Q-04 与 Q-06、3.5 O-02、3.6 O-03b、3.7 O-05 均已完成并归档；其余 O 类候选及 Finding / Decision / Pending 汇总仍待处理。
+1. 继续推进 2.3.4 Phase 3「Finding 与待决事项处理」；3.1 P-01-R1、3.2 P-02、3.3 P-03—P-05、3.4 Q-04 与 Q-06、3.5 O-02、3.6 O-03b、3.7 O-05 均已完成并归档；O-08—O-12 及 Finding / Decision / Pending 汇总仍待处理。
 2. 完成全局反向覆盖验证。
 3. 整理全局知识依赖和教学深度。
 4. 分别评估 Design Readiness 和 Formal Acceptance。
@@ -260,7 +260,7 @@ T01、T04 已在前序工作中完成。此顺序是主题内部审查顺序，�
 │       │   ├── 3.5 O-02 [Completed]
 │       │   ├── 3.6 O-03b [Completed]
 │       │   ├── 3.7 O-05 [Completed]
-│       │   ├── 3.8 O-07 [Not Started]
+│       │   ├── 3.8 O-07 [Completed]
 │       │   ├── 3.9 O-08 [Not Started]
 │       │   ├── 3.10 O-09 [Not Started]
 │       │   ├── 3.11 O-10 [Not Started]
@@ -302,7 +302,7 @@ T01、T04 已在前序工作中完成。此顺序是主题内部审查顺序，�
 
 - 2.3.2 已完成；固定源知识基线为 `ebf05f239082ecbf6f14dbaf394c10d774a19a8e`。
 - 2.3.3 已完成并归档：48 条独立候选关系分属 12 个关系组，GCR-G01—GCR-G12 均已完成（48/48）；对应归档 PR #30—#37 均已合并，2.3.3 状态为 Completed。下一步开展 2.3.4。逐条结论见 [relationship-review.md](./global-consistency-review/20261219200000/relationship-review.md)。
-- 2.3.4 Phase 0—Phase 2 已完成并归档；Phase 3 正在执行，当前 O-05 已完成，O-07—O-12 及 Finding / Decision / Pending 汇总仍待处理；Phase 4—Phase 5 尚未开始。
+- 2.3.4 Phase 0—Phase 2 已完成并归档；Phase 3 正在执行，当前 O-07 已完成，O-08—O-12 及 Finding / Decision / Pending 汇总仍待处理；Phase 4—Phase 5 尚未开始。
 - 2.4 全局反向覆盖验证、2.5 知识依赖与教学深度整理、2.6 Design Readiness 和 2.7 Formal Acceptance 均未完成。
 
 ## 4. 已完成主题审查及 GitHub 记录
@@ -607,3 +607,5 @@ G-01—G-18、DEC-012—DEC-026、DEC-C02—DEC-C08 中已经确认的内容，�
 ---
 
 本进度文档是持续更新的工作台账。若当前记录与 GitHub 中已合并的实际成果不一致，应先核对文件、PR 和 commit，再修正台账；不得以本文件中的陈述替代实际仓库状态验证。
+
+**2.3.4 Phase 3 → 3.8：O-07 — Completed。** 已确认 T10-03（D07）负责三类过程宏的机制、用途及应用边界；T10-04（D07）负责 TokenStream、TokenTree、Span、语法解析与代码生成机制；D03 继续负责 Trait、泛型及类型系统语义。T10-03 的生成 Trait 实现案例衔接 T04-03a；T10-04 涉及类型约束、类型推断及 Trait Resolution 时衔接 T04-14。O-07 属于既有职责之间的教学交接表达不充分，通过明确引用既有知识对象解决；不调整主要归属、不新增知识对象、正式 Finding 或 Decision，R009 保留原有 Consistent 结论。归档记录见 [o-07-review.md](./global-consistency-review/20261219200000/o-07-review.md)。
