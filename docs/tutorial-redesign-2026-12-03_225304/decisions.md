@@ -800,9 +800,11 @@ Candidate v0.2 包含：
 
 Candidate v0.2 是讨论成果的阶段性固化，不是正式知识地图，不表示其中每条归属已经通过逐项审查或成为 Confirmed 决策。
 
-尤其需要保留以下待决事项：
+以下待决事项仍需保留；P-02 已由前序审查解决，不再列为待决事项：
 
-- T07-01 Option/Result 的主要归属（P-02）。
+- P-02：T07-01 的主要归属已确认为 D08，依据为 T07 主题审查记录及 Phase 2 五维复核；2.3.4 Phase 3 → 3.2 核实其原 Pending 状态属于历史记录未同步。详见 [P-02 审查记录](./global-consistency-review/20261219200000/p-02-review.md)。该状态同步不构成新增 Decision，Candidate v0.2 整体仍为 Candidate。
+
+仍需保留的待决事项：
 - Unwind/Abort 的运行行为归属（P-01-R1）。
 - P-03—P-05 尚待讨论。
 - Q-04 交叉职责是否逐项充分、必要且准确。
