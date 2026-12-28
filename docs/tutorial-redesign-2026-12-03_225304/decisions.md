@@ -800,11 +800,11 @@ Candidate v0.2 包含：
 
 Candidate v0.2 是讨论成果的阶段性固化，不是正式知识地图，不表示其中每条归属已经通过逐项审查或成为 Confirmed 决策。
 
-以下待决事项仍需保留；P-02 已由前序审查解决，不再列为待决事项：
+以下列出 Candidate v0.2 中相关待决事项及其最新状态；P-02 已由前序审查解决，不再列为待决事项：
 
 - P-02：T07-01 的主要归属已确认为 D08，依据为 T07 主题审查记录及 Phase 2 五维复核；2.3.4 Phase 3 → 3.2 核实其原 Pending 状态属于历史记录未同步。详见 [P-02 审查记录](./global-consistency-review/20261219200000/p-02-review.md)。该状态同步不构成新增 Decision，Candidate v0.2 整体仍为 Candidate。
 
-仍需保留的待决事项：
+事项状态：
 - P-01-R1（Unwind/Abort 运行行为及其系统讲解归属）已由职责分层审查解决；Panic 语言语义归 D02、编译器处理归 D07、资源清理影响归 D05.2、运行时与平台机制归 D09，FFI 边界由 D09 / T11-13 承接。详见 [P-01-R1 审查记录](./global-consistency-review/20261219200000/p-01-r1-review.md)。
 - P-03、P-04 已分别由 T01、T04 主题审查结论及对应全局证据核实解决，原 Pending 属于历史状态未同步，未新增 Finding 或 Decision。详见 [P-03 审查记录](./global-consistency-review/20261219200000/p-03-review.md) 和 [P-04 审查记录](./global-consistency-review/20261219200000/p-04-review.md)。
 - P-05（T07 跨主题边界）已核实解决：既有关系及 T04-08a、T07-02、T08-07a 三方边界均已核查，未发现实质职责冲突、重复教学或交接缺口；标记 Resolved，不新增 Finding 或 Decision。详见 [P-05 审查记录](./global-consistency-review/20261219200000/p-05-review.md)。
