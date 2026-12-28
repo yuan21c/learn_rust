@@ -70,7 +70,7 @@ Phase 3 的目标是处理 Phase 2 五维复核中保留的既有待决事项及
 │   ├── 3.3 P-03—P-05                  [Completed；P-03、P-04、P-05 均 Completed]
 │   ├── 3.4 Q-04、Q-06                 [Completed]
 │   ├── 3.5 O-02                        [Completed]
-│   ├── 3.6 O-03b                      [Not Started]
+│   ├── 3.6 O-03b                      [Completed]
 │   ├── 3.7 O-05                        [Not Started]
 │   ├── 3.8 O-07                        [Not Started]
 │   ├── 3.9 O-08                        [Not Started]
@@ -127,3 +127,5 @@ Phase 3 完成前，必须满足：
 **2.3.4 Phase 3 → 3.4：Q-06 — Completed。** 已按用户确认的 L1—L4 映射口径横向核查 T01—T16 的知识对象粒度，确认现有 L2/L3 结构暂不需要调整；T08-12a 暂时保留并留待教学设计验证；T14 最终独立知识对象数量更正为 19（13 个保留对象 + 6 个拆分子对象）。未新增知识对象、Finding 或 Decision；Candidate v0.2 整体仍为 Candidate。审查记录见 [q-06-review.md](./q-06-review.md)。
 
 **2.3.4 Phase 3 → 3.5：O-02 — Completed。** 已明确 T09-08（D06）的并发领域机制、并发测试特殊难点及竞态诊断职责，与 T12-07a（D10.2）的并发测试策略、测试设计和质量保障实践职责之间的边界；D10.2 提供通用测试体系与工具，不重复讲解并发机制。用户已确认该职责划分。未调整知识对象结构或主要归属，不新增知识对象、正式 Finding 或 Decision。归档记录见 [o-02-review.md](./o-02-review.md)。
+
+**2.3.4 Phase 3 → 3.6：O-03b — Completed。** 已确认 T09-13（D06）负责异步 I/O 执行模型及 I/O 事件与 Future 唤醒的衔接；D09 负责底层 OS I/O 机制与系统接口；D08 负责标准库 I/O 与网络接口；T16-04 负责网络协议与 Client/Server 应用；T16-07 负责具体 Runtime 的实现与集成。O-03b 通过补充既有职责关系解决，不调整知识对象结构或主要归属，不新增知识对象、正式 Finding 或 Decision；R044 保留原有 `Consistent` 结论。归档记录见 [o-03b-review.md](./o-03b-review.md)。
