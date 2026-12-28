@@ -807,10 +807,10 @@ Candidate v0.2 是讨论成果的阶段性固化，不是正式知识地图，�
 仍需保留的待决事项：
 - Unwind/Abort 的运行行为归属（P-01-R1）。
 - P-03、P-04 已分别由 T01、T04 主题审查结论及对应全局证据核实解决，原 Pending 属于历史状态未同步，未新增 Finding 或 Decision。详见 [P-03 审查记录](./global-consistency-review/20261219200000/p-03-review.md) 和 [P-04 审查记录](./global-consistency-review/20261219200000/p-04-review.md)。
-- P-05（T07 跨主题边界）尚待讨论，按 Phase 3 计划独立审查。
+- P-05（T07 跨主题边界）已核实解决：既有关系及 T04-08a、T07-02、T08-07a 三方边界均已核查，未发现实质职责冲突、重复教学或交接缺口；标记 Resolved，不新增 Finding 或 Decision。详见 [P-05 审查记录](./global-consistency-review/20261219200000/p-05-review.md)。
 - Q-04 交叉职责是否逐项充分、必要且准确。
 - Q-06 L2/L3 粒度一致性及拆分/合并合理性。
-- T01 的 P-03、T04 的 P-04 跨主题边界均已核实解决；T07 的 P-05 仍按独立审查范围处理。
+- T01 的 P-03、T04 的 P-04、T07 的 P-05 跨主题边界均已核实解决，原 Pending 均已关闭；均未新增 Finding 或 Decision。
 - G-09 对应的 OS 补充条目属于已确认范围的候选具体化，不代表扩大教学深度。
 
 **与既有决策的关系**
