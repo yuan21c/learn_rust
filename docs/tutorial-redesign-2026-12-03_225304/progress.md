@@ -10,11 +10,11 @@
 
 **阶段 2：全局知识体系设计 — In Progress**
 
-当前重点：T01—T16 全部主题内部审查已完成；2.3.1、2.3.2、2.3.3 均已完成；2.3.4 Phase 0—Phase 2 已完成并归档；Phase 3 工作计划已归档，**2.3.4 Phase 3 → 3.1：P-01-R1**、**2.3.4 Phase 3 → 3.2：P-02**、**2.3.4 Phase 3 → 3.3：P-03—P-05**、**2.3.4 Phase 3 → 3.4：Q-04、Q-06** 均已完成并归档；O-02、O-03b、O-05、O-07—O-12 及 Finding / Decision / Pending 汇总仍待处理。
+当前重点：T01—T16 全部主题内部审查已完成；2.3.1、2.3.2、2.3.3 均已完成；2.3.4 Phase 0—Phase 2 已完成并归档；Phase 3 工作计划已归档，**2.3.4 Phase 3 → 3.1：P-01-R1**、**2.3.4 Phase 3 → 3.2：P-02**、**2.3.4 Phase 3 → 3.3：P-03—P-05**、**2.3.4 Phase 3 → 3.4：Q-04、Q-06**，以及 **2.3.4 Phase 3 → 3.5：O-02** 均已完成并归档；O-03b、O-05、O-07—O-12 及 Finding / Decision / Pending 汇总仍待处理。
 
 ### 1.2 当前工作重点
 
-1. 继续推进 2.3.4 Phase 3「Finding 与待决事项处理」；3.1 P-01-R1、3.2 P-02、3.3 P-03—P-05、3.4 Q-04 与 Q-06 均已完成并归档；其余 O 类候选及 Finding / Decision / Pending 汇总仍待处理。
+1. 继续推进 2.3.4 Phase 3「Finding 与待决事项处理」；3.1 P-01-R1、3.2 P-02、3.3 P-03—P-05、3.4 Q-04 与 Q-06、3.5 O-02 均已完成并归档；其余 O 类候选及 Finding / Decision / Pending 汇总仍待处理。
 2. 完成全局反向覆盖验证。
 3. 整理全局知识依赖和教学深度。
 4. 分别评估 Design Readiness 和 Formal Acceptance。
@@ -257,7 +257,7 @@ T01、T04 已在前序工作中完成。此顺序是主题内部审查顺序，�
 │       │   ├── 3.4 Q-04、Q-06 [Completed]
 │       │   │   ├── Q-04 [Completed]
 │       │   │   └── Q-06 [Completed]
-│       │   ├── 3.5 O-02 [Not Started]
+│       │   ├── 3.5 O-02 [Completed]
 │       │   ├── 3.6 O-03b [Not Started]
 │       │   ├── 3.7 O-05 [Not Started]
 │       │   ├── 3.8 O-07 [Not Started]
@@ -575,6 +575,7 @@ G-01—G-18、DEC-012—DEC-026、DEC-C02—DEC-C08 中已经确认的内容，�
 | 2026-12-18 | T15 归档合并 | PR #24 已合并；T15 归档文件已进入 master，最近已合并归档基线更新为 `57f0a73d9cc452c60dcaf24d76648746c8960783`，T15 固定审查基线保持不变 | [PR #24](https://github.com/yuan21c/learn_rust/pull/24) |
 | 2026-12-18 | T15 三轮审查 | 完成并确认职责审查、知识粒度审查和主题内部一致性检查；11 个原始候选对象经四项拆分形成 15 个独立知识对象，T15-05a 名称和职责范围按 D1 修正，T15-04/T15-11b 发布文档分工按 D2 明确；T15 内部审查状态更新为 Completed，主题内部审查完成数更新为 15/16 | [T15 审查记录](./t15-review-record.md)；Candidate v0.2 的 T15 映射按审查结论更新；全局跨主题检查仍按 DEC-C07 延后 |
 | 2026-12-18 | T15 归档与 GitHub 基线 | T15 审查记录、Candidate v0.2 的 T15 映射及进度台账已通过 PR #24 合并至 master；最近已合并归档基线更新为 `57f0a73d9cc452c60dcaf24d76648746c8960783`，T15 固定审查基线 `e69e8300e458b2c79f7645452d2e50dbdb03bfae` 保持不变 | [PR #24 已合并](https://github.com/yuan21c/learn_rust/pull/24)；[T15 审查记录](./t15-review-record.md) |
+| 2026-12-29 | 2.3.4 Phase 3 → 3.5：O-02 | 完成并确认并发测试与通用质量保障的职责交接：T09-08（D06）负责并发领域机制、特殊测试难点及竞态诊断；T12-07a（D10.2）负责并发测试策略、测试设计和质量保障实践；不新增知识对象、Finding 或 Decision | [O-02 审查记录](./global-consistency-review/20261219200000/o-02-review.md) |
 | 2026-12-18 | T14 归档与 GitHub 基线 | PR #23 已合并至 master；归档 T14 审查记录、Candidate v0.2 的 T14 映射及进度台账；最近已合并归档基线更新为 `e69e8300e458b2c79f7645452d2e50dbdb03bfae`，T14 固定审查基线 `3e9bd4ca10c5666f9e96e477d66865497725184f` 保持不变 | [PR #23 已合并](https://github.com/yuan21c/learn_rust/pull/23)；[T14 审查记录](./t14-review-record.md) |
 | 2026-12-18 | T14 三轮审查 | 完成并确认职责审查、知识粒度审查和主题内部一致性检查；16 个原始候选对象经三项拆分形成 19 个独立知识对象（原记录误写为 20，已由 2026-12-29 的 Q-06 复核更正）；T14 内部审查状态更新为 Completed，主题内部审查完成数更新为 14/16 | [T14 审查记录](./t14-review-record.md)；Candidate v0.2 的 T14 映射按审查结论更新；全局跨主题检查仍按 DEC-C07 延后 |
 | 2026-12-18 | T13 归档与 GitHub 基线 | PR #22 已合并至 master；归档审查记录、Candidate v0.2 的 T13 映射及进度台账；最近已合并归档基线更新为 `879dc82bf2c6e457ba1be354dfb209b908395916`，T13 固定审查基线 `7b4ff1ce90834ac849ec9672886cc6960376a6cc` 保持不变 | [PR #22 已合并](https://github.com/yuan21c/learn_rust/pull/22)；[T13 审查记录](./t13-review-record.md) |
