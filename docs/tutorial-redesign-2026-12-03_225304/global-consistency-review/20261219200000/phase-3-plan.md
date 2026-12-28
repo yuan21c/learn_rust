@@ -67,7 +67,7 @@ Phase 3 的目标是处理 Phase 2 五维复核中保留的既有待决事项及
 ├── Phase 3：Finding 与待决事项处理     [In Progress]
 │   ├── 3.1 P-01-R1                     [Completed]
 │   ├── 3.2 P-02                        [Completed]
-│   ├── 3.3 P-03—P-05                  [Not Started]
+│   ├── 3.3 P-03—P-05                  [In Progress；P-03 Completed，P-04—P-05 Not Started]
 │   ├── 3.4 Q-04、Q-06                 [Not Started]
 │   ├── 3.5 O-02                        [Not Started]
 │   ├── 3.6 O-03b                      [Not Started]
@@ -115,3 +115,5 @@ Phase 3 完成前，必须满足：
 **2.3.4 Phase 3 → 3.1：P-01-R1 — Completed。** 审查结论已由用户确认，归档记录见 [p-01-r1-review.md](./p-01-r1-review.md)。
 
 **2.3.4 Phase 3 → 3.2：P-02 — Completed。** T07-01 的主要归属已由前序主题审查及 Phase 2 复核确认；本项核实为历史状态未同步，已按审查结论解决。归档记录见 [p-02-review.md](./p-02-review.md)。本次不启动后续工作项。
+
+**2.3.4 Phase 3 → 3.3：P-03 — Completed。** T01 的局部跨主题边界已由主题审查确认，主要外部边界已由 2.3.3 对应关系组核查；本项确认原 Pending 属于历史状态未同步。未新增 Finding 或 Decision，P-04、P-05 仍待逐项审查。归档记录见 [p-03-review.md](./p-03-review.md)。
