@@ -68,7 +68,7 @@ Phase 3 的目标是处理 Phase 2 五维复核中保留的既有待决事项及
 │   ├── 3.1 P-01-R1                     [Completed]
 │   ├── 3.2 P-02                        [Completed]
 │   ├── 3.3 P-03—P-05                  [Completed；P-03、P-04、P-05 均 Completed]
-│   ├── 3.4 Q-04、Q-06                 [In Progress；Q-04 Completed，Q-06 Not Started]
+│   ├── 3.4 Q-04、Q-06                 [Completed]
 │   ├── 3.5 O-02                        [Not Started]
 │   ├── 3.6 O-03b                      [Not Started]
 │   ├── 3.7 O-05                        [Not Started]
@@ -122,4 +122,6 @@ Phase 3 完成前，必须满足：
 
 **2.3.4 Phase 3 → 3.3：P-05 — Completed。** T07 的既有跨主题关系 R019、R020、R021、R023、R041 已按原范围核对；另补充核查 T04-08a、T07-02、T08-07a 三方边界，确认类型机制、错误传播行为与标准库接口的职责层次明确，未发现实质冲突、重复教学或交接缺口。P-05 标记为 Resolved，不新增 Finding 或 Decision；Candidate v0.2 整体仍为 Candidate。归档记录见 [p-05-review.md](./p-05-review.md)。
 
-**2.3.4 Phase 3 → 3.4：Q-04 — Completed。** 已校准 T06-04、T06-05、T07-03、T07-09a/b、T07-10、T08-15a、T11-13 的主要归属与交叉职责；明确 D02 语言语义、D07 编译器处理、D05.2 资源清理、D09 运行时/平台机制及 FFI 边界的分工，并明确 T07-09a/b 与 T08-15a 的 API 教学边界。未新增知识对象、Finding 或 Decision；Candidate v0.2 整体仍为 Candidate。归档记录见 [q-04-review.md](./q-04-review.md)。Q-06 尚未启动。
+**2.3.4 Phase 3 → 3.4：Q-04 — Completed。** 已校准 T06-04、T06-05、T07-03、T07-09a/b、T07-10、T08-15a、T11-13 的主要归属与交叉职责；明确 D02 语言语义、D07 编译器处理、D05.2 资源清理、D09 运行时/平台机制及 FFI 边界的分工，并明确 T07-09a/b 与 T08-15a 的 API 教学边界。未新增知识对象、Finding 或 Decision；Candidate v0.2 整体仍为 Candidate。归档记录见 [q-04-review.md](./q-04-review.md)。
+
+**2.3.4 Phase 3 → 3.4：Q-06 — Completed。** 已按用户确认的 L1—L4 映射口径横向核查 T01—T16 的知识对象粒度，确认现有 L2/L3 结构暂不需要调整；T08-12a 暂时保留并留待教学设计验证；T14 最终独立知识对象数量更正为 19（13 个保留对象 + 6 个拆分子对象）。未新增知识对象、Finding 或 Decision；Candidate v0.2 整体仍为 Candidate。审查记录见 [q-06-review.md](./q-06-review.md)。
