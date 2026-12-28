@@ -1,6 +1,6 @@
 # 2.3.4 Phase 3：Finding 与待决事项处理工作计划
 
-> 状态：**Accepted（计划已由用户确认并授权归档；执行尚未启动）**
+> 状态：**Accepted（计划已归档；Phase 3 执行中）**
 >
 > 计划确认日期：2026-12-28
 >
@@ -64,8 +64,8 @@ Phase 3 的目标是处理 Phase 2 五维复核中保留的既有待决事项及
 ├── Phase 0：启动与基线固定             [Completed]
 ├── Phase 1：审查资料与历史结论核对     [Completed]
 ├── Phase 2：五个维度的全局复核         [Completed，已归档]
-├── Phase 3：Finding 与待决事项处理     [Not Started]
-│   ├── 3.1 P-01-R1                     [Not Started]
+├── Phase 3：Finding 与待决事项处理     [In Progress]
+│   ├── 3.1 P-01-R1                     [Completed]
 │   ├── 3.2 P-02                        [Not Started]
 │   ├── 3.3 P-03—P-05                  [Not Started]
 │   ├── 3.4 Q-04、Q-06                 [Not Started]
@@ -110,6 +110,8 @@ Phase 3 完成前，必须满足：
 
 ## 8. 当前状态与下一步
 
-**计划状态：Accepted。执行状态：Not Started。**
+**计划状态：Accepted。Phase 3 执行状态：In Progress。**
 
-下一项工作为 **3.1：P-01-R1**。启动后先恢复 Unwind/Abort 专业运行机制及系统讲解归属的原始证据，再向用户呈现事实和判断；在该项审查结论确认前，不进入 3.2。
+**2.3.4 Phase 3 → 3.1：P-01-R1 — Completed。** 审查结论已由用户确认，归档记录见 [p-01-r1-review.md](./p-01-r1-review.md)。
+
+**2.3.4 Phase 3 → 3.2：P-02 — Not Started。** 本次归档不启动 3.2；后续须等待用户另行指示。
