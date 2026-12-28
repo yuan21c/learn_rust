@@ -72,7 +72,7 @@ Phase 3 的目标是处理 Phase 2 五维复核中保留的既有待决事项及
 │   ├── 3.5 O-02                        [Completed]
 │   ├── 3.6 O-03b                      [Completed]
 │   ├── 3.7 O-05                        [Completed]
-│   ├── 3.8 O-07                        [Not Started]
+│   ├── 3.8 O-07                        [Completed]
 │   ├── 3.9 O-08                        [Not Started]
 │   ├── 3.10 O-09                       [Not Started]
 │   ├── 3.11 O-10                       [Not Started]
@@ -112,7 +112,7 @@ Phase 3 完成前，必须满足：
 
 **计划状态：Accepted。Phase 3 执行状态：In Progress。**
 
-**当前进度：2.3.4 Phase 3 → 3.7：O-05 已完成并归档。下一项按既定顺序为 2.3.4 Phase 3 → 3.8：O-07；本次归档不启动该项。**
+**当前进度：2.3.4 Phase 3 → 3.8：O-07 已完成并归档。下一项按既定顺序为 2.3.4 Phase 3 → 3.9：O-08；本次归档不启动该项。**
 
 **2.3.4 Phase 3 → 3.1：P-01-R1 — Completed。** 审查结论已由用户确认，归档记录见 [p-01-r1-review.md](./p-01-r1-review.md)。
 
@@ -133,3 +133,6 @@ Phase 3 完成前，必须满足：
 **2.3.4 Phase 3 → 3.6：O-03b — Completed。** 已确认 T09-13（D06）负责异步 I/O 执行模型及 I/O 事件与 Future 唤醒的衔接；D09 负责底层 OS I/O 机制与系统接口；D08 负责标准库 I/O 与网络接口；T16-04 负责网络协议与 Client/Server 应用；T16-07 负责具体 Runtime 的实现与集成。O-03b 通过补充既有职责关系解决，不调整知识对象结构或主要归属，不新增知识对象、正式 Finding 或 Decision；R044 保留原有 `Consistent` 结论。归档记录见 [o-03b-review.md](./o-03b-review.md)。
 
 **2.3.4 Phase 3 → 3.7：O-05 — Completed。** 已确认 T11-10b（D09）负责 FFI 场景下 ABI、符号、链接边界及动态链接依赖的系统讲解；D07 提供编译器处理及链接机制的专业解释；D01 负责 rustc、链接工具链及相关命令的操作、配置和使用；T11-11（D09）负责外部函数声明与调用；T10-10a、T10-10b 分别负责编译器诊断反馈机制和诊断分析实践。O-05 通过补充既有职责关系解决，不调整知识对象结构或主要归属，不新增知识对象、正式 Finding 或 Decision；R027、R028 保留原有 `Consistent` 结论。归档记录见 [o-05-review.md](./o-05-review.md)。
+
+
+**2.3.4 Phase 3 → 3.8：O-07 — Completed。** 已确认 T10-03（D07）负责三类过程宏的机制、用途及应用边界；T10-04（D07）负责 TokenStream、TokenTree、Span、语法解析与代码生成机制；D03 继续负责 Trait、泛型及类型系统语义。T10-03 的生成 Trait 实现案例衔接 T04-03a；T10-04 涉及类型约束、类型推断及 Trait Resolution 时衔接 T04-14。O-07 属于既有职责之间的教学交接表达不充分，通过明确引用既有知识对象解决；不调整主要归属、不新增知识对象、正式 Finding 或 Decision，R009 保留原有 Consistent 结论。归档记录见 [o-07-review.md](./o-07-review.md)。
