@@ -190,7 +190,7 @@ ID 在所属审查批次内唯一。跨批次引用时必须同时标明批次�
 - 48 条关系均作为有效跨主题关系成立：其中 46 条为 `Consistent`，R006、R021 为 `Not Applicable`。
 - P-01-R1（Unwind/Abort 专业运行机制及系统讲解归属）已于 2026-12-28 完成审查并经用户确认，职责分层结论见 [p-01-r1-review.md](./p-01-r1-review.md)；该项不再保持待讨论状态。此项确认不代表已建立正式 Finding 或 Decision，相关编号与生命周期状态留待 Phase 3 汇总。
 - **2.3.4 Phase 3 → 3.2：P-02** 已于 2026-12-28 完成审查并经用户确认；确认 T07-01 的主要归属为 D08，原 Pending 属于历史状态未同步。归档记录见 [p-02-review.md](./p-02-review.md)。本项未新增正式 Finding 或 Decision，Candidate v0.2 整体仍为 Candidate。
-- Phase 3 中 P-03 已完成并归档；P-04、P-05、Q-04、Q-06 及后续关系候选仍按计划待处理。P-03 的判断与证据见 [p-03-review.md](./p-03-review.md)。
+- Phase 3 中 P-03、P-04 已完成并归档；P-05、Q-04、Q-06 及后续关系候选仍按计划待处理。P-03、P-04 的判断与证据分别见 [p-03-review.md](./p-03-review.md) 和 [p-04-review.md](./p-04-review.md)。
 - 2.4 全局反向覆盖验证、2.5 知识依赖与教学深度整理、2.6 Design Readiness 或 2.7 Formal Acceptance 已经启动或完成。
 
 实际审查覆盖状态以 `review-coverage.md` 为准；已完成关系的逐条结论、映射来源限制及待决事项见 `relationship-review.md`。
