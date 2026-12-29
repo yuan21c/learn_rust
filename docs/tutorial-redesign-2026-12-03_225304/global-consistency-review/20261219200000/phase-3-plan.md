@@ -60,7 +60,7 @@ Phase 3 的目标是处理 Phase 2 五维复核中保留的既有待决事项及
 ## 5. 阶段进度树
 
  ```text
-2.3.4 全局一致性复核 [In Progress]
+2.3.4 全局一致性复核 [Completed]
 ├── Phase 0：启动与基线固定             [Completed]
 ├── Phase 1：审查资料与历史结论核对     [Completed]
 ├── Phase 2：五个维度的全局复核         [Completed，已归档]
@@ -80,7 +80,7 @@ Phase 3 的目标是处理 Phase 2 五维复核中保留的既有待决事项及
 │   ├── 3.13 O-12                       [Completed]
 │   └── 3.14 Finding / Decision / Pending 汇总 [Completed]
 ├── Phase 4：复核结论整理与完成判定     [Completed，已归档]
-└── Phase 5：归档与状态同步             [In Progress]
+└── Phase 5：归档与状态同步             [Completed，已归档]
 ```
 
 各子项状态只反映已完成并有证据支持的工作。每完成一项并经用户确认后，应及时更新进度台账；未开始的事项保持 `Not Started`，不得提前标记为 In Progress 或 Completed。
@@ -114,7 +114,7 @@ Phase 3 完成前，必须满足：
 
 **2.3.4 Phase 3 → 3.13：O-12 — Completed。** 已明确 D03 / T04-07 负责 Auto Trait、Send/Sync 的类型系统语义与自动推导规则，D03 / T04-11b 负责 PhantomData 等类型级标记关系，D06 / T09-04 负责并发应用，D07 负责编译器执行机制。O-12 标记 Resolved，不调整主要归属、不新增知识对象、正式 Finding 或 Decision，保留 R039 原有结论。归档记录见 [o-12-review.md](./o-12-review.md)。
 
-## 8. 当前状态与下一步
+## 8. Phase 3 状态与后续阶段
 
 **计划状态：Accepted。Phase 3 执行状态：Completed。**
 
@@ -138,7 +138,7 @@ Phase 3 完成前，必须满足：
 
 **Phase 4「复核结论整理与完成判定」—— Completed。** 已完成五项核验并独立归档；最终判定为实质性审查已完成，待 Phase 5 归档与状态同步后正式关闭 2.3.4。详见 [phase-4-plan.md](./phase-4-plan.md) 与 [phase-4-review.md](./phase-4-review.md)。
 
-**当前阶段：Phase 5「归档与状态同步」—— In Progress。** 本计划仅记录 Phase 3 的执行结果与后续阶段状态；Phase 5 的具体工作、文件范围和执行状态以 Phase 5 工作计划及后续归档记录为准。
+**Phase 5「归档与状态同步」—— Completed。** Phase 5.1—5.5 已全部完成并归档；2.3.4 全局一致性复核整体状态为 `Completed`。最终核验报告见 [phase-5-review.md](./phase-5-review.md)。
 
 Phase 3 正式汇总：
 - 正式 Finding：1 项，GCR-F001，审查结论为 `Adjustment Required`，生命周期状态为 `Resolved`。
