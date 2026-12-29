@@ -6,7 +6,7 @@
 
 本清单用于确定审查范围和追踪审查对象，不代表其中的候选关系已经得到验证，也不代表相关知识边界已经形成最终结论。
 
-当前状态：**2.3.1、2.3.2、2.3.3 均已完成；D01—D10、279/279 个知识对象及 48/48 条独立候选关系均已完成对应范围的审查。GCR-G01—GCR-G12 全部完成，相关归档 PR #30—#37 均已合并。2.3.4 全局一致性复核正在进行：Phase 0—Phase 2 已完成并归档；Phase 3 正在执行，**2.3.4 Phase 3 → 3.1：P-01-R1、2.3.4 Phase 3 → 3.2：P-02、2.3.4 Phase 3 → 3.3：P-03—P-05，以及 2.3.4 Phase 3 → 3.4：Q-04、Q-06 均已完成并归档**；O-02、O-03b、O-05 已完成并归档；O-07—O-12 及 Finding / Decision / Pending 汇总尚未完成。**
+当前状态：**2.3.1、2.3.2、2.3.3 均已完成；D01—D10、279/279 个知识对象及 48/48 条独立候选关系均已完成对应范围的审查。GCR-G01—GCR-G12 全部完成，相关归档 PR #30—#37 均已合并。2.3.4 全局一致性复核：Phase 0—Phase 4 已完成，Phase 5 归档与状态同步正在执行；Phase 3 的 3.1—3.14 全部完成并已归档。**
 
 Phase 2 五维复核结论及用户确认见 [phase-2-review.md](./phase-2-review.md)。五维审查均已完成记录，但其中 Pending Discussion 和 Adjustment Required 项仍须按后续阶段处理；不得据此将 2.3.4 标记为 Completed。
 
@@ -186,12 +186,12 @@ ID 在所属审查批次内唯一。跨批次引用时必须同时标明批次�
 
 本清单记录前三层审查已经完成的范围，但不代表：
 
-- 第四层全局一致性复核已启动；Phase 2 五维复核已完成，Phase 3 正在执行（P-01-R1、P-02、P-03—P-05、Q-04、Q-06、O-02、O-03b、O-05 已完成；O-07—O-12 及 Finding / Decision / Pending 汇总尚未完成），Phase 4—Phase 5 尚未执行，第四层整体仍为 In Progress。
+- 第四层全局一致性复核（2.3.4）：Phase 0—Phase 4 均已完成；Phase 5 归档与状态同步正在执行。Phase 3 的 3.1—3.14 已全部完成，正式汇总为 GCR-F001（Resolved）、GCR-D001（Confirmed）及三项本批次后续 Pending；九项 O 类关系完整性候选全部 Resolved。Phase 4 的最终完成判定见 [phase-4-review.md](./phase-4-review.md)。
 - 48 条关系均作为有效跨主题关系成立：其中 46 条为 `Consistent`，R006、R021 为 `Not Applicable`。
 - P-01-R1（Unwind/Abort 专业运行机制及系统讲解归属）已于 2026-12-28 完成审查并经用户确认，职责分层结论见 [p-01-r1-review.md](./p-01-r1-review.md)；该项不再保持待讨论状态。此项确认不代表已建立正式 Finding 或 Decision，相关编号与生命周期状态留待 Phase 3 汇总。
 - **2.3.4 Phase 3 → 3.2：P-02** 已于 2026-12-28 完成审查并经用户确认；确认 T07-01 的主要归属为 D08，原 Pending 属于历史状态未同步。归档记录见 [p-02-review.md](./p-02-review.md)。本项未新增正式 Finding 或 Decision，Candidate v0.2 整体仍为 Candidate。
 - **2.3.4 Phase 3 → 3.7：O-05** 已于 2026-12-29 完成审查并经用户确认；确认 T11-10b 保持 D09 主要归属，D07 负责编译器处理及链接机制的专业解释，D01 负责工具链操作与配置，T11-11 负责外部函数声明与调用，T10-10a/b 分别负责诊断反馈机制与诊断分析实践。O-05 通过补充既有职责关系解决，不新增正式 Finding、Decision 或知识对象；R027、R028 保留原有结论。归档记录见 [o-05-review.md](./o-05-review.md)。
-- Phase 3 中 P-01-R1、P-02、P-03、P-04、P-05、Q-04、Q-06、O-02、O-03b、O-05 已完成并归档；O-07—O-12 及 Finding / Decision / Pending 汇总仍待处理。P-03、P-04、P-05 的判断与证据分别见 [p-03-review.md](./p-03-review.md)、[p-04-review.md](./p-04-review.md) 和 [p-05-review.md](./p-05-review.md)；Q-04、Q-06 证据分别见 [q-04-review.md](./q-04-review.md) 和 [q-06-review.md](./q-06-review.md)；O-02 的职责交接结论见 [o-02-review.md](./o-02-review.md)；O-03b 的异步 I/O 职责边界结论见 [o-03b-review.md](./o-03b-review.md)。
-- 2.4 全局反向覆盖验证、2.5 知识依赖与教学深度整理、2.6 Design Readiness 或 2.7 Formal Acceptance 已经启动或完成。
+- Phase 3 的 P-01-R1、P-02、P-03—P-05、Q-04、Q-06、O-02、O-03b、O-05、O-07—O-12 及 3.14 汇总均已完成并归档；
+- 2.4 全局反向覆盖验证、2.5 知识依赖与教学深度整理、2.6 Design Readiness 和 2.7 Formal Acceptance 均尚未启动。
 
 实际审查覆盖状态以 `review-coverage.md` 为准；已完成关系的逐条结论、映射来源限制及待决事项见 `relationship-review.md`。
