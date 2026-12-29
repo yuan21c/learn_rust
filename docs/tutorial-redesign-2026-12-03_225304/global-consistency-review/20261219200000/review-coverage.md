@@ -4,7 +4,7 @@
 
 本文追踪本批次全局一致性审查的实际执行情况。
 
-当前状态：**第一层领域职责边界、第二层知识对象归属和第三层跨主题关系审查均已完成；GCR-G01—GCR-G12 已完成（48/48 条关系），相关归档 PR #30—#37 均已合并。**
+当前状态：**第一层领域职责边界、第二层知识对象归属和第三层跨主题关系审查均已完成；GCR-G01—GCR-G12 已完成（48/48 条关系），相关归档 PR #30—#37 均已合并。第四层 2.3.4 Phase 0—Phase 4 已完成，Phase 5 归档与状态同步正在执行。**
 
 各审查层次和审查组分别维护状态。只有完成对应范围的检查并记录审查结论后，才能标记为 `Reviewed`。
 
@@ -36,7 +36,7 @@
 
 第一层、第二层和第四层属于全局范围审查，可以分批呈现进度，但不因此建立额外的正式审查组。
 
-第四层当前已完成 Phase 2「五个维度的全局复核」，但 2.3.4 整体仍在进行中。五维结论及依据见 [phase-2-review.md](./phase-2-review.md)。Phase 3「Finding 与待决事项处理」尚未开始，因此第四层总体仍为 In Review。
+第四层 2.3.4 的 Phase 2「五个维度的全局复核」、Phase 3「Finding 与待决事项处理」及 Phase 4「复核结论整理与完成判定」均已完成。Phase 3 的 3.1—3.14 全部完成，正式形成 GCR-F001（Resolved）、GCR-D001（Confirmed）和三项本批次后续 Pending；九项 O 类关系完整性候选全部 Resolved。Phase 4 已确认实质性审查完成，当前仅剩 Phase 5 归档与状态同步。五维结论见 [phase-2-review.md](./phase-2-review.md)，Phase 3 汇总见 [findings.md](./findings.md) 与 [decisions-and-pending.md](./decisions-and-pending.md)，Phase 4 完成判定见 [phase-4-review.md](./phase-4-review.md)。
 
 第三层按照 `review-inventory.md` 中确定的审查组逐组执行。
 
@@ -141,10 +141,10 @@ Finding 的处理进度与审查覆盖率分开统计。
 | 已完成审查组 | 12 |
 | 进行中审查组 | 0 |
 | 尚未审查组 | 0 |
-| 已确认 Finding | 0 |
-| 已解决 Finding | 0 |
+| 已确认 Finding | 1 |
+| 已解决 Finding | 1 |
 
-说明：领域职责边界、知识对象归属和第三层跨主题关系审查均已完成；第三层已完成 48/48 条关系、12/12 个关系组，相关归档 PR #30—#37 均已合并，2.3.3 已完成。逐条结论见 [relationship-review.md](./relationship-review.md)，2.3.2 的详细结论见 [object-ownership.md](./object-ownership.md)。
+说明：第一至第三层审查均已完成；第四层 2.3.4 的 Phase 0—Phase 4 已完成，Phase 5 归档与状态同步正在执行。Phase 3 正式 Finding 为 1 项（GCR-F001，Resolved），正式 Decision 为 1 项（GCR-D001，Confirmed），本批次后续 Pending 为 3 项；九项 O 类候选全部 Resolved。逐条关系结论见 [relationship-review.md](./relationship-review.md)，2.3.2 详细结论见 [object-ownership.md](./object-ownership.md)，阶段完成判定见 [phase-4-review.md](./phase-4-review.md)。
 
 ## 8. 进度更新规则
 
