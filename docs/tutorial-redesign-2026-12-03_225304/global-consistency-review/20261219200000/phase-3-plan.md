@@ -75,9 +75,9 @@ Phase 3 的目标是处理 Phase 2 五维复核中保留的既有待决事项及
 │   ├── 3.8 O-07                        [Completed]
 │   ├── 3.9 O-08                        [Completed]
 │   ├── 3.10 O-09                       [Completed]
-│   ├── 3.11 O-10                       [Not Started]
-│   ├── 3.12 O-11                       [Not Started]
-│   ├── 3.13 O-12                       [Not Started]
+│   ├── 3.11 O-10                       [Completed]
+│   ├── 3.12 O-11                       [Completed]
+│   ├── 3.13 O-12                       [Completed]
 │   └── 3.14 Finding / Decision / Pending 汇总 [Not Started]
 ├── Phase 4：复核结论整理与完成判定     [Not Started]
 └── Phase 5：归档与状态同步             [Not Started]
@@ -108,11 +108,17 @@ Phase 3 完成前，必须满足：
 - 不擅自合并 PR。所有 PR 标题、描述和提交说明使用中文。
 - 如发现计划范围之外且可能影响当前判断的问题，应记录证据并暂停相关扩展，向用户说明后再决定。
 
+**2.3.4 Phase 3 → 3.11：O-10 — Completed。** 已确认 T12-11b 负责质量标准、测试有效性证据及门禁判定，T15-01 负责 CI 自动执行；既有主题审查已充分明确职责边界。O-10 标记 Resolved，不新增关系记录、知识对象、正式 Finding 或 Decision，不改变 R014 原有结论。归档记录见 [o-10-review.md](./o-10-review.md)。
+
+**2.3.4 Phase 3 → 3.12：O-11 — Completed。** 已明确 T12 通用测试策略与 T14-03a Benchmark 测量、T14-03b Profiling 分析、T14-05 性能评价、T14-06 性能回归验证之间的职责分层。O-11 标记 Resolved，不调整主要归属、不新增知识对象、正式 Finding 或 Decision，保留 R050 原有结论。归档记录见 [o-11-review.md](./o-11-review.md)。
+
+**2.3.4 Phase 3 → 3.13：O-12 — Completed。** 已明确 D03 / T04-07 负责 Auto Trait、Send/Sync 的类型系统语义与自动推导规则，D03 / T04-11b 负责 PhantomData 等类型级标记关系，D06 / T09-04 负责并发应用，D07 负责编译器执行机制。O-12 标记 Resolved，不调整主要归属、不新增知识对象、正式 Finding 或 Decision，保留 R039 原有结论。归档记录见 [o-12-review.md](./o-12-review.md)。
+
 ## 8. 当前状态与下一步
 
 **计划状态：Accepted。Phase 3 执行状态：In Progress。**
 
-**当前进度：2.3.4 Phase 3 → 3.10：O-09 已完成并归档。下一项按既定顺序为 2.3.4 Phase 3 → 3.11：O-10；本次归档不启动该项。**
+**当前进度：2.3.4 Phase 3 → 3.13：O-12 已完成并归档。3.11 O-10、3.12 O-11、3.13 O-12 均已完成；下一项为 3.14 Finding / Decision / Pending 汇总，当前仍为 Not Started，本次归档不启动该项。**
 
 **2.3.4 Phase 3 → 3.1：P-01-R1 — Completed。** 审查结论已由用户确认，归档记录见 [p-01-r1-review.md](./p-01-r1-review.md)。
 

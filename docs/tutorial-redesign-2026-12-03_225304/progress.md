@@ -10,11 +10,11 @@
 
 **阶段 2：全局知识体系设计 — In Progress**
 
-当前重点：T01—T16 全部主题内部审查已完成；2.3.1、2.3.2、2.3.3 均已完成；2.3.4 Phase 0—Phase 2 已完成并归档；Phase 3 工作计划已归档，**2.3.4 Phase 3 → 3.1：P-01-R1**、**2.3.4 Phase 3 → 3.2：P-02**、**2.3.4 Phase 3 → 3.3：P-03—P-05**、**2.3.4 Phase 3 → 3.4：Q-04、Q-06**，以及 **2.3.4 Phase 3 → 3.5：O-02**、**2.3.4 Phase 3 → 3.6：O-03b**、**2.3.4 Phase 3 → 3.7：O-05**、**2.3.4 Phase 3 → 3.8：O-07**、**2.3.4 Phase 3 → 3.9：O-08**、**2.3.4 Phase 3 → 3.10：O-09** 均已完成并归档；O-10—O-12 及 Finding / Decision / Pending 汇总仍待处理。
+当前重点：T01—T16 全部主题内部审查已完成；2.3.1、2.3.2、2.3.3 均已完成；2.3.4 Phase 0—Phase 2 已完成并归档；Phase 3 工作计划已归档，**2.3.4 Phase 3 → 3.1：P-01-R1**、**2.3.4 Phase 3 → 3.2：P-02**、**2.3.4 Phase 3 → 3.3：P-03—P-05**、**2.3.4 Phase 3 → 3.4：Q-04、Q-06**，以及 **2.3.4 Phase 3 → 3.5：O-02**、**2.3.4 Phase 3 → 3.6：O-03b**、**2.3.4 Phase 3 → 3.7：O-05**、**2.3.4 Phase 3 → 3.8：O-07**、**2.3.4 Phase 3 → 3.9：O-08**、**2.3.4 Phase 3 → 3.10：O-09** 均已完成并归档；仅 3.14 Finding / Decision / Pending 汇总仍待处理。
 
 ### 1.2 当前工作重点
 
-1. 继续推进 2.3.4 Phase 3「Finding 与待决事项处理」；3.1 P-01-R1、3.2 P-02、3.3 P-03—P-05、3.4 Q-04 与 Q-06、3.5 O-02、3.6 O-03b、3.7 O-05、3.8 O-07、3.9 O-08、3.10 O-09 均已完成并归档；O-10—O-12 及 Finding / Decision / Pending 汇总仍待处理。
+1. 继续推进 2.3.4 Phase 3「Finding 与待决事项处理」；3.1 P-01-R1、3.2 P-02、3.3 P-03—P-05、3.4 Q-04 与 Q-06、3.5 O-02、3.6 O-03b、3.7 O-05、3.8 O-07、3.9 O-08、3.10 O-09 均已完成并归档；仅 3.14 Finding / Decision / Pending 汇总仍待处理。
 2. 完成全局反向覆盖验证。
 3. 整理全局知识依赖和教学深度。
 4. 分别评估 Design Readiness 和 Formal Acceptance。
@@ -262,10 +262,10 @@ T01、T04 已在前序工作中完成。此顺序是主题内部审查顺序，�
 │       │   ├── 3.7 O-05 [Completed]
 │       │   ├── 3.8 O-07 [Completed]
 │       │   ├── 3.9 O-08 [Completed]
-│       │   ├── 3.10 O-09 [Not Started]
-│       │   ├── 3.11 O-10 [Not Started]
-│       │   ├── 3.12 O-11 [Not Started]
-│       │   ├── 3.13 O-12 [Not Started]
+│       │   ├── 3.10 O-09 [Completed]
+│       │   ├── 3.11 O-10 [Completed]
+│       │   ├── 3.12 O-11 [Completed]
+│       │   ├── 3.13 O-12 [Completed]
 │       │   └── 3.14 Finding / Decision / Pending 汇总 [Not Started]
 │       ├── Phase 4：复核结论整理与完成判定 [Not Started]
 │       └── Phase 5：归档与状态同步 [Not Started]
@@ -302,7 +302,7 @@ T01、T04 已在前序工作中完成。此顺序是主题内部审查顺序，�
 
 - 2.3.2 已完成；固定源知识基线为 `ebf05f239082ecbf6f14dbaf394c10d774a19a8e`。
 - 2.3.3 已完成并归档：48 条独立候选关系分属 12 个关系组，GCR-G01—GCR-G12 均已完成（48/48）；对应归档 PR #30—#37 均已合并，2.3.3 状态为 Completed。下一步开展 2.3.4。逐条结论见 [relationship-review.md](./global-consistency-review/20261219200000/relationship-review.md)。
-- 2.3.4 Phase 0—Phase 2 已完成并归档；Phase 3 正在执行，当前 O-07、O-08 已完成，O-09—O-12 及 Finding / Decision / Pending 汇总仍待处理；Phase 4—Phase 5 尚未开始。
+- 2.3.4 Phase 0—Phase 2 已完成并归档；Phase 3 正在执行，3.1—3.13 均已完成并归档；下一项为 3.14 Finding / Decision / Pending 汇总，仍为 Not Started；Phase 4—Phase 5 尚未开始。
 - 2.4 全局反向覆盖验证、2.5 知识依赖与教学深度整理、2.6 Design Readiness 和 2.7 Formal Acceptance 均未完成。
 
 ## 4. 已完成主题审查及 GitHub 记录
@@ -580,6 +580,9 @@ G-01—G-18、DEC-012—DEC-026、DEC-C02—DEC-C08 中已经确认的内容，�
 | 2026-12-18 | T15 归档与 GitHub 基线 | T15 审查记录、Candidate v0.2 的 T15 映射及进度台账已通过 PR #24 合并至 master；最近已合并归档基线更新为 `57f0a73d9cc452c60dcaf24d76648746c8960783`，T15 固定审查基线 `e69e8300e458b2c79f7645452d2e50dbdb03bfae` 保持不变 | [PR #24 已合并](https://github.com/yuan21c/learn_rust/pull/24)；[T15 审查记录](./t15-review-record.md) |
 | 2026-12-29 | 2.3.4 Phase 3 → 3.5：O-02 | 完成并确认并发测试与通用质量保障的职责交接：T09-08（D06）负责并发领域机制、特殊测试难点及竞态诊断；T12-07a（D10.2）负责并发测试策略、测试设计和质量保障实践；不新增知识对象、Finding 或 Decision | [O-02 审查记录](./global-consistency-review/20261219200000/o-02-review.md) |
 | 2026-12-29 | 2.3.4 Phase 3 → 3.10：O-09 审查与归档 | 完成并确认编译器诊断与通用质量保障诊断实践的职责交接：T10-10a 负责编译器诊断反馈机制，T10-10b 负责编译期诊断分析与问题定位；T12-09 负责一般开发调试和运行期问题定位；T12-05 负责编译失败测试与诊断验证；T12-08 负责交互式调试。最小复现和问题定位等通用方法按场景复用；不调整主要归属，不新增知识对象、正式 Finding 或 Decision，不推翻 R026、R045 原有结论 | [O-09 审查记录](./global-consistency-review/20261219200000/o-09-review.md)；[Phase 3 工作计划](./global-consistency-review/20261219200000/phase-3-plan.md) |
+| 2026-12-29 | 2.3.4 Phase 3 → 3.11：O-10 审查与归档 | 确认 T12-11b 定义质量标准、测试有效性证据和门禁判定，T15-01 负责 CI 自动执行；既有主题审查已明确边界。O-10 标记 Resolved，不新增关系记录、知识对象、正式 Finding 或 Decision，不改变 R014 原有结论 | [O-10 审查记录](./global-consistency-review/20261219200000/o-10-review.md)；T12、T15 主题审查记录 |
+| 2026-12-29 | 2.3.4 Phase 3 → 3.12：O-11 审查与归档 | 明确 T12 通用测试策略与 T14-03a Benchmark 测量、T14-03b Profiling 分析、T14-05 性能评价、T14-06 性能回归验证之间的职责分层。O-11 标记 Resolved，不调整主要归属、不新增知识对象、正式 Finding 或 Decision，保留 R050 原有结论 | [O-11 审查记录](./global-consistency-review/20261219200000/o-11-review.md)；T12、T14 主题审查记录；[relationship-review.md](./global-consistency-review/20261219200000/relationship-review.md) |
+| 2026-12-29 | 2.3.4 Phase 3 → 3.13：O-12 审查与归档 | 明确 D03 / T04-07 的 Auto Trait、Send/Sync 类型系统语义与自动推导，D03 / T04-11b 的类型级标记关系，D06 / T09-04 的并发应用，以及 D07 的编译器执行机制。O-12 标记 Resolved，不调整主要归属、不新增知识对象、正式 Finding 或 Decision，保留 R039 原有结论 | [O-12 审查记录](./global-consistency-review/20261219200000/o-12-review.md)；T04、T09 主题审查记录；[relationship-review.md](./global-consistency-review/20261219200000/relationship-review.md) |
 | 2026-12-18 | T14 归档与 GitHub 基线 | PR #23 已合并至 master；归档 T14 审查记录、Candidate v0.2 的 T14 映射及进度台账；最近已合并归档基线更新为 `e69e8300e458b2c79f7645452d2e50dbdb03bfae`，T14 固定审查基线 `3e9bd4ca10c5666f9e96e477d66865497725184f` 保持不变 | [PR #23 已合并](https://github.com/yuan21c/learn_rust/pull/23)；[T14 审查记录](./t14-review-record.md) |
 | 2026-12-18 | T14 三轮审查 | 完成并确认职责审查、知识粒度审查和主题内部一致性检查；16 个原始候选对象经三项拆分形成 19 个独立知识对象（原记录误写为 20，已由 2026-12-29 的 Q-06 复核更正）；T14 内部审查状态更新为 Completed，主题内部审查完成数更新为 14/16 | [T14 审查记录](./t14-review-record.md)；Candidate v0.2 的 T14 映射按审查结论更新；全局跨主题检查仍按 DEC-C07 延后 |
 | 2026-12-18 | T13 归档与 GitHub 基线 | PR #22 已合并至 master；归档审查记录、Candidate v0.2 的 T13 映射及进度台账；最近已合并归档基线更新为 `879dc82bf2c6e457ba1be354dfb209b908395916`，T13 固定审查基线 `7b4ff1ce90834ac849ec9672886cc6960376a6cc` 保持不变 | [PR #22 已合并](https://github.com/yuan21c/learn_rust/pull/22)；[T13 审查记录](./t13-review-record.md) |
@@ -615,3 +618,9 @@ G-01—G-18、DEC-012—DEC-026、DEC-C02—DEC-C08 中已经确认的内容，�
 **2.3.4 Phase 3 → 3.9：O-08 — Completed。** 已确认 T10-07 负责常量语言构造及语义，T10-08 负责 Const Evaluation 的编译期求值机制、过程、能力边界和限制；T02-02、T02-03、T02-07 分别负责常量基础语法、表达式基础语义及普通表达式求值行为；T04-05b（D03）负责常量泛型类型系统语义和参数约束，D07 负责编译期求值机制。O-08 属于既有职责之间的教学交接表达不够精确，通过明确区分常量语言规则与 Const Evaluation 机制解决；不调整主要归属、不新增知识对象、正式 Finding 或 Decision。归档记录见 [o-08-review.md](./global-consistency-review/20261219200000/o-08-review.md)。
 
 **2.3.4 Phase 3 → 3.10：O-09 — Completed。** 已确认 T10-10a 负责编译器诊断反馈机制，T10-10b 负责编译器诊断分析及编译期问题的最小复现与定位；T12-09 负责一般开发调试、日志辅助诊断及运行期问题的最小复现与定位；T12-05 负责编译失败测试与诊断行为验证；T12-08 负责交互式调试器及其基本使用。D03、D07、D10.2 的既有专业机制与通用质量保障职责保持不变。O-09 属于跨主题教学交接边界澄清，不调整主要归属、不新增知识对象、正式 Finding 或 Decision，也不推翻 R026、R045 的原有结论。归档记录见 [o-09-review.md](./global-consistency-review/20261219200000/o-09-review.md)。。
+
+**2.3.4 Phase 3 → 3.11：O-10 — Completed。** 已确认 T12-11b 负责质量标准、测试有效性证据及门禁判定，T15-01 负责 CI 自动执行；既有主题审查已充分明确职责边界。O-10 标记 Resolved，不新增关系记录、知识对象、正式 Finding 或 Decision，不改变 R014 原有结论。归档记录见 [o-10-review.md](./global-consistency-review/20261219200000/o-10-review.md)。
+
+**2.3.4 Phase 3 → 3.12：O-11 — Completed。** 已明确 T12 通用测试策略与 T14-03a Benchmark 测量、T14-03b Profiling 分析、T14-05 性能评价、T14-06 性能回归验证之间的职责分层。O-11 标记 Resolved，不调整主要归属、不新增知识对象、正式 Finding 或 Decision，保留 R050 原有结论。归档记录见 [o-11-review.md](./global-consistency-review/20261219200000/o-11-review.md)。
+
+**2.3.4 Phase 3 → 3.13：O-12 — Completed。** 已明确 D03 / T04-07 负责 Auto Trait、Send/Sync 的类型系统语义与自动推导规则，D03 / T04-11b 负责 PhantomData 等类型级标记关系，D06 / T09-04 负责并发应用，D07 负责编译器执行机制。O-12 标记 Resolved，不调整主要归属、不新增知识对象、正式 Finding 或 Decision，保留 R039 原有结论。归档记录见 [o-12-review.md](./global-consistency-review/20261219200000/o-12-review.md)。
