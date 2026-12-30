@@ -10,11 +10,11 @@
 
 **阶段 2：全局知识体系设计 — In Progress**
 
-当前重点：2.3.1—2.3.4 均已完成，2.3 全局跨主题一致性审查已正式关闭。本轮不进入 2.4 全局反向覆盖验证；阶段 2 后续工作暂不启动。
+当前重点：2.3.1—2.3.4 均已完成，2.3 全局跨主题一致性审查已正式关闭。2.4 全局反向覆盖验证已启动，当前待执行 2.4.1 启动基线与输入充分性核对。
 
 ### 1.2 当前工作重点
 
-当前无正在执行的阶段 2 工作项。2.4 全局反向覆盖验证、2.5 知识依赖与教学深度整理、2.6 Design Readiness 和 2.7 Formal Acceptance 均保持 Not Started；后续是否启动另行决定。
+当前正在执行阶段 2.4 全局反向覆盖验证的启动准备；执行计划已确认并归档，2.4.1 启动基线与输入充分性核对尚未开始。2.5 知识依赖与教学深度整理、2.6 Design Readiness 和 2.7 Formal Acceptance 均保持 Not Started。
 
 ### 1.3 当前 GitHub 基线
 
@@ -24,6 +24,7 @@
 | 本轮固定审查基线（全局跨主题检查） | 2d98ccf2e1ce0f64e3f1a293e7e5ee57797ec3bf |
 | 最近已合并归档（2.3.3 / PR #37） | b4766daecb3c3fcbe320f3fdbd20e79a8e2cdfcd |
 | 基线来源 | 2.3.3 GCR-G12 归档 PR #37 的合并提交 |
+| 2.4 全局反向覆盖验证固定启动基线 | `afcc3308835befda8b91168cc003b775f456fa30`（启动计划确认前的 master HEAD） |
 | 前一归档（T16 / PR #25） | 2d98ccf2e1ce0f64e3f1a293e7e5ee57797ec3bf |
 | 前一归档基线（T15 / PR #24） | `57f0a73d9cc452c60dcaf24d76648746c8960783` |
 | 更早归档基线（T14 / PR #23） | `e69e8300e458b2c79f7645452d2e50dbdb03bfae` |
@@ -189,7 +190,7 @@ T01、T04 已在前序工作中完成。此顺序是主题内部审查顺序，�
 | 全局跨主题职责边界检查 | Completed | 2.3.1、2.3.2、2.3.3 已完成；2.3.4 Phase 0—Phase 5 已完成并归档，整体正式关闭 |
 | 全局跨主题依赖一致性检查 | Not Started | 在知识对象归属和跨主题关系审查中逐步核实；尚未形成全局结论 |
 | 早期跨主题边界问题统一复核 | Not Started | 在全局跨主题检查中复核，不视为已完成 |
-| 全局反向覆盖验证 | Not Started | 在主题内部和全局一致性检查之后 |
+| 全局反向覆盖验证 | In Progress | 已确认执行计划并建立独立归档目录；当前待执行 2.4.1 |
 | 知识依赖与教学深度整理 | Not Started | 在知识对象和边界稳定后开展 |
 | Design Readiness 评估 | Not Started | 可按指定课程设计范围评估 |
 | Formal Acceptance 正式验收 | Not Started | 独立、系统地检查知识地图 |
@@ -270,7 +271,15 @@ T01、T04 已在前序工作中完成。此顺序是主题内部审查顺序，�
 │           ├── 5.3 Candidate 状态同步 [Completed]
 │           ├── 5.4 Phase 4 归档与项目进度同步 [Completed]
 │           └── 5.5 归档一致性与关闭验证 [Completed]
-├── 2.4 全局反向覆盖验证 [Not Started]
+├── 2.4 全局反向覆盖验证 [In Progress]
+│   ├── 执行计划制定与确认 [Completed，已归档]
+│   ├── 2.4.1 启动基线与输入充分性核对 [Not Started]
+│   ├── 2.4.2 能力目标反向追踪 [Not Started]
+│   ├── 2.4.3 典型工程任务覆盖验证 [Not Started]
+│   ├── 2.4.4 知识对象必要性与冗余检查 [Not Started]
+│   ├── 2.4.5 系统讲解责任与支撑知识检查 [Not Started]
+│   ├── 2.4.6 版本、Edition、MSRV 与平台约束检查 [Not Started]
+│   └── 2.4.7 汇总、交叉核验与审查结论 [Not Started]
 ├── 2.5 知识依赖与教学深度整理 [Not Started]
 ├── 2.6 Design Readiness 评估 [Not Started]
 └── 2.7 Formal Acceptance 正式验收 [Not Started]
@@ -303,8 +312,8 @@ T01、T04 已在前序工作中完成。此顺序是主题内部审查顺序，�
 
 - 2.3.2 已完成；固定源知识基线为 `ebf05f239082ecbf6f14dbaf394c10d774a19a8e`。
 - 2.3.3 已完成并归档：48 条独立候选关系分属 12 个关系组，GCR-G01—GCR-G12 均已完成（48/48）；对应归档 PR #30—#37 均已合并，2.3.3 状态为 Completed。随后完成 2.3.4 全局一致性复核，2.3 整体现已正式关闭。逐条结论见 [relationship-review.md](./global-consistency-review/20261219200000/relationship-review.md)。
-- 2.3.4 Phase 0—Phase 5 已全部完成并归档；Phase 5 的 5.1—5.5 均已完成，最终归档与一致性验证通过，2.3.4 已正式关闭。三项本批次后续 Pending 继续保留；2.4 全局反向覆盖验证尚未启动。
-- 2.4 全局反向覆盖验证、2.5 知识依赖与教学深度整理、2.6 Design Readiness 和 2.7 Formal Acceptance 均未完成。
+- 2.3.4 Phase 0—Phase 5 已全部完成并归档；Phase 5 的 5.1—5.5 均已完成，最终归档与一致性验证通过，2.3.4 已正式关闭。三项本批次后续 Pending 继续保留；T08 标准库覆盖验证等与反向覆盖直接相关的事项按 2.4 执行计划核查。
+- 2.4 全局反向覆盖验证已启动，执行计划已归档；2.4.1—2.4.7 尚待依次执行。2.5 知识依赖与教学深度整理、2.6 Design Readiness 和 2.7 Formal Acceptance 均未启动。
 
 ## 4. 已完成主题审查及 GitHub 记录
 
@@ -552,6 +561,7 @@ G-01—G-18、DEC-012—DEC-026、DEC-C02—DEC-C08 中已经确认的内容，�
 
 ## 9. 进度变更历史
 
+| 2026-12-30 | 2.4 全局反向覆盖验证启动与计划归档 | 用户确认 2.4 执行计划；建立独立归档目录并归档 review-plan.md；2.4 更新为 In Progress，计划制定标记 Completed，2.4.1—2.4.7 均保持 Not Started。固定启动基线为 `afcc3308835befda8b91168cc003b775f456fa30`；本次仅记录计划和状态，不表示已完成输入核对或任何覆盖结论 | [2.4 执行计划](./global-reverse-coverage/20261230160000/review-plan.md)；本次进度同步提交
 | 2026-12-30 | 2.3 全局跨主题一致性审查正式关闭 | 核对 2.3.1—2.3.4 均已完成并归档，将 2.3 父级状态更新为 Completed；同步修正当前工作重点、2.3.3 归档顺序说明及 2.3.4 Phase 4/5 的最终状态。2.4—2.7 均保持 Not Started，本次未启动 2.4 或其他后续工作 | 2.3.4 最终关闭报告 [phase-5-review.md](./global-consistency-review/20261219200000/phase-5-review.md)；本次进度同步提交 |
 | 2026-12-30 | 2.3.4 Phase 5 → 5.4：Phase 4 归档核验与项目进度同步 | 核验 Phase 4 工作计划与审查报告均已完整独立归档，4.1—4.5 全部 Completed；同步本进度台账，记录 Phase 4 已完成、Phase 5 的 5.1—5.4 已完成及 5.5 尚未启动。2.3.4 整体仍为 In Progress，2.4 保持 Not Started | [Phase 4 工作计划](./global-consistency-review/20261219200000/phase-4-plan.md)；[Phase 4 审查报告](./global-consistency-review/20261219200000/phase-4-review.md)；本次进度同步提交 |
 | 2026-12-30 | 2.3.4 Phase 3 → 3.14：Finding / Decision / Pending 汇总与归档 | 完成 Phase 3 正式 Finding、Decision 和后续 Pending 的统一核对：GCR-F001 状态为 Resolved，GCR-D001 状态为 Confirmed；保留 T08-12a 教学设计验证、D10.3 独立知识对象候选、T08 标准库覆盖验证三项后续 Pending；DEC-P01—DEC-P03 仅作为项目级待决事项引用，不计入本批次统计；九项 O 类关系完整性候选全部 Resolved。Phase 3 标记 Completed；当时 Phase 4 尚待启动 | [findings.md](./global-consistency-review/20261219200000/findings.md)；[decisions-and-pending.md](./global-consistency-review/20261219200000/decisions-and-pending.md)；[Phase 3 工作计划](./global-consistency-review/20261219200000/phase-3-plan.md)；本次归档提交 |
