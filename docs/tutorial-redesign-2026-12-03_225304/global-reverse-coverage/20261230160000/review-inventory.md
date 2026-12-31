@@ -1,9 +1,9 @@
 # 全局反向覆盖验证输入清单
 
-> 工作项：2.4.1—2.4.5  
+> 工作项：2.4.1—2.4.6  
 > 固定启动基线：`afcc3308835befda8b91168cc003b775f456fa30`  
 > 核对日期：2026-12-30  
-> 状态：2.4.1—2.4.5 均已完成并归档
+> 状态：2.4.1—2.4.6 均已完成并归档
 
 ## 1. 用途与使用边界
 
@@ -419,3 +419,79 @@ T16 专项路径集合仍由 DEC-P02 决定；Web 服务器仍属于历史材料
 - P02 确认 Web 服务器候选任务补充 T16-04 网络基础支撑映射。
 - 本工作项不新增、删除、合并或调整任何知识对象。
 - 完整教学深度、课程位置和专项路径选择留待后续工作处理；不提前执行 2.5，也不处理 DEC-P02。
+
+## 14. 2.4.6 版本、Edition、MSRV 与平台约束检查输入及结果
+
+### 14.1 检查范围与依据
+
+本工作项以固定启动基线 `afcc3308835befda8b91168cc003b775f456fa30` 为依据，核对新教程版本基准、Edition、MSRV、Stable/Nightly 边界、标准库 API 稳定版本、Target 与平台约束，以及 T16 生态依赖输入。检查材料包括项目原则、项目蓝图、知识地图、Candidate v0.2、全局知识盘点、T01、T08、T11、T15、T16 主题审查记录，以及固定基线中的 Cargo、工具链、README 和 CI 配置。关键知识地图、Candidate 和旧仓库配置在固定基线与本轮检查时的 master 中保持相同 Blob SHA，未发现输入因后续归档提交而改变。
+
+### 14.2 Rust 版本与 Edition
+
+| 维度 | 新教程基准 | 核查判断 |
+|---|---|---|
+| 开发工具链 | Rust 1.100 | 项目明确选择的固定基准；虽非 2027-01-01 时的最新稳定版本，但不构成项目内部冲突 |
+| 默认 Edition | 2024 | 与 Rust 1.100 基准兼容 |
+| Edition 2024 最低编译器版本 | Rust 1.85.0 | 满足 Edition 最低版本要求 |
+| 示例基准 | Rust 1.100 的语言与标准库能力 | 具体示例仍须结合实际语言特性、API 和依赖核对 |
+
+官方依据：Rust 1.100.0 于 2026-11-12 发布（<https://blog.rust-lang.org/2026/11/12/Rust-1.100.0/>）；Edition 2024 于 Rust 1.85.0 稳定（<https://blog.rust-lang.org/2025/02/20/Rust-1.85.0.html>）；Rust 发布记录见 <https://doc.rust-lang.org/releases.html>。
+
+旧教程仓库是独立的历史工程配置：Rust 1.75.0、Edition 2021、MSRV 1.75、Target `x86_64-unknown-linux-gnu`，CI 使用 `ubuntu-latest`。这些配置只描述旧教程仓库，不能替代新教程版本基准。
+
+**判断：** Rust 1.100、Edition 2024 和 Edition 2024 最低 Rust 1.85.0 的版本基准有效，未发现已证实的基准冲突。
+
+### 14.3 MSRV 与 Stable/Nightly
+
+项目规则要求每个独立示例或项目的 MSRV 同时满足 Edition 最低版本、实际语言特性的稳定版本、标准库 API 的稳定版本和外部依赖的最低版本要求。
+
+| API / 知识对象 | 官方版本信息 | 对 Rust 1.100 基准的影响 |
+|---|---|---|
+| `OnceLock` 基础 API | Rust 1.70 稳定 | 可使用 |
+| `OnceLock::wait` | Rust 1.86 稳定 | 可使用 |
+| `OnceLock::new_init`、`try_insert` | Nightly-only | 不属于默认 Stable 教学能力 |
+| `str::trim_prefix`、`trim_suffix` | Rust 1.100 稳定 | 可使用 |
+| `String::into_chars` | Rust 1.101 稳定 | 超出固定 Rust 1.100 基准 |
+
+官方 API 依据：<https://doc.rust-lang.org/std/sync/struct.OnceLock.html>、<https://doc.rust-lang.org/std/primitive.str.html>、<https://doc.rust-lang.org/releases.html>。
+
+不能仅为整个 T08 标记一个 MSRV；必须在具体 API 或独立示例层面核对。例如，`OnceLock` 基础 API 属于 Stable，并不意味着其所有方法都属于 Stable。Candidate v0.2 尚未为知识对象逐项填写稳定性和最低版本属性。未发现足以证明具体知识对象已经明确依赖 Nightly 的记录，但这不等于所有候选内容均已验证为 Stable。
+
+旧教程仓库 Stable 工具链与 Miri 配置之间另有历史配置旁注：Miri 官方使用说明要求 Nightly（<https://rust.googlesource.com/miri/>）。该问题属于旧仓库工具配置，不混入新教程 Rust 1.100 基准，也不在本工作项修改范围内。
+
+### 14.4 平台与 Target
+
+新教程尚未确定正式的平台支持范围。平台敏感知识对象包括：
+
+| 知识对象 | 主要约束 |
+|---|---|
+| T01-08b、T01-10a/b/c | 原生依赖、交叉编译、Target Triple、ABI、链接器 |
+| T08-11b、T08-11c、T08-15b/c | 进程环境、时间、进程和网络 API |
+| T08-13b | 原子类型及目标平台支持的原子位宽 |
+| T11-10、T11-14、T11-15、T11-16 | FFI、`no_std`、OS API 和平台差异 |
+| T16-13、T16-14 | WebAssembly、嵌入式及硬件接口 |
+
+原子类型需要结合目标平台核对；Rust 通过 `target_has_atomic` 表达目标支持的原子位宽，并非所有目标都支持所有原子操作（<https://doc.rust-lang.org/reference/conditional-compilation.html>）。Rust Target Tier 的支持承诺也存在区别：Tier 1 提供官方构建和测试，Tier 2 保证构建但不保证测试通过，Tier 3 不提供相同级别的支持保证（<https://doc.rust-lang.org/rustc/target-tier-policy.html>、<https://doc.rust-lang.org/rustc/platform-support.html>）。
+
+旧教程只配置 `x86_64-unknown-linux-gnu` 和 Ubuntu CI Runner，只能证明旧工程配置覆盖该环境，不能据此推导新教程的平台支持承诺。
+
+### 14.5 T16 生态依赖约束
+
+T16 设计区分稳定知识层与生态实例层，具体 Crate 和框架留待后续教学设计选取。当前没有足够依据为 T16 各对象逐项确定 Crate 版本、MSRV、支持 Target、Stable/Nightly 依赖及维护状态。这符合现阶段尚未确定专项路径和技术栈的边界；不应为了填满属性表而提前选定第三方库。
+
+### 14.6 待核实事项
+
+| 编号 | 待核实事项 | 性质 | 状态 |
+|---|---|---|---|
+| 2.4.6-P01 | 知识对象级 Stability、Edition、MSRV 和 API 最低版本尚未逐项填写 | 属性数据不完整 | Pending |
+| 2.4.6-P02 | 新教程正式 Target 与平台支持范围尚未确定 | 平台范围待决 | Pending |
+| 2.4.6-P03 | T16 具体生态实例尚未选定，无法核实 Crate MSRV 和平台支持 | 依赖输入待确定 | Pending |
+
+### 14.7 本工作项结论与边界
+
+- 新教程 Rust 1.100、Edition 2024 及 Edition 2024 最低 Rust 1.85.0 的版本基准已经明确，未发现已证实的冲突。
+- 项目已建立 Stability、Platform、Edition、Version/MSRV 等横向属性记录规则，并明确 Toolchain、Edition 和 MSRV 必须分别管理。
+- Candidate v0.2 尚未为知识对象逐项填充稳定性、最低版本及平台约束；具体标准库 API 存在不同稳定版本和 Nightly 状态，部分 API 还具有目标平台限制。
+- T16 生态实例尚未选定，正式平台支持范围也尚未确定，因此相关依赖约束暂时无法逐项验证。
+- 本轮未发现新教程固定版本基准本身存在已证实冲突，也没有足够证据判定知识地图存在版本或平台知识缺失。
+- 本工作项不修改知识地图，不调整 Rust 1.100 基准，不选择专项生态库，不提前进入 2.5。
