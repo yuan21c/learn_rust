@@ -10,11 +10,11 @@
 
 **阶段 2：全局知识体系设计 — In Progress**
 
-当前重点：2.3.1—2.3.4 均已完成，2.3 全局跨主题一致性审查已正式关闭。2.4 全局反向覆盖验证正在执行；执行计划及 2.4.1—2.4.6 均已完成并归档，下一项待执行工作为 2.4.7 汇总、交叉核验与审查结论。
+当前重点：2.3.1—2.3.4 均已完成，2.3 全局跨主题一致性审查已正式关闭；2.4 全局反向覆盖验证已完成并归档。2.5 知识依赖与教学深度整理、2.6 Design Readiness 和 2.7 Formal Acceptance 均保持 Not Started。
 
 ### 1.2 当前工作重点
 
-当前正在执行阶段 2.4 全局反向覆盖验证；执行计划及 2.4.1—2.4.6 均已完成归档，2.4.7 尚未开始。2.5 知识依赖与教学深度整理、2.6 Design Readiness 和 2.7 Formal Acceptance 均保持 Not Started。
+阶段 2.4 全局反向覆盖验证已完成并归档。2.5 知识依赖与教学深度整理、2.6 Design Readiness 和 2.7 Formal Acceptance 均保持 Not Started；本次不自动启动后续工作。
 
 ### 1.3 当前 GitHub 基线
 
@@ -271,7 +271,7 @@ T01、T04 已在前序工作中完成。此顺序是主题内部审查顺序，�
 │           ├── 5.3 Candidate 状态同步 [Completed]
 │           ├── 5.4 Phase 4 归档与项目进度同步 [Completed]
 │           └── 5.5 归档一致性与关闭验证 [Completed]
-├── 2.4 全局反向覆盖验证 [In Progress]
+├── 2.4 全局反向覆盖验证 [Completed，已归档]
 │   ├── 执行计划制定与确认 [Completed，已归档]
 │   ├── 2.4.1 启动基线与输入充分性核对 [Completed，已归档]
 │   ├── 2.4.2 能力目标反向追踪 [Completed，已归档]
@@ -279,7 +279,7 @@ T01、T04 已在前序工作中完成。此顺序是主题内部审查顺序，�
 │   ├── 2.4.4 知识对象必要性与冗余检查 [Completed，已归档]
 │   ├── 2.4.5 系统讲解责任与支撑知识检查 [Completed，已归档]
 │   ├── 2.4.6 版本、Edition、MSRV 与平台约束检查 [Completed，已归档]
-│   └── 2.4.7 汇总、交叉核验与审查结论 [Not Started]
+│   └── 2.4.7 汇总、交叉核验与审查结论 [Completed，已归档]
 ├── 2.5 知识依赖与教学深度整理 [Not Started]
 ├── 2.6 Design Readiness 评估 [Not Started]
 └── 2.7 Formal Acceptance 正式验收 [Not Started]
@@ -560,11 +560,12 @@ G-01—G-18、DEC-012—DEC-026、DEC-C02—DEC-C08 中已经确认的内容，�
 - 新的 Full Review 才能建立新的全量审查基线；Incremental Review 不重置该基线。
 
 ## 9. 进度变更历史
+| 2027-01-01 | 2.4.7 汇总、交叉核验与审查结论归档 | 完成前六项结论交叉核验，未发现足以推翻既有结论的证据冲突；区分 T08 标准库整体覆盖、工程任务 API 覆盖及对象级版本属性三类不同问题，保留 D10.3 等既有待决事项。2.4.7 与 2.4 整体更新为 Completed；阶段 2 继续 In Progress，2.5—2.7 保持 Not Started | [review-inventory.md](./global-reverse-coverage/20261230160000/review-inventory.md)；[review-report.md](./global-reverse-coverage/20261230160000/review-report.md)；本次进度同步提交 |
 | 2027-01-01 | 2.4.6 版本、Edition、MSRV 与平台约束检查归档 | 完成 Rust 1.100、Edition 2024、MSRV、Stable/Nightly、标准库 API 稳定版本、Target 与 T16 生态依赖约束核查；未发现已证实的版本基准冲突或知识地图版本/平台覆盖缺口。保留对象级属性数据、正式平台范围及 T16 生态实例三项 Pending；2.4.6 更新为 Completed，2.4.7 保持 Not Started | [review-inventory.md](./global-reverse-coverage/20261230160000/review-inventory.md)；[review-report.md](./global-reverse-coverage/20261230160000/review-report.md)；本次进度同步提交 |
 | 2027-01-01 | 2.4.5 系统讲解责任与支撑知识检查归档 | 确认候选主要系统讲解责任及计算机科学背景支撑映射；未发现已证实的系统讲解责任缺失或重复。保留 Unicode / UTF-8 最低必要背景知识讲解位置待明确，并在 Web 服务器候选任务映射中补充 T16-04；不新增、删除、合并或调整知识对象。2.4.5 更新为 Completed，2.4.6—2.4.7 保持 Not Started | [review-inventory.md](./global-reverse-coverage/20261230160000/review-inventory.md)；[review-report.md](./global-reverse-coverage/20261230160000/review-report.md)；本次进度同步提交 |
 | 2027-01-01 | 2.4.4 知识对象必要性与冗余检查归档 | 核查对象必要性、独立性、冗余性及粒度；未发现已证实的无明确用途对象或需要立即合并/删除的重复对象。既有职责边界和粒度处理继续有效；D10.3 与 DEC-P02 保留 Pending；2.4.4 更新为 Completed，2.4.5—2.4.7 保持 Not Started | [review-inventory.md](./global-reverse-coverage/20261230160000/review-inventory.md)；[review-report.md](./global-reverse-coverage/20261230160000/review-report.md)；本次进度同步提交 |
+| 2026-12-30 | 2.4.2 能力目标反向追踪归档 | 完成七类已确认培养能力与 Candidate v0.2 候选知识对象的反向追踪；均找到候选支撑路径，未发现已证实的能力目标覆盖缺口。保留能力模型及可观察学习成果输入不足、T08 标准库覆盖和 D10.3 等既有待办；2.4.2 更新为 Completed，后续工作项按当时计划保持未开始 | [review-inventory.md](./global-reverse-coverage/20261230160000/review-inventory.md)；[review-report.md](./global-reverse-coverage/20261230160000/review-report.md)；本次进度同步提交 |
 | 2026-12-30 | 2.4.3 典型工程任务覆盖验证归档 | 核查四个阶段项目、链表与 Web 服务器综合项目及四类可选高级项目；均找到 Candidate v0.2 候选知识支撑路径，未发现已证实的典型工程任务知识覆盖缺口。保留链表版本对应关系、Web 服务器生产级验收依据及标准库 API 覆盖三项 Pending；2.4.3 更新为 Completed，2.4.4—2.4.7 保持 Not Started | [review-inventory.md](./global-reverse-coverage/20261230160000/review-inventory.md)；[review-report.md](./global-reverse-coverage/20261230160000/review-report.md)；本次进度同步提交 |
-
 | 2026-12-30 | 2.4.1 启动基线与输入充分性核对归档 | 完成固定基线、能力目标、工程任务、知识对象、证据规则及版本/平台约束六个维度的输入核对；确认能力追踪仅以现有七类培养能力为入口，历史工程任务仅作为候选场景。归档输入清单与审查报告；2.4.1 更新为 Completed，2.4.2—2.4.7 保持 Not Started，2.4 整体保持 In Progress | [review-inventory.md](./global-reverse-coverage/20261230160000/review-inventory.md)；[review-report.md](./global-reverse-coverage/20261230160000/review-report.md)；本次进度同步提交 |
 | 2026-12-30 | 2.4 全局反向覆盖验证启动与计划归档 | 用户确认 2.4 执行计划；建立独立归档目录并归档 review-plan.md；2.4 更新为 In Progress，计划制定标记 Completed，2.4.1—2.4.7 均保持 Not Started。固定启动基线为 `afcc3308835befda8b91168cc003b775f456fa30`；本次仅记录计划和状态，不表示已完成输入核对或任何覆盖结论 | [2.4 执行计划](./global-reverse-coverage/20261230160000/review-plan.md)；本次进度同步提交
 | 2026-12-30 | 2.3 全局跨主题一致性审查正式关闭 | 核对 2.3.1—2.3.4 均已完成并归档，将 2.3 父级状态更新为 Completed；同步修正当前工作重点、2.3.3 归档顺序说明及 2.3.4 Phase 4/5 的最终状态。2.4—2.7 均保持 Not Started，本次未启动 2.4 或其他后续工作 | 2.3.4 最终关闭报告 [phase-5-review.md](./global-consistency-review/20261219200000/phase-5-review.md)；本次进度同步提交 |
