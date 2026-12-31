@@ -10,11 +10,11 @@
 
 **阶段 2：全局知识体系设计 — In Progress**
 
-当前重点：2.3.1—2.3.4 均已完成，2.3 全局跨主题一致性审查已正式关闭。2.4 全局反向覆盖验证正在执行；执行计划及 2.4.1—2.4.5 均已完成并归档，下一项待执行工作为 2.4.6 版本、Edition、MSRV 与平台约束检查。
+当前重点：2.3.1—2.3.4 均已完成，2.3 全局跨主题一致性审查已正式关闭。2.4 全局反向覆盖验证正在执行；执行计划及 2.4.1—2.4.6 均已完成并归档，下一项待执行工作为 2.4.7 汇总、交叉核验与审查结论。
 
 ### 1.2 当前工作重点
 
-当前正在执行阶段 2.4 全局反向覆盖验证；执行计划及 2.4.1—2.4.5 均已完成归档，2.4.6—2.4.7 尚未开始。2.5 知识依赖与教学深度整理、2.6 Design Readiness 和 2.7 Formal Acceptance 均保持 Not Started。
+当前正在执行阶段 2.4 全局反向覆盖验证；执行计划及 2.4.1—2.4.6 均已完成归档，2.4.7 尚未开始。2.5 知识依赖与教学深度整理、2.6 Design Readiness 和 2.7 Formal Acceptance 均保持 Not Started。
 
 ### 1.3 当前 GitHub 基线
 
@@ -278,7 +278,7 @@ T01、T04 已在前序工作中完成。此顺序是主题内部审查顺序，�
 │   ├── 2.4.3 典型工程任务覆盖验证 [Completed，已归档]
 │   ├── 2.4.4 知识对象必要性与冗余检查 [Completed，已归档]
 │   ├── 2.4.5 系统讲解责任与支撑知识检查 [Completed，已归档]
-│   ├── 2.4.6 版本、Edition、MSRV 与平台约束检查 [Not Started]
+│   ├── 2.4.6 版本、Edition、MSRV 与平台约束检查 [Completed，已归档]
 │   └── 2.4.7 汇总、交叉核验与审查结论 [Not Started]
 ├── 2.5 知识依赖与教学深度整理 [Not Started]
 ├── 2.6 Design Readiness 评估 [Not Started]
@@ -313,7 +313,7 @@ T01、T04 已在前序工作中完成。此顺序是主题内部审查顺序，�
 - 2.3.2 已完成；固定源知识基线为 `ebf05f239082ecbf6f14dbaf394c10d774a19a8e`。
 - 2.3.3 已完成并归档：48 条独立候选关系分属 12 个关系组，GCR-G01—GCR-G12 均已完成（48/48）；对应归档 PR #30—#37 均已合并，2.3.3 状态为 Completed。随后完成 2.3.4 全局一致性复核，2.3 整体现已正式关闭。逐条结论见 [relationship-review.md](./global-consistency-review/20261219200000/relationship-review.md)。
 - 2.3.4 Phase 0—Phase 5 已全部完成并归档；Phase 5 的 5.1—5.5 均已完成，最终归档与一致性验证通过，2.3.4 已正式关闭。三项本批次后续 Pending 继续保留；T08 标准库覆盖验证等与反向覆盖直接相关的事项按 2.4 执行计划核查。
-- 2.4 全局反向覆盖验证已启动；执行计划及 2.4.1—2.4.5 均已完成并归档，2.4.6—2.4.7 尚待执行。2.5 知识依赖与教学深度整理、2.6 Design Readiness 和 2.7 Formal Acceptance 均未启动。
+- 2.4 全局反向覆盖验证已启动；执行计划及 2.4.1—2.4.6 均已完成并归档，2.4.7 尚待执行。2.5 知识依赖与教学深度整理、2.6 Design Readiness 和 2.7 Formal Acceptance 均未启动。
 
 ## 4. 已完成主题审查及 GitHub 记录
 
@@ -560,7 +560,7 @@ G-01—G-18、DEC-012—DEC-026、DEC-C02—DEC-C08 中已经确认的内容，�
 - 新的 Full Review 才能建立新的全量审查基线；Incremental Review 不重置该基线。
 
 ## 9. 进度变更历史
-| 2027-01-01 | 2.4.5 系统讲解责任与支撑知识检查归档 | 确认候选主要系统讲解责任及计算机科学背景支撑映射；未发现已证实的系统讲解责任缺失或重复。保留 Unicode / UTF-8 最低必要背景知识讲解位置待明确，并在 Web 服务器候选任务映射中补充 T16-04；不新增、删除、合并或调整知识对象。2.4.5 更新为 Completed，2.4.6—2.4.7 保持 Not Started | [review-inventory.md](./global-reverse-coverage/20261230160000/review-inventory.md)；[review-report.md](./global-reverse-coverage/20261230160000/review-report.md)；本次进度同步提交 |
+| 2027-01-01 | 2.4.6 版本、Edition、MSRV 与平台约束检查归档 | 完成 Rust 1.100、Edition 2024、MSRV、Stable/Nightly、标准库 API 稳定版本、Target 与 T16 生态依赖约束核查；未发现已证实的版本基准冲突或知识地图版本/平台覆盖缺口。保留对象级属性数据、正式平台范围及 T16 生态实例三项 Pending；2.4.6 更新为 Completed，2.4.7 保持 Not Started | [review-inventory.md](./global-reverse-coverage/20261230160000/review-inventory.md)；[review-report.md](./global-reverse-coverage/20261230160000/review-report.md)；本次进度同步提交 |\n| 2027-01-01 | 2.4.5 系统讲解责任与支撑知识检查归档 | 确认候选主要系统讲解责任及计算机科学背景支撑映射；未发现已证实的系统讲解责任缺失或重复。保留 Unicode / UTF-8 最低必要背景知识讲解位置待明确，并在 Web 服务器候选任务映射中补充 T16-04；不新增、删除、合并或调整知识对象。2.4.5 更新为 Completed，2.4.6—2.4.7 保持 Not Started | [review-inventory.md](./global-reverse-coverage/20261230160000/review-inventory.md)；[review-report.md](./global-reverse-coverage/20261230160000/review-report.md)；本次进度同步提交 |
 | 2027-01-01 | 2.4.4 知识对象必要性与冗余检查归档 | 核查对象必要性、独立性、冗余性及粒度；未发现已证实的无明确用途对象或需要立即合并/删除的重复对象。既有职责边界和粒度处理继续有效；D10.3 与 DEC-P02 保留 Pending；2.4.4 更新为 Completed，2.4.5—2.4.7 保持 Not Started | [review-inventory.md](./global-reverse-coverage/20261230160000/review-inventory.md)；[review-report.md](./global-reverse-coverage/20261230160000/review-report.md)；本次进度同步提交 |
 | 2026-12-30 | 2.4.3 典型工程任务覆盖验证归档 | 核查四个阶段项目、链表与 Web 服务器综合项目及四类可选高级项目；均找到 Candidate v0.2 候选知识支撑路径，未发现已证实的典型工程任务知识覆盖缺口。保留链表版本对应关系、Web 服务器生产级验收依据及标准库 API 覆盖三项 Pending；2.4.3 更新为 Completed，2.4.4—2.4.7 保持 Not Started | [review-inventory.md](./global-reverse-coverage/20261230160000/review-inventory.md)；[review-report.md](./global-reverse-coverage/20261230160000/review-report.md)；本次进度同步提交 |
 
